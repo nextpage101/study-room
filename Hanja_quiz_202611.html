@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F0E3">
-<title>한자 퀴즈</title>
+<title>한자 카드</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap&text=%E4%B8%BB%E4%BA%BA%E4%BD%8E%E5%85%84%E5%85%8E%E5%85%92%E5%85%A5%E5%85%A7%E5%86%AC%E5%87%BA%E5%89%8D%E5%8F%A3%E5%9C%9F%E5%9C%B0%E5%A4%8F%E5%A4%96%E5%A4%9A%E5%A4%A7%E5%A4%A9%E5%A5%B3%E5%AD%90%E5%AE%B6%E5%B0%8F%E5%B0%91%E5%B1%B1%E5%B7%9D%E5%B9%B4%E5%BC%9F%E5%BC%B1%E5%BC%B7%E5%BE%8C%E5%BF%83%E6%88%BF%E6%89%8B%E6%97%A5%E6%98%9F%E6%98%A5%E6%9C%88%E6%9C%89%E6%9C%A8%E6%A0%A1%E6%AF%8D%E6%B0%B4%E6%B1%9F%E6%B2%99%E6%B5%B7%E7%81%AB%E7%84%A1%E7%88%B6%E7%89%9B%E7%8A%AC%E7%8E%8B%E7%94%B0%E7%94%B7%E7%99%BD%E7%9B%AE%E7%9F%AD%E7%9F%B3%E7%A7%8B%E7%B1%B3%E7%BE%8A%E8%80%B3%E8%88%9F%E8%8A%B1%E8%99%8E%E8%A1%A3%E8%B1%86%E8%B1%A1%E8%B2%9D%E8%B5%A4%E8%B6%B3%E8%BA%AB%E8%BB%8A%E8%BC%95%E8%BF%91%E9%81%A0%E9%87%8D%E9%95%B7%E9%96%80%E9%9B%A8%E9%9B%AA%E9%9D%91%E9%9D%A2%E9%A2%A8%E9%A6%AC%E9%AB%98%E9%AD%9A%E9%B3%A5%E9%BB%83%E9%BB%91%E9%BC%BB">
 <style>
-/* Layout: 첫 화면(붓 친구·Day1~5) → 한 화면에 한 문제(한자 보고 뜻과 소리 고르기) → 완료 → 축하 */
+/* Layout: 첫 화면(붓 친구·4A·5A 10장 묶음) → 한 화면에 카드 한 장(눌러서 뒤집기, 알아요·다시 볼래요) → 묶음 끝 → 다 보면 축하 */
 :root {
   --bg: #F7F0E3; --card: #FFFFFF; --ink: #2E2A25; --muted: #6E665B; --line: #E8DAC2;
   --accent: #4F5868; --accent-ink: #FFFFFF; --sun: #D2B88E; --sun-soft: #F2E7D3;
@@ -146,6 +146,51 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .lv4A { background: #EAF6D9; border-color: #A8CE6C; color: #4E7A1E; }
 .lv5A { background: #FFE6EE; border-color: #F4B4C9; color: #C2537A; }
 
+
+/* 카드 학습 */
+.sethead { display: flex; align-items: center; gap: 10px; margin: 6px 0 -4px; font-weight: 400; }
+.sethead .sn { font-family: var(--display); color: var(--muted); font-size: 17px; }
+.kcount { margin: 0; font-family: var(--display); color: var(--muted); font-size: 19px; }
+.kcount b { color: #C2537A; font-weight: 400; }
+.day.pack { width: 100%; padding: 18px 10px; gap: 4px; }
+.day.pack .d { font-size: 22px; }
+.day.pack.set4A { background: #F4FAEB; border-color: #CFE5AE; } .day.pack.set4A .d { color: #4E7A1E; }
+.day.pack.set5A { background: #FFF3F7; border-color: #F9CFDC; } .day.pack.set5A .d { color: #C2537A; }
+.day.pack.done { background: #FFE6EE; border-color: #E7799D; }
+.day.pack.done .s { color: #C2537A; }
+.sec { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tag { font-family: var(--display); font-size: 16px; border-radius: 99px; padding: 3px 12px; }
+.tag.know { background: #FFE6EE; color: #C2537A; } .tag.again { background: var(--sun-soft); color: #8A6A3A; }
+.flip { position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: inherit; perspective: 1400px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.flip:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 22px; }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 22px; border: 3px solid var(--sun); background: var(--sun-soft); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .55s ease; box-shadow: 0 6px 18px rgba(160, 130, 90, .15); }
+.face.back { transform: rotateY(180deg); background: #FFF1F5; border-color: #F9CFDC; }
+.flip.on .front { transform: rotateY(-180deg); }
+.flip.on .back { transform: rotateY(0deg); }
+.tap { font-family: var(--display); color: var(--muted); font-size: 18px; }
+.back .pic { margin: 0; }
+.bc { display: flex; align-items: center; gap: 14px; }
+.hanja.sm { font-size: 64px; }
+.back .meaning { margin: 0; font-size: 34px; }
+.more { display: flex; flex-direction: column; gap: 12px; }
+.more[hidden] { display: none; }
+.hint { margin: 0; font-size: 20px; line-height: 1.6; word-break: keep-all; background: #FFFDF8; border: 2px dashed var(--line); border-radius: 16px; padding: 12px 14px; }
+.mates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mh { font-family: var(--display); color: var(--muted); font-size: 17px; }
+.mate, .mini { display: inline-flex; align-items: center; font-family: var(--display); font-size: 19px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 2px 12px 2px 8px; }
+.mate .pc, .mini .pc { font-size: 28px; }
+.ask { margin: 4px 0 0; text-align: center; font-family: var(--display); font-size: 21px; color: var(--accent); }
+.btns.two { flex-wrap: nowrap; }
+.btns.two .btn { flex: 1; }
+button.btn.know { background: #F7C3D4; color: #6E2A44; }
+button.btn.again { background: var(--sun-soft); color: #6E5530; border: 2px solid var(--sun); }
+.minis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mini i { font-style: normal; margin-left: 4px; }
+.mini.know { border-color: #F4B4C9; background: #FFF6F9; }
+.mini.again { border-color: var(--sun); background: #FFFBF3; }
+.center .mascot { width: 160px; }
+.btns.two .btn { white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+
 /* 휴대폰(세로 화면 또는 좁은 화면): 화면 폭에 비례해 크기를 정한다. 반드시 스타일 맨 끝에 둔다. */
 /* 너무 빨리 누를 때 잠깐 뜨는 알림 */
 .slow { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 40; background: #FFF1F5; border: 3px solid #F9CFDC; color: #9E4A69; font-family: var(--display); font-size: clamp(20px, 5.6vw, 40px); padding: 12px 22px; border-radius: 99px; box-shadow: 0 6px 20px rgba(214, 140, 166, .3); opacity: 0; pointer-events: none; white-space: nowrap; }
@@ -196,7 +241,26 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
   .pop strong { font-size: clamp(25px, 7.6vw, 60px); }
   .pop p { font-size: clamp(20px, 6vw, 48px); margin-bottom: 4vw; }
   .pop .btn { min-height: 15vw; font-size: clamp(22px, 6.6vw, 52px); border-radius: 4vw; }
+  .sethead .sn, .mh { font-size: clamp(15px, 4.4vw, 34px); }
+  .kcount { font-size: clamp(18px, 5.2vw, 40px); }
+  .day.pack { width: 100%; padding: 4.4vw 3vw; min-height: 20vw; }
+  .day.pack .d { font-size: clamp(18px, 5.8vw, 46px); }
+  .tag { font-size: clamp(14px, 4.2vw, 32px); padding: .8vw 3vw; }
+  .face { border-radius: 6vw; border-width: .8vw; gap: 1.5vw; }
+  .tap { font-size: clamp(16px, 4.8vw, 38px); }
+  .hanja.sm { font-size: clamp(52px, 16vw, 130px); }
+  .back .meaning { font-size: clamp(28px, 9vw, 72px); }
+  .bc { gap: 3.6vw; }
+  .more { gap: 3vw; }
+  .hint { font-size: clamp(18px, 5.4vw, 42px); border-radius: 4vw; padding: 3vw 3.6vw; }
+  .mate, .mini { font-size: clamp(17px, 5vw, 40px); border-radius: 3.6vw; padding: .5vw 3vw .5vw 2vw; }
+  .mate .pc, .mini .pc { font-size: clamp(24px, 7.4vw, 58px); }
+  .ask { font-size: clamp(19px, 5.8vw, 46px); }
+  .btns.two { flex-direction: row; }
+  .btns.two button.btn { font-size: clamp(19px, 5.6vw, 46px); }
+  .center .mascot { width: 40vw; }
 }
+@media (prefers-reduced-motion: reduce) { .face { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .celebrate .trophy, .mascot.bob, .pop { animation: none; } }
 </style>
 </head>
@@ -333,33 +397,53 @@ const PIC = {
 };
 const picOf = q => PIC[q.c] ? `<span class="pic" role="img" aria-label="그림 힌트">${PIC[q.c]}</span>` : "";
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// 보기 3개: 정답 + 같은 섹션에서 헷갈리기 쉬운 짝 하나 + 같은 섹션 다른 글자 하나. 순서는 문제를 낼 때마다 섞는다
-function makeOpts(q) {
-  const pickOne = a => a[Math.floor(Math.random() * a.length)];
-  const same = QS.filter(x => x.sec === q.sec && x.right !== q.right);
-  const near = q.g ? same.filter(x => x.g === q.g) : [];
-  const w1 = pickOne(near.length ? near : same);
-  const w2 = pickOne(same.filter(x => x.right !== w1.right));
-  return shuffle([q.right, w1.right, w2.right]);
-}
-// 섹션 2칸: 4A 한 칸(50문제), 5A 한 칸(49문제). 칸마다 그 섹션 글자를 무작위로 섞는다
+
+// 짝꿍 글자: 같은 섹션에서 짝 번호가 같은 글자(반대말, 색, 계절, 동물 등)
+const mates = q => q.g ? QS.filter(x => x.sec === q.sec && x.g === q.g && x.n !== q.n) : [];
+
+/* ---------- 카드 학습 ----------
+   4A 50장, 5A 49장을 섹션마다 한 번에 이어서 본다. 그만둔 자리는 기억해 두었다가 이어서 연다. 짝꿍 글자가 붙어 나오도록 글자 순서는 섞지 않는다.
+   카드를 누르면 뒤집혀 뜻과 소리·그림·설명·짝꿍 글자가 나오고 소리를 읽어 준다.
+   맞히는 문제는 없고, 아이가 스스로 '알아요 💖' 또는 '다시 볼래요 🔁'를 누른다. */
 const SETS = ["4A", "5A"];
-const makePlan = () => SETS.map(s => shuffle(QS.filter(q => q.sec === s).map(q => q.n)));
-const dayLen = k => state.plan[k].length;
-// 피드백 멘트: 맞혔을 때·틀렸을 때 재미있는 말 여러 가지 중 하나를 고른다(틀렸을 때도 아이를 탓하지 않는다)
-const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
-const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
-const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "hanja-quiz-4a5a-v2";
-const fresh = () => ({plan: makePlan(), days: SETS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
+const PER = 50; // 한 섹션을 한 번에 이어서 본다 (4A 50장, 5A 49장)
+const PACKS = [];
+SETS.forEach(s => {
+  const ns = QS.filter(q => q.sec === s).map(q => q.n);
+  for (let i = 0; i < ns.length; i += PER) PACKS.push({sec: s, id: `${s}-${i / PER + 1}`, label: `${i + 1}~${Math.min(i + PER, ns.length)}`, ns: ns.slice(i, i + PER)});
+});
+const KEY = "hanja-study-v1";
+const fresh = () => ({done: {}, mark: {}, pos: {}, celebrated: false});
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done && s.mark) { s.pos = s.pos || {}; return s; } return null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 let state = load() || fresh();
-let cur = null, tries = 0;
+let run = null; // {title, ns, i, flipped, pack}
 const $ = id => document.getElementById(id);
 const main = $("main");
 
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.plan && s.plan.length === SETS.length && s.plan.flat().length === QS.length && s.days && s.days.length === SETS.length ? s : null; } catch (e) { return null; } }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-const reveal = q => { const m = $("meaning"); m.textContent = q.right; m.classList.add("on"); };
+/* ---------- 소리 ----------
+   audio/hanja/h{번호}.mp3(뜻과 소리, 신경망 목소리)를 먼저 틀고, 못 틀면 기기 목소리로 읽는다. */
+const CAN_SPEAK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const player = typeof Audio !== "undefined" ? new Audio() : null;
+function stopSound() {
+  if (player) { player.onerror = null; player.pause(); }
+  if (CAN_SPEAK) speechSynthesis.cancel();
+}
+function speakDevice(text) {
+  if (!CAN_SPEAK) return;
+  const u = new SpeechSynthesisUtterance(text.replace(/ (\S+)$/, ", $1"));
+  u.lang = "ko-KR"; u.rate = 0.8;
+  const v = speechSynthesis.getVoices().find(x => /^ko/i.test(x.lang)); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function say(q) {
+  stopSound();
+  if (!player) return speakDevice(q.right);
+  player.onerror = () => speakDevice(q.right);
+  player.src = `audio/hanja/h${q.n}.mp3`;
+  const p = player.play();
+  if (p && p.catch) p.catch(e => { if (e.name !== "NotAllowedError" && e.name !== "AbortError") speakDevice(q.right); });
+}
 
 const TROPHY = `<svg class="trophy" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="트로피 그림">
   <g fill="#F5A9BF"><path d="M30 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M168 60 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g>
@@ -372,7 +456,6 @@ const TROPHY = `<svg class="trophy" viewBox="0 0 200 200" xmlns="http://www.w3.o
   <path d="M100 56 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="#FFFFFF"/>
 </svg>`;
 
-// 오늘 한 공부를 첫 화면(오늘의 공부)에 알려 주는 기록. 날짜가 바뀌면 새로 시작한다
 function logToday(subj, label) {
   try {
     const k = "study-today-v1", n = new Date(), day = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
@@ -382,11 +465,7 @@ function logToday(subj, label) {
     if (!a.includes(label)) a.push(label);
     localStorage.setItem(k, JSON.stringify(s));
   } catch (e) {}
-}function todayText() {
-  const d = new Date(), w = "일월화수목금토"[d.getDay()];
-  return `<span class="nw">${d.getFullYear()}년</span> <span class="nw">${d.getMonth() + 1}월 ${d.getDate()}일</span> <span class="nw">${w}요일</span>`;
 }
-const score = k => state.plan[k].filter(n => state.days[k].res[n] === true).length;
 
 /* ---------- 보호자 기록 보내기 (구글 시트) ----------
    Day(섹션)를 끝낼 때마다 과목·Day·점수를 보호자의 구글 시트에 한 줄 보낸다.
@@ -420,185 +499,6 @@ function reportDay(subj, day, bag, base, score, memo) {
 window.addEventListener("online", sheetFlush);
 setTimeout(sheetFlush, 1500);
 
-/* ---------- 찍기 방지 ----------
-   ② 문제가 나오고 WAIT_MS 안에 누르면 답을 받지 않고 "천천히" 알림을 띄운다(듣기 문제는 소리가 끝날 즈음부터 잰다).
-   ① 처음에 틀린 문제는 Day 끝에 순서와 보기를 바꿔 다시 낸다. 다시 풀기에서 한 번에 맞혀야 끝난다.
-   ⑤ 보호자 기록에 '빨리 누름'과 '다시 풀기' 횟수를 남긴다. */
-const WAIT_MS = 2500;
-let readyAt = 0;
-const armWait = (extra = 0) => { readyAt = Date.now() + WAIT_MS + extra; };
-function tooFast(bag, id, msg) {
-  if (Date.now() >= readyAt) return false;
-  bag.fast = bag.fast || {}; bag.fast[id] = (bag.fast[id] || 0) + 1; save();
-  let t = document.getElementById("slow");
-  if (!t) { t = document.createElement("div"); t.id = "slow"; t.className = "slow"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-  t.textContent = msg || "🐢 천천히 읽고 골라 볼까?";
-  t.classList.remove("on"); void t.offsetWidth; t.classList.add("on");
-  return true;
-}
-const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const reshuffle = q => { const o = shuf(q.opts.map((_, i) => i)); return {...q, opts: o.map(i => q.opts[i]), ans: o.indexOf(q.ans)}; };
-const retryList = (bag, base) => [...base, ...(bag.extra || [])];
-const missOf = (bag, base) => base.filter(id => bag.res[id] !== true && !(bag.clear || {})[id]);
-const missLeft = (bag, base) => missOf(bag, base).length > 0;
-function addRetry(bag, base) {
-  const miss = missOf(bag, base);
-  if (!miss.length) return 0;
-  bag.extra = [...(bag.extra || []), ...shuf(miss)]; save();
-  return miss.length;
-}
-function clearIfFirst(bag, base, id) { if (bag.i >= base.length && tries === 1) { (bag.clear = bag.clear || {})[id] = true; save(); } }
-const timesRetried = (bag, id) => (bag.extra || []).filter(x => x === id).length;
-const countText = (bag, base, label) => bag.i >= base.length
-  ? `${label} · 다시 풀기 ${bag.i - base.length + 1} / ${bag.extra.length}`
-  : `${label} · ${bag.i + 1} / ${base.length}`;
-function retryIntro(n) {
-  popup("try", `${NAME}야, 처음에 틀린 문제를<br>한 번 더 풀어 볼까?`, `${n}문제가 다시 나와. 이번엔 천천히 읽고 한 번에 맞혀 보자! 한 번에 맞혀야 끝나.`, [["좋아, 해 볼게!", () => armWait()]]);
-}
-
-function renderHome() {
-  closePopup(); cur = null;
-  const firstOpen = state.days.findIndex(d => !d.done);
-  const allDone = firstOpen === -1;
-  const cards = state.days.map((d, k) => {
-    const sub = d.done ? `다 했어! ${score(k)}/${dayLen(k)}` : d.i > 0 ? `${d.i}/${dayLen(k)} 하는 중` : `${dayLen(k)}문제`;
-    return `<button class="day set set${SETS[k]} ${d.done ? "done" : ""} ${k === firstOpen ? "next" : ""}" data-day="${k}" aria-label="${SETS[k]}, ${sub}"><span class="d">${SETS[k]}</span><span class="s">${sub}</span></button>`;
-  }).join("");
-  main.innerHTML = `
-    <a class="link" href="index.html">← 과목 고르기</a>
-    <section class="card hero">
-      ${MASCOT("먹물 붓 친구가 지호를 반기는 그림", "bob")}
-      <h2><span class="nw">오늘은</span> <span class="nw">한자 시간</span></h2>
-      <p class="lead">4A와 5A 중에서 골라 한자를 맞혀 보자~</p>
-    </section>
-    <section class="days" aria-label="섹션별 문제">${cards}</section>
-    ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
-  main.querySelectorAll(".day").forEach(b => b.addEventListener("click", () => startDay(Number(b.dataset.day))));
-  if (allDone) $("party").addEventListener("click", renderCelebrate);
-}
-
-function startDay(k) {
-  cur = k;
-  if (state.days[k].done) { state.days[k] = {i: 0, res: {}, done: false}; state.plan[k] = shuffle(state.plan[k]); }
-  save(); renderQ(); window.scrollTo(0, 0);
-}
-
-function renderQ() {
-  closePopup();
-  const d = state.days[cur];
-  if (d.i >= dayLen(cur)) return finishDay();
-  const q0 = QS[state.plan[cur][d.i] - 1], opts = makeOpts(q0); tries = 0; armWait();
-  const q = {...q0, opts, ans: opts.indexOf(q0.right)};
-  main.innerHTML = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${SETS[cur]} · ${d.i + 1} / ${dayLen(cur)}</span></div>
-    <div class="bar" aria-hidden="true"><i style="width:${d.i * 100 / dayLen(cur)}%"></i></div>
-    <section class="card"><div class="sec"><span class="lv lv${q.sec}">${SEC[q.sec][0]}</span></div>
-      <p class="q"><span class="qnum">${d.i + 1}번</span>이 한자의 뜻과 소리는 무엇일까요?</p>
-      <div class="box"><p class="hanja">${q.c}</p><p class="meaning" id="meaning">?</p></div>
-      <div class="opts" role="group" aria-label="뜻과 소리 고르기">
-        ${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="no">${k + 1}</span><span>${o}</span></button>`).join("")}
-      </div>
-    </section>`;
-  $("home").addEventListener("click", renderHome);
-  main.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(q, b)));
-}
-
-function choose(q, btn) {
-  if (btn.classList.contains("tried") || btn.classList.contains("right")) return;
-  const k = Number(btn.dataset.k), res = state.days[cur].res;
-  if (tooFast(state.days[cur], q.n, "🐢 천천히 보고 골라 볼까?")) return;
-  tries++;
-  if (k === q.ans) {
-    if (!(q.n in res)) res[q.n] = tries === 1;
-    save();
-    btn.classList.add("right");
-    main.querySelectorAll(".opt").forEach(b => b.disabled = true);
-    reveal(q);
-    const extra = tries > 1 ? " 포기하지 않고 다시 찾아냈네!" : "";
-    popup("good", CHEERS[Math.floor(Math.random() * CHEERS.length)],
-      `${picOf(q)}<span class="pc">${q.c}</span><b>${q.right}</b><br>${SEC[q.sec][1]}${extra}`, [nextAction()]);
-    return;
-  }
-  btn.classList.add("tried"); btn.setAttribute("aria-disabled", "true");
-  const acts = [["다시 해 볼게!", () => {}]];
-  if (tries >= 2) acts.push(["같이 정답 보기", () => showAnswer(q), "soft"]);
-  popup("try", oops(), `${picOf(q)}힌트: ${q.hint}`, acts);
-}
-
-function showAnswer(q) {
-  const res = state.days[cur].res;
-  if (!(q.n in res)) res[q.n] = false;
-  save();
-  main.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (Number(b.dataset.k) === q.ans) b.classList.add("right"); });
-  reveal(q);
-  popup("good", `${NAME}야, 같이 정답을 봐요`,
-    `${picOf(q)}<span class="pc">${q.c}</span><b>${q.right}</b><br>${q.hint}<br>다음엔 ${NAME}가 바로 맞힐 수 있을 거야!`, [nextAction()]);
-}
-
-function nextAction() {
-  const last = state.days[cur].i === dayLen(cur) - 1;
-  return [last ? `${SETS[cur]} 끝내기` : "다음 문제", () => { state.days[cur].i++; save(); renderQ(); window.scrollTo(0, 0); }];
-}
-
-function popup(kind, title, body, actions) {
-  closePopup();
-  const bg = document.createElement("div");
-  bg.className = "pop-bg"; bg.id = "pop";
-  const face = kind === "good" && cur !== null ? `<img class="pop-img" src="${MASCOT_SRC}" alt="웃고 있는 먹물 붓 친구" width="150" height="150">` : `<div class="pop-face" aria-hidden="true">💗</div>`;
-  bg.innerHTML = `<div class="pop ${kind}" role="alertdialog" aria-modal="true" aria-labelledby="pop-t" aria-describedby="pop-b">
-    ${face}<strong id="pop-t">${title}</strong><p id="pop-b">${body}</p><div class="pop-btns"></div></div>`;
-  const box = bg.querySelector(".pop-btns");
-  actions.forEach(([label, fn, style]) => {
-    const b = document.createElement("button");
-    b.className = "btn " + (style || ""); b.textContent = label;
-    b.addEventListener("click", () => { closePopup(); fn(); });
-    box.appendChild(b);
-  });
-  document.body.appendChild(bg);
-  box.querySelector("button").focus({preventScroll: true});
-}
-function closePopup() { const p = $("pop"); if (p) p.remove(); }
-
-function finishDay() {
-  const d = state.days[cur]; d.done = true; save(); logToday("hanja", SETS[cur]); reportDay("한자", SETS[cur], d, state.plan[cur], score(cur));
-  if (state.days.every(x => x.done) && !state.celebrated) { state.celebrated = true; save(); return renderCelebrate(); }
-  const s = score(cur);
-  main.innerHTML = `<section class="card center">
-    <div class="sec"><span class="lv lv${SETS[cur]}">${SETS[cur]}</span> 완료!</div>
-    <div class="big">${s} / ${dayLen(cur)}</div>
-    <p class="q">${NAME}야, 오늘 ${dayLen(cur)}문제를 끝까지 다 풀었어! 처음에 바로 맞힌 문제가 ${s}개야. 정말 잘했어!</p>
-    ${recordTable([cur])}
-    <div class="btns"><button class="btn" id="home">처음 화면으로</button></div></section>`;
-  $("home").addEventListener("click", renderHome);
-}
-
-function recordTable(dayIdx) {
-  const rows = [];
-  dayIdx.forEach(k => state.plan[k].forEach((n, pos) => {
-    const r = state.days[k].res[n], q = QS[n - 1], fz = (state.days[k].fast || {})[n] || 0;
-    if (r !== true || fz) rows.push(`<tr><td>${SETS[k]} · ${pos + 1}번</td><td>${q.c} ${q.right}</td><td>${SEC[q.sec][0]}</td><td>${r === true ? "처음에 맞힘" : r === false ? "다시 생각하거나 함께 정답 봄" : "풀지 않음"}</td><td>${fz ? fz + "번" : ""}</td></tr>`);
-  }));
-  return `<details><summary>보호자·선생님용 기록</summary>
-    <p class="note">처음 시도에서 맞히지 못한 문제와 너무 빨리 누른 문제입니다. '빨리 누름'은 문제가 나오고 2.5초 안에 누른 횟수예요. 이 기록은 이 브라우저에만 남습니다.</p>
-    <div class="tbl"><table><thead><tr><th>섹션·순서</th><th>한자 · 뜻과 소리</th><th>묶음</th><th>상태</th><th>빨리 누름</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="5">모든 문제를 처음에 맞혔어요.</td></tr>`}</tbody></table></div></details>`;
-}
-
-function renderCelebrate() {
-  closePopup();
-  const total = state.plan.reduce((s, _, k) => s + score(k), 0);
-  main.innerHTML = `<section class="card center celebrate">
-    <div class="art">${TROPHY}${MASCOT("먹물 붓 친구가 축하하는 그림")}</div>
-    <h2><span class="nw">축하해,</span> <span class="nw">${NAME}야!</span></h2>
-    <p class="q">4A와 5A 한자 ${QS.length}문제를 모두 풀었어! 이제 ${NAME}는 한자 박사야.</p>
-    <div class="badges">${SETS.map(s => `<span>${s} ✓</span>`).join("")}</div>
-    <p class="lead">처음에 바로 맞힌 문제: <b>${total} / ${QS.length}</b></p>
-    ${recordTable(SETS.map((_, k) => k))}
-    <div class="btns"><button class="btn" id="home">처음 화면으로</button><button class="btn soft" id="reset">처음부터 다시 시작</button></div></section>`;
-  $("home").addEventListener("click", renderHome);
-  $("reset").addEventListener("click", () => { state = fresh(); save(); renderHome(); });
-  confetti();
-  window.scrollTo(0, 0);
-}
-
 function confetti() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("confetti"), ctx = cv.getContext("2d"); cv.hidden = false;
@@ -613,7 +513,102 @@ function confetti() {
   })(start);
 }
 
+const knownIn = ns => ns.filter(n => state.mark[n] === "know").length;
+const againList = () => QS.filter(q => state.mark[q.n] === "again").map(q => q.n);
+
+function renderHome() {
+  stopSound(); run = null;
+  const again = againList(), known = knownIn(QS.map(q => q.n));
+  const packBtns = s => PACKS.filter(p => p.sec === s).map(p => {
+    const d = state.done[p.id], at = state.pos[p.id] || 0;
+    return `<button class="day pack set${s} ${d ? "done" : ""}" data-p="${p.id}" aria-label="${s} 카드 ${p.ns.length}장${at ? `, ${at}장까지 봤어요` : d ? ", 다 봤어요" : ""}"><span class="d">${s} 카드 ${p.ns.length}장</span><span class="s">${at ? `${at} / ${p.ns.length} 보는 중 · 이어서 보기` : d ? "💖 다 봤어요 · 또 보기" : "처음부터 보기"}</span></button>`;
+  }).join("");
+  main.innerHTML = `
+    <a class="link" href="index.html">← 과목 고르기</a>
+    <section class="card hero">
+      ${MASCOT("먹물 붓 친구가 지호를 반기는 그림", "bob")}
+      <h2><span class="nw">오늘은</span> <span class="nw">한자 카드 시간</span></h2>
+      <p class="lead">카드를 눌러 뒤집으면 뜻과 소리가 나와. 천천히 익혀 보자~</p>
+      <p class="kcount">알아요 💖 <b>${known}</b> / ${QS.length}자</p>
+    </section>
+    ${again.length ? `<div class="btns"><button class="btn" id="again">🔁 다시 볼 글자 ${again.length}개 보기</button></div>` : ""}
+    ${SETS.map(s => `<h3 class="sethead"><span class="lv lv${s}">${s}</span><span class="sn">${QS.filter(q => q.sec === s).length}자 · 한 번에 이어서</span></h3>
+    <section class="days" aria-label="${s} 카드 묶음">${packBtns(s)}</section>`).join("")}`;
+  main.querySelectorAll(".pack").forEach(b => b.addEventListener("click", () => {
+    const p = PACKS.find(x => x.id === b.dataset.p);
+    startRun({title: p.sec, ns: p.ns.slice(), pack: p}, state.pos[p.id] || 0);
+  }));
+  if (again.length) $("again").addEventListener("click", () => startRun({title: "다시 볼 글자", ns: againList(), pack: null}));
+}
+
+function startRun(r, at = 0) { run = {...r, i: at, flipped: false}; renderCard(); window.scrollTo(0, 0); }
+
+function renderCard() {
+  stopSound();
+  if (run.i >= run.ns.length) return finishRun();
+  const q = QS[run.ns[run.i] - 1], m = mates(q), mk = state.mark[q.n];
+  const tag = mk === "know" ? `<span class="tag know">💖 알아요</span>` : mk === "again" ? `<span class="tag again">🔁 다시 볼 글자</span>` : "";
+  main.innerHTML = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${run.title} · ${run.i + 1} / ${run.ns.length}</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:${run.i * 100 / run.ns.length}%"></i></div>
+    <section class="card">
+      <div class="sec"><span class="lv lv${q.sec}">${q.sec}</span>${tag}</div>
+      <button class="flip${run.flipped ? " on" : ""}" id="flip" aria-label="${run.flipped ? `${q.c}, ${q.right}. 누르면 앞면` : `${q.c}. 누르면 뜻과 소리`}">
+        <span class="face front" aria-hidden="true"><span class="hanja">${q.c}</span><span class="tap">👆 눌러서 뒤집기</span></span>
+        <span class="face back" aria-hidden="true">${picOf(q)}<span class="bc"><span class="hanja sm">${q.c}</span><span class="meaning on">${q.right}</span></span></span>
+      </button>
+      <div class="more" id="more"${run.flipped ? "" : " hidden"}>
+        <p class="hint">💡 ${q.hint.replace(/○/g, q.right.split(" ").pop())}</p>
+        ${m.length ? `<div class="mates"><span class="mh">짝꿍 글자</span>${m.map(x => `<span class="mate"><span class="pc">${x.c}</span>${x.right}</span>`).join("")}</div>` : ""}
+        <div class="btns"><button class="btn soft" id="say">🔊 다시 듣기</button></div>
+        <p class="ask">${NAME}야, 이 글자 알 것 같아?</p>
+        <div class="btns two"><button class="btn know" id="know">알아요 💖</button><button class="btn again" id="againBtn">다시 볼래요 🔁</button></div>
+      </div>
+      ${run.i > 0 ? `<button class="link" id="prev">← 앞 카드</button>` : ""}
+    </section>`;
+  $("home").addEventListener("click", renderHome);
+  $("flip").addEventListener("click", () => {
+    const f = $("flip"), first = !run.flipped;
+    run.flipped = true;
+    f.classList.toggle("on");
+    f.setAttribute("aria-label", f.classList.contains("on") ? `${q.c}, ${q.right}. 누르면 앞면` : `${q.c}. 누르면 뜻과 소리`);
+    if (first) { $("more").hidden = false; say(q); }
+    else if (f.classList.contains("on")) say(q);
+  });
+  $("say").addEventListener("click", () => say(q));
+  const mark = v => { state.mark[q.n] = v; run.i++; if (run.pack) state.pos[run.pack.id] = run.i < run.ns.length ? run.i : 0; save(); run.flipped = false; renderCard(); window.scrollTo(0, 0); };
+  $("know").addEventListener("click", () => mark("know"));
+  $("againBtn").addEventListener("click", () => mark("again"));
+  if ($("prev")) $("prev").addEventListener("click", () => { run.i--; run.flipped = false; renderCard(); });
+}
+
+function finishRun() {
+  stopSound();
+  const ns = run.ns, k = knownIn(ns), again = ns.filter(n => state.mark[n] === "again");
+  let all = false;
+  if (run.pack) {
+    state.done[run.pack.id] = true; state.pos[run.pack.id] = 0; save();
+    logToday("hanja", run.pack.id);
+    sheetSend({subj: "한자", day: run.pack.sec, score: k, total: ns.length, retry: again.length, fast: 0, memo: "카드 학습"});
+    if (PACKS.every(p => state.done[p.id]) && !state.celebrated) { state.celebrated = true; save(); all = true; }
+  }
+  const list = ns.map(n => { const q = QS[n - 1], v = state.mark[n]; return `<span class="mini ${v || ""}"><span class="pc">${q.c}</span>${q.right}<i>${v === "know" ? "💖" : v === "again" ? "🔁" : ""}</i></span>`; }).join("");
+  main.innerHTML = `<section class="card center${all ? " celebrate" : ""}">
+    ${all ? `<div class="art">${TROPHY}${MASCOT("먹물 붓 친구가 축하하는 그림")}</div><h2><span class="nw">축하해,</span> <span class="nw">${NAME}야!</span></h2><p class="q">4A와 5A 한자 카드 ${QS.length}장을 모두 봤어! 이제 ${NAME}는 한자 박사야.</p>`
+      : `${MASCOT("먹물 붓 친구가 웃는 그림")}<h2>${run.title} 카드 다 봤어!</h2>`}
+    <p class="q">카드 ${ns.length}장 중에 '알아요 💖'가 <b>${k}장</b>이야.${again.length ? ` 🔁 ${again.length}장은 한 번 더 보면 금방 알게 될 거야!` : ` 정말 멋져!`}</p>
+    <div class="minis">${list}</div>
+    <div class="btns">
+      ${again.length ? `<button class="btn" id="re">🔁 다시 볼 글자 ${again.length}장 한 번 더</button>` : ""}
+      <button class="btn${again.length ? " soft" : ""}" id="home">처음 화면으로</button>
+    </div></section>`;
+  $("home").addEventListener("click", renderHome);
+  if (again.length) $("re").addEventListener("click", () => startRun({title: "다시 볼 글자", ns: again, pack: null}));
+  if (all) confetti();
+  window.scrollTo(0, 0);
+}
+
 renderHome();
+
 </script>
 </body>
 </html>

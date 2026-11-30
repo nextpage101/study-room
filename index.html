@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF0F5">
+<meta name="theme-color" content="#B8283A">
 <title>지호의 공부방</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: 핑크 아기 공룡 인사 카드 → 과목 카드 2개(수학 · 영어). 파스텔 핑크 바탕 + 민트·라벤더·하늘 포인트 */
+/* Layout: 크리스마스 (2026-11-30) — 꼬마전구 줄·웃는 트리 인사 카드 → 오늘의 공부 → 과목 카드. 눈 내리는 빨간 바탕 + 흰 카드, 초록·금색·빨강 포인트
+   예전 핑크·유니콘 판은 scratchpad backup_index_unicorn.html */
 :root {
-  --bg: #FFF0F5; --blush: #FFDDE8; --card: #FFFFFF; --ink: #4A3448; --muted: #8A6E82; --line: #F6D3DF;
-  --pink: #E7799D; --pink-soft: #FFE6EE; --pink-line: #F4B4C9;
+  --bg: #B8283A; --blush: #FDE4E4; --card: #FFFFFF; --ink: #3F3440; --muted: #7A6B76; --line: #E9DCD6;
+  --pink: #D24D5A; --pink-soft: #FDECEC; --pink-line: #EFB3B5;
+  --xgreen: #3E9461; --xgreen-soft: #E6F4EA; --xgreen-line: #B9DEC5; --gold: #E8B84A;
   --mint: #8FD6C4; --lav: #C7B6F2; --lav-soft: #F1ECFD; --sky: #6FB4E6; --sky-soft: #E6F3FC; --butter: #FFE08A;
   --good: #2B8A6B;
   --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -22,9 +24,10 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.6;
   background-color: var(--bg);
-  /* 작은 물방울 무늬 */
-  background-image: radial-gradient(circle, #FFE3EC 2.5px, transparent 3px), radial-gradient(circle, #F3EDFF 2.5px, transparent 3px);
-  background-size: 34px 34px, 34px 34px; background-position: 0 0, 17px 17px;
+  /* 쌓인 눈송이 무늬 */
+  background-image: radial-gradient(circle, rgba(255,255,255,.32) 2.5px, transparent 3px), radial-gradient(circle, rgba(255,214,120,.22) 2px, transparent 2.5px), linear-gradient(180deg, #C8323F 0%, #A61F31 100%);
+  background-attachment: scroll, scroll, fixed;
+  background-size: 34px 34px, 34px 34px, 100% 100%; background-position: 0 0, 17px 17px, 0 0;
   padding: calc(20px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 a { -webkit-tap-highlight-color: transparent; }
@@ -70,9 +73,35 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
 .math-h { color: #2F7DB8; } .math-h::after { background: #A9D4F2; }
 .eng-h { color: #C2537A; } .eng-h::after { background: var(--pink-line); }
 .subject.wide { grid-column: 1 / -1; }
-.kor-h { color: #6A55B8; } .kor-h::after { background: #D9CEF7; }
-.subject.kor { border-color: #D9CEF7; background: linear-gradient(180deg, var(--lav-soft), var(--card) 60%); }
-.kor .go { background: #A895DE; }
+.kor-h { color: #2E7D4F; } .kor-h::after { background: var(--xgreen-line); }
+.subject.kor { border-color: var(--xgreen-line); background: linear-gradient(180deg, var(--xgreen-soft), var(--card) 60%); }
+.kor .go { background: var(--xgreen); }
+/* 크리스마스 꾸미기 */
+.hero { position: relative; overflow: hidden; padding-top: 34px; border-color: var(--pink-line); background: linear-gradient(180deg, #FDE4E4 0%, #FFF8F3 45%, var(--card) 80%); }
+.lights { position: absolute; left: 0; top: 0; width: 100%; height: 40px; }
+.lights .bulb { animation: blink 1.6s ease-in-out infinite; }
+.lights .b2 { animation-delay: .4s; } .lights .b3 { animation-delay: .8s; } .lights .b4 { animation-delay: 1.2s; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.xmas { margin: 0; font-family: var(--display); font-size: 21px; color: var(--xgreen); background: var(--xgreen-soft); border: 2px dashed var(--xgreen-line); border-radius: 99px; padding: 4px 18px; }
+.xmas b { color: var(--pink); font-weight: 400; font-size: 1.2em; }
+.group::before { content: "❄"; font-size: .7em; opacity: .55; }
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.snow i { position: absolute; top: -20px; color: #FFFFFF; font-style: normal; text-shadow: 0 0 3px rgba(120, 160, 200, .6); animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(18px, 52vh) rotate(180deg); } 100% { transform: translate(-6px, 106vh) rotate(360deg); } }
+.wrap { position: relative; z-index: 1; }
+/* 빨간 바탕 위: 과목 제목은 흰색, 카드 테두리는 금색·초록 */
+.group, .math-h, .eng-h, .kor-h { color: #FFFFFF; text-shadow: 0 2px 0 rgba(110, 10, 25, .35); }
+.group::after, .math-h::after, .eng-h::after, .kor-h::after { background: linear-gradient(90deg, #F5D27A, rgba(255, 255, 255, .25)); }
+.group::before { opacity: .9; }
+.note { color: #FFE9B8; }
+.hero { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25, .25); }
+section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25, .25); }
+.subject { box-shadow: 0 5px 0 rgba(110, 10, 25, .25); }
+.subject.math { border-color: #F2D78A; background: linear-gradient(180deg, #FFF6DC, var(--card) 60%); }
+.math .go { background: #D9A21F; }
+.math .tag { background: #FFF6DC; color: #9A6E08; }
+.subject.eng { border-color: var(--pink-line); background: linear-gradient(180deg, var(--pink-soft), var(--card) 60%); }
+.snow i { text-shadow: none; }
 .name, .go { white-space: nowrap; }
 
 /* 휴대폰 세로 화면: 화면 폭에 비례 */
@@ -106,10 +135,13 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
 @media (max-width: 560px), (orientation: portrait) {
   .cheer b { font-size: clamp(38px, 12vw, 96px); }
   .cheer span { font-size: clamp(20px, 5.6vw, 44px); padding: 1.5vw 5vw; }
-  body { font-size: clamp(20px, 5.2vw, 42px); padding-top: calc(3vw + env(safe-area-inset-top, 0px)); background-size: 8vw 8vw, 8vw 8vw; background-position: 0 0, 4vw 4vw; }
+  body { font-size: clamp(20px, 5.2vw, 42px); padding-top: calc(3vw + env(safe-area-inset-top, 0px)); background-size: 8vw 8vw, 8vw 8vw, 100% 100%; background-position: 0 0, 4vw 4vw, 0 0; }
   .wrap { max-width: none; gap: 4vw; }
   .hero { border-radius: 7vw; padding: 5vw 4.5vw; gap: 2.5vw; }
   .dino { width: 68vw; }
+  .hero { padding-top: 9vw; }
+  .lights { height: 10vw; }
+  .xmas { font-size: clamp(18px, 5.4vw, 42px); padding: 1vw 4.5vw; }
   h1 { font-size: clamp(30px, 9vw, 72px); }
   .date { font-size: clamp(20px, 5.8vw, 46px); }
   .lead { font-size: clamp(19px, 5.6vw, 44px); }
@@ -131,60 +163,80 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
   .chip .c-name { font-size: clamp(15px, 4.6vw, 36px); }
   .sticker { width: 10.5vw; height: 10.5vw; margin-top: 1vw; }
 }
-@media (prefers-reduced-motion: reduce) { .sticker.on { animation: none; } .subject { transition: none; } .dino .bob, .dino .twinkle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sticker.on { animation: none; } .subject { transition: none; } .dino .bob, .dino .twinkle, .lights .bulb { animation: none; } .snow { display: none; } }
 </style>
 </head>
 <body>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <div class="wrap">
   <section class="hero">
-    <!-- 구름 위에 선 아기 유니콘, 옆모습 (새로 그린 캐릭터) -->
-    <svg class="dino" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="구름 위에 서 있는 옆모습의 아기 유니콘 그림">
-      <path class="twinkle" d="M28 44 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#C7B6F2"/>
-      <path class="twinkle t2" d="M120 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFE08A"/>
-      <path class="twinkle t3" d="M218 132 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#8FD6C4"/>
-      <circle cx="60" cy="92" r="4" fill="#FFE08A"/><circle cx="222" cy="64" r="4" fill="#F4B4C9"/>
-      <path d="M30 212 a20 20 0 0 1 16 -28 a28 28 0 0 1 50 -8 a30 30 0 0 1 54 2 a24 24 0 0 1 40 34z" fill="#FFFFFF" stroke="#F4B4C9" stroke-width="3" stroke-linejoin="round"/>
-      <g class="bob">
-        <!-- 꼬리 -->
-        <circle cx="58" cy="132" r="11" fill="#F7A8C4"/><circle cx="46" cy="146" r="10" fill="#C7B6F2"/><circle cx="50" cy="162" r="8" fill="#8FD6C4"/>
-        <!-- 뒤쪽 다리 (조금 진하게) -->
-        <g fill="#FBEFF4" stroke="#E79AB4" stroke-width="3">
-          <rect x="82" y="156" width="15" height="34" rx="7.5"/><rect x="136" y="156" width="15" height="34" rx="7.5"/>
-        </g>
-        <rect x="82" y="182" width="15" height="9" rx="4.5" fill="#F7A8C4"/><rect x="136" y="182" width="15" height="9" rx="4.5" fill="#F7A8C4"/>
-        <!-- 몸 -->
-        <ellipse cx="112" cy="146" rx="50" ry="28" fill="#FFFAFC" stroke="#E79AB4" stroke-width="3"/>
-        <!-- 앞쪽 다리 -->
-        <g fill="#FFFAFC" stroke="#E79AB4" stroke-width="3">
-          <rect x="70" y="156" width="15" height="36" rx="7.5"/><rect x="124" y="156" width="15" height="36" rx="7.5"/>
-        </g>
-        <rect x="70" y="184" width="15" height="9" rx="4.5" fill="#F7A8C4"/><rect x="124" y="184" width="15" height="9" rx="4.5" fill="#F7A8C4"/>
-        <!-- 목 -->
-        <path d="M134 140 q2 -34 18 -56 l26 12 q-8 26 -14 50z" fill="#FFFAFC" stroke="#E79AB4" stroke-width="3" stroke-linejoin="round"/>
-        <!-- 머리 (오른쪽을 봄) -->
-        <path d="M146 86 q0 -32 34 -32 q26 0 32 26 q10 12 6 24 q-4 12 -20 12 q-16 0 -28 -6 q-24 -4 -24 -24z" fill="#FFFAFC" stroke="#E79AB4" stroke-width="3" stroke-linejoin="round"/>
-        <!-- 귀 -->
-        <path d="M160 64 l-6 -24 20 16z" fill="#FFFAFC" stroke="#E79AB4" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M161 59 l-3 -12 10 8z" fill="#F7A8C4"/>
-        <!-- 뿔 -->
-        <path d="M176 58 l22 -36 -6 40z" fill="#FFE08A" stroke="#E2B94A" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M180 50 l12 2 M185 41 l9 1 M190 32 l5 1" stroke="#C7B6F2" stroke-width="3" stroke-linecap="round"/>
-        <!-- 갈기 -->
-        <circle cx="152" cy="66" r="11" fill="#F7A8C4"/><circle cx="144" cy="84" r="10" fill="#C7B6F2"/>
-        <circle cx="140" cy="102" r="9" fill="#8FD6C4"/><circle cx="138" cy="119" r="8" fill="#F7A8C4"/><circle cx="168" cy="58" r="8" fill="#C7B6F2"/>
-        <!-- 눈 -->
-        <ellipse cx="182" cy="84" rx="7" ry="9" fill="#4A3448"/>
-        <circle cx="185" cy="80" r="2.8" fill="#FFFFFF"/><circle cx="180" cy="88" r="1.3" fill="#FFFFFF"/>
-        <path d="M176 76 l-5 -4 M180 74 l-3 -5" stroke="#4A3448" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- 볼, 콧구멍, 입 -->
-        <ellipse cx="192" cy="102" rx="8" ry="5" fill="#F48BAE" opacity=".5"/>
-        <circle cx="210" cy="98" r="1.8" fill="#C46A8C"/>
-        <path d="M200 110 q6 4 11 -1" fill="none" stroke="#4A3448" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 꼬마전구 줄 (반짝반짝) -->
+    <svg class="lights" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 6 Q50 26 100 8 T200 8 T300 8 T400 6" fill="none" stroke="#3E9461" stroke-width="2.5"/>
+      <g>
+        <ellipse class="bulb" cx="25" cy="22" rx="5" ry="7" fill="#F15B66"/><ellipse class="bulb b2" cx="62" cy="22" rx="5" ry="7" fill="#F5C343"/>
+        <ellipse class="bulb b3" cx="100" cy="15" rx="5" ry="7" fill="#6FB4E6"/><ellipse class="bulb b4" cx="138" cy="22" rx="5" ry="7" fill="#7CCB8F"/>
+        <ellipse class="bulb" cx="175" cy="20" rx="5" ry="7" fill="#F28BB6"/><ellipse class="bulb b2" cx="212" cy="20" rx="5" ry="7" fill="#F15B66"/>
+        <ellipse class="bulb b3" cx="250" cy="22" rx="5" ry="7" fill="#F5C343"/><ellipse class="bulb b4" cx="288" cy="18" rx="5" ry="7" fill="#6FB4E6"/>
+        <ellipse class="bulb" cx="325" cy="22" rx="5" ry="7" fill="#7CCB8F"/><ellipse class="bulb b2" cx="362" cy="18" rx="5" ry="7" fill="#F28BB6"/>
       </g>
+    </svg>
+    <!-- 웃는 크리스마스트리와 선물, 눈사람 (새로 그린 그림) -->
+    <svg class="dino" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="별을 단 웃는 크리스마스트리 옆에 선물 상자와 눈사람이 있는 그림">
+      <!-- 눈송이 -->
+      <g fill="#B9D7EE">
+        <path class="twinkle" d="M24 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+        <path class="twinkle t2" d="M214 46 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+        <path class="twinkle t3" d="M30 120 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+      </g>
+      <circle cx="58" cy="76" r="3.5" fill="#F5C343"/><circle cx="190" cy="92" r="3.5" fill="#F28BB6"/><circle cx="206" cy="128" r="3" fill="#7CCB8F"/>
+      <!-- 눈 덮인 땅 -->
+      <ellipse cx="120" cy="204" rx="112" ry="14" fill="#FFFFFF" stroke="#CFE3F1" stroke-width="3"/>
+      <g class="bob">
+        <!-- 줄기 -->
+        <rect x="108" y="170" width="24" height="24" rx="4" fill="#B07A52"/>
+        <!-- 트리 세 단 -->
+        <path d="M120 112 L178 178 Q120 188 62 178 Z" fill="#4FA36B" stroke="#3E8A58" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M120 74 L166 134 Q120 144 74 134 Z" fill="#5DB57A" stroke="#3E8A58" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M120 40 L152 92 Q120 100 88 92 Z" fill="#6CC487" stroke="#3E8A58" stroke-width="3" stroke-linejoin="round"/>
+        <!-- 눈이 살짝 쌓인 가지 끝 -->
+        <path d="M66 176 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150 176 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <!-- 금색 줄 장식 -->
+        <path d="M82 128 Q120 146 160 126" fill="none" stroke="#E8B84A" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M72 170 Q120 186 170 166" fill="none" stroke="#E8B84A" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 방울 -->
+        <circle class="twinkle" cx="98" cy="88" r="5" fill="#F15B66"/><circle class="twinkle t2" cx="144" cy="86" r="5" fill="#6FB4E6"/>
+        <circle cx="86" cy="150" r="6" fill="#F28BB6"/><circle class="twinkle t3" cx="156" cy="152" r="6" fill="#F5C343"/>
+        <circle cx="120" cy="160" r="5" fill="#6FB4E6"/><circle class="twinkle" cx="102" cy="132" r="4.5" fill="#F5C343"/><circle cx="142" cy="128" r="4.5" fill="#F15B66"/>
+        <!-- 얼굴 -->
+        <ellipse cx="110" cy="110" rx="4" ry="5" fill="#3F3440"/><ellipse cx="130" cy="110" rx="4" ry="5" fill="#3F3440"/>
+        <circle cx="111.5" cy="108" r="1.5" fill="#FFFFFF"/><circle cx="131.5" cy="108" r="1.5" fill="#FFFFFF"/>
+        <ellipse cx="102" cy="119" rx="5" ry="3" fill="#F28BB6" opacity=".7"/><ellipse cx="138" cy="119" rx="5" ry="3" fill="#F28BB6" opacity=".7"/>
+        <path d="M114 118 q6 6 12 0" fill="none" stroke="#3F3440" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- 꼭대기 별 -->
+        <path class="twinkle" d="M120 14 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#F5C343" stroke="#E2A93A" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <!-- 선물 상자 -->
+      <rect x="26" y="168" width="34" height="30" rx="4" fill="#F15B66"/>
+      <rect x="40" y="168" width="6" height="30" fill="#FFE08A"/><rect x="26" y="178" width="34" height="6" fill="#FFE08A"/>
+      <path d="M43 168 q-12 -12 -14 -2 q2 6 14 2 q12 4 14 -2 q-2 -10 -14 2z" fill="#FFE08A" stroke="#E2B94A" stroke-width="1.5"/>
+      <rect x="62" y="180" width="24" height="20" rx="3" fill="#8FC9F0"/>
+      <rect x="71" y="180" width="5" height="20" fill="#FFFFFF"/>
+      <!-- 눈사람 -->
+      <circle cx="192" cy="180" r="20" fill="#FFFFFF" stroke="#CFE3F1" stroke-width="3"/>
+      <circle cx="192" cy="146" r="14" fill="#FFFFFF" stroke="#CFE3F1" stroke-width="3"/>
+      <circle cx="187" cy="143" r="2" fill="#3F3440"/><circle cx="197" cy="143" r="2" fill="#3F3440"/>
+      <path d="M192 148 l9 2 -9 2z" fill="#F29A4A"/>
+      <ellipse cx="184" cy="150" rx="3" ry="2" fill="#F28BB6" opacity=".7"/><ellipse cx="200" cy="150" rx="3" ry="2" fill="#F28BB6" opacity=".7"/>
+      <path d="M178 158 q14 8 28 0 l2 6 q-16 8 -32 0z" fill="#F15B66"/>
+      <path d="M180 136 q12 -20 26 -4 z" fill="#F15B66"/><rect x="178" y="133" width="30" height="6" rx="3" fill="#FFFFFF"/><circle cx="208" cy="128" r="4" fill="#FFFFFF"/>
+      <circle cx="192" cy="176" r="2" fill="#3F3440"/><circle cx="192" cy="186" r="2" fill="#3F3440"/>
     </svg>
     <h1><span class="nw">안녕, 지호야!</span> <span class="nw">반가워!</span></h1>
     <p class="date" id="today"></p>
     <p class="lead">오늘은 어떤 공부를 해 볼까?</p>
+    <p class="xmas" id="xmas" hidden></p>
   </section>
   <section class="today" aria-label="오늘의 공부">
     <h2 class="today-h">오늘의 공부 <span class="today-n" id="todayN"></span></h2>
@@ -195,11 +247,11 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
   <nav class="subjects" aria-label="국어 퀴즈 고르기">
     <a class="subject kor" href="Hangul_quiz_202611.html">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="10" y="16" width="100" height="72" rx="16" fill="#FFFFFF" stroke="#A895DE" stroke-width="4"/>
+        <rect x="10" y="16" width="100" height="72" rx="16" fill="#FFFFFF" stroke="#4FA36B" stroke-width="4"/>
         <text x="60" y="52" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="34" fill="#4A3448">읽<tspan fill="#E7799D">고</tspan></text>
         <path d="M38 70 q6 -5 12 0 t12 0 t12 0" fill="none" stroke="#E7799D" stroke-width="3" stroke-linecap="round"/>
         <g transform="translate(86 92) rotate(35)"><rect x="-5" y="-24" width="10" height="28" rx="2" fill="#FFE08A" stroke="#E2B94A" stroke-width="2"/><path d="M-5 4 l5 10 5 -10z" fill="#FFE9C9" stroke="#E2B94A" stroke-width="2" stroke-linejoin="round"/></g>
-        <path d="M18 98 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C7B6F2"/>
+        <path d="M18 98 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E8B84A"/>
       </svg>
       <span class="name">맞춤법</span>
       <span class="progress" id="p-kor">5일 · 50문제</span>
@@ -207,28 +259,29 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
     </a>
     <a class="subject kor" href="Dictation_quiz_202611.html">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="14" y="10" width="78" height="96" rx="12" fill="#FFFFFF" stroke="#A895DE" stroke-width="4"/>
-        <g stroke="#D9CEF7" stroke-width="2"><path d="M14 38 h78 M14 62 h78 M14 86 h78 M40 10 v96 M66 10 v96"/></g>
+        <rect x="14" y="10" width="78" height="96" rx="12" fill="#FFFFFF" stroke="#4FA36B" stroke-width="4"/>
+        <g stroke="#BFE3CB" stroke-width="2"><path d="M14 38 h78 M14 62 h78 M14 86 h78 M40 10 v96 M66 10 v96"/></g>
         <text x="27" y="26" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="18" fill="#4A3448">받</text>
         <text x="53" y="26" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="18" fill="#4A3448">아</text>
         <text x="79" y="26" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="18" fill="#E7799D">쓰</text>
         <path d="M86 58 q14 -10 24 4 q4 10 -6 16 l-8 -4" fill="#FFE6EE" stroke="#E7799D" stroke-width="3" stroke-linejoin="round"/>
         <path d="M94 64 q4 2 4 6 M100 60 q6 4 5 10" fill="none" stroke="#E7799D" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M104 96 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C7B6F2"/>
+        <path d="M104 96 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E8B84A"/>
       </svg>
       <span class="name">받아쓰기</span>
       <span class="progress" id="p-dict">9급 ~ 14급</span>
       <span class="go">시작하기</span>
     </a>
+    <!-- 한자: 퀴즈 대신 카드 학습 (2026-11-30) -->
     <a class="subject kor wide" href="Hanja_quiz_202611.html">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="14" y="14" width="76" height="88" rx="12" fill="#FFFFFF" stroke="#A895DE" stroke-width="4" transform="rotate(-6 52 58)"/>
+        <rect x="14" y="14" width="76" height="88" rx="12" fill="#FFFFFF" stroke="#4FA36B" stroke-width="4" transform="rotate(-6 52 58)"/>
         <text x="52" y="60" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif KR', Batang, serif" font-weight="700" font-size="48" fill="#4A3448" transform="rotate(-6 52 58)">山</text>
         <g transform="translate(92 78) rotate(30)"><rect x="-6" y="-34" width="12" height="36" rx="5" fill="#FFE08A" stroke="#E2B94A" stroke-width="2"/><path d="M-6 2 q2 14 6 20 q4 -6 6 -20z" fill="#4A3448"/></g>
-        <path d="M100 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C7B6F2"/>
+        <path d="M100 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E8B84A"/>
       </svg>
-      <span class="name">한자</span>
-      <span class="progress" id="p-hanja">4A 50자 · 5A 49자</span>
+      <span class="name">한자 카드</span>
+      <span class="progress" id="p-hanja">4A 50장 · 5A 49장</span>
       <span class="go">시작하기</span>
     </a>
   </nav>
@@ -237,11 +290,11 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
   <nav class="subjects" aria-label="수학 퀴즈 고르기">
     <a class="subject math" href="Math_quiz_202611.html">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#6FB4E6" stroke-width="5"/>
+        <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#E0AE36" stroke-width="5"/>
         <g font-family="Jua, sans-serif" font-size="14" fill="#4A3448" text-anchor="middle" dominant-baseline="central">
           <text x="60" y="18">12</text><text x="102" y="60">3</text><text x="60" y="102">6</text><text x="18" y="60">9</text>
         </g>
-        <line x1="60" y1="60" x2="60" y2="30" stroke="#2F7DB8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="60" y1="60" x2="60" y2="30" stroke="#3E9461" stroke-width="4" stroke-linecap="round"/>
         <line x1="60" y1="60" x2="80" y2="68" stroke="#E7799D" stroke-width="6" stroke-linecap="round"/>
         <circle cx="60" cy="60" r="5" fill="#4A3448"/>
       </svg>
@@ -251,10 +304,10 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
     </a>
     <a class="subject math" href="Gugudan_quiz_202611.html">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="8" y="8" width="104" height="104" rx="24" fill="#FFFFFF" stroke="#6FB4E6" stroke-width="5"/>
-        <g fill="#C7B6F2"><circle cx="30" cy="30" r="6"/><circle cx="48" cy="30" r="6"/><circle cx="30" cy="48" r="6"/><circle cx="48" cy="48" r="6"/></g>
+        <rect x="8" y="8" width="104" height="104" rx="24" fill="#FFFFFF" stroke="#E0AE36" stroke-width="5"/>
+        <g fill="#F2A9B0"><circle cx="30" cy="30" r="6"/><circle cx="48" cy="30" r="6"/><circle cx="30" cy="48" r="6"/><circle cx="48" cy="48" r="6"/></g>
         <text x="80" y="44" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="34" fill="#E7799D">×</text>
-        <text x="60" y="88" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="28" fill="#2F7DB8">2×2=4</text>
+        <text x="60" y="88" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="28" fill="#3E9461">2×2=4</text>
       </svg>
       <span class="name">구구단</span>
       <span class="progress" id="p-gugu">5일 · 50문제</span>
@@ -269,8 +322,8 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
         <path d="M14 30 q23 -10 46 4 v66 q-23 -14 -46 -4z" fill="#FFE6EE" stroke="#E7799D" stroke-width="4" stroke-linejoin="round"/>
         <path d="M106 30 q-23 -10 -46 4 v66 q23 -14 46 -4z" fill="#FFFFFF" stroke="#E7799D" stroke-width="4" stroke-linejoin="round"/>
         <text x="36" y="66" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#C2537A">AB</text>
-        <text x="84" y="66" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#2F7DB8">C</text>
-        <path d="M92 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C7B6F2"/>
+        <text x="84" y="66" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#3E9461">C</text>
+        <path d="M92 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E8B84A"/>
       </svg>
       <span class="name">읽기/듣기</span>
       <span class="progress" id="p-eng">5일 · 50문제</span>
@@ -281,8 +334,8 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
         <rect x="14" y="22" width="68" height="50" rx="12" fill="#FFFFFF" stroke="#E7799D" stroke-width="4" transform="rotate(-8 48 47)"/>
         <text x="48" y="50" text-anchor="middle" dominant-baseline="central" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="22" fill="#C2537A" transform="rotate(-8 48 47)">cat</text>
         <rect x="40" y="52" width="68" height="50" rx="12" fill="#FFE6EE" stroke="#E7799D" stroke-width="4" transform="rotate(6 74 77)"/>
-        <text x="74" y="78" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="22" fill="#2F7DB8" transform="rotate(6 74 77)">고양이</text>
-        <path d="M100 12 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C7B6F2"/>
+        <text x="74" y="78" text-anchor="middle" dominant-baseline="central" font-family="Jua, sans-serif" font-size="22" fill="#3E9461" transform="rotate(6 74 77)">고양이</text>
+        <path d="M100 12 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E8B84A"/>
       </svg>
       <span class="name">단어</span>
       <span class="progress" id="p-word">Week 1~12 · 20단어씩</span>
@@ -297,6 +350,26 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
   const d = new Date(), w = "일월화수목금토"[d.getDay()];
   document.getElementById("today").innerHTML =
     `오늘은 <span class="nw">${d.getFullYear()}년</span> <span class="nw">${d.getMonth() + 1}월 ${d.getDate()}일</span> <span class="nw">${w}요일</span>`;
+
+  // 크리스마스: 12월 25일까지 남은 날 (12월 26일부터는 숨김)
+  (function () {
+    const x = document.getElementById("xmas"), m = d.getMonth() + 1, day = d.getDate();
+    const left = Math.round((new Date(d.getFullYear(), 11, 25) - new Date(d.getFullYear(), d.getMonth(), day)) / 864e5);
+    if (left === 0) x.innerHTML = "🎅 메리 크리스마스, 지호야! 🎄";
+    else if (left > 0 && left <= 40) x.innerHTML = `🎄 크리스마스까지 <b>${left}</b>일 남았어!`;
+    else return;
+    x.hidden = false;
+  })();
+  // 내리는 눈 (움직임 줄이기 설정이면 CSS에서 숨김)
+  (function () {
+    const box = document.getElementById("snow"), F = ["❄", "❅", "•", "❆"];
+    let h = "";
+    for (let k = 0; k < 22; k++) {
+      const size = 10 + Math.random() * 14, dur = 9 + Math.random() * 9;
+      h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${size.toFixed(0)}px;opacity:${(.5 + Math.random() * .5).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s">${F[k % F.length]}</i>`;
+    }
+    box.innerHTML = h;
+  })();
 
   // 같은 주소(GitHub Pages)에 올리면 각 퀴즈의 진행 기록을 읽어 보여 준다
   function show(key, id, n = 5) {
@@ -314,7 +387,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
     const SUBJ = [
       ["kor", "맞춤법", "Hangul_quiz_202611.html"],
       ["dict", "받아쓰기", "Dictation_quiz_202611.html"],
-      ["hanja", "한자", "Hanja_quiz_202611.html"],
+      ["hanja", "한자 카드", "Hanja_quiz_202611.html"],
       ["clock", "시계 보기", "Math_quiz_202611.html"],
       ["gugu", "구구단", "Gugudan_quiz_202611.html"],
       ["eng", "읽기/듣기", "ENG_quiz_202611.html"],
@@ -458,15 +531,16 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
       } catch (e) { setTimeout(party, 400); }
     }
   })();  show("clock-quiz-days-v1", "p-clock", 3);
-  show("gugudan-quiz-days-v1", "p-gugu");
-  show("hangul-quiz-days-v1", "p-kor");
-  // 한자는 Day 대신 4A·5A 두 칸
+  show("gugudan-quiz-days-v2", "p-gugu"); // 구구단 2단계 (2026-11-30)
+  show("hangul-quiz-days-v2", "p-kor"); // 맞춤법 2단계 (2026-11-30)
+  // 한자 카드: 4A(50장)·5A(49장) 중 다 본 섹션과 '알아요' 글자 수
   try {
-    const h = JSON.parse(localStorage.getItem("hanja-quiz-4a5a-v2"));
-    if (h && h.days) {
-      const fin = ["4A", "5A"].filter((s, k) => h.days[k] && h.days[k].done);
-      if (fin.length === 2) document.getElementById("p-hanja").innerHTML = "<b>4A·5A 모두 끝!</b> 🎉";
-      else if (fin.length) document.getElementById("p-hanja").innerHTML = `<b>${fin[0]}</b> 끝냈어요`;
+    const h = JSON.parse(localStorage.getItem("hanja-study-v1"));
+    if (h && h.done) {
+      const fin = ["4A", "5A"].filter(s => h.done[s + "-1"]);
+      const known = Object.values(h.mark || {}).filter(v => v === "know").length;
+      if (fin.length === 2) document.getElementById("p-hanja").innerHTML = `<b>4A·5A 모두 봤어!</b> 🎉 💖${known}자`;
+      else if (fin.length || known) document.getElementById("p-hanja").innerHTML = `${fin.length ? `<b>${fin[0]}</b> 봤어요 · ` : ""}💖${known}자`;
     }
   } catch (e) {}
   show("english-quiz-days-v1", "p-eng");

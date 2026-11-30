@@ -74,6 +74,7 @@ button, input { touch-action: manipulation; -webkit-tap-highlight-color: transpa
   margin-right: 10px; vertical-align: 3px;
 }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.expr { display: inline-block; font-family: var(--display); font-size: 1.25em; background: var(--sun-soft); border-radius: 12px; padding: 2px 14px; margin-top: 6px; white-space: nowrap; }
 .choices li { background: var(--sun-soft); border-radius: 12px; padding: 4px 12px; font-size: 18px; }
 .ans-box { display: block; background: #FFFFFF; border: 3px solid var(--good); border-radius: 16px; padding: 10px 14px; margin: 0 0 12px; font-family: var(--display); font-size: 1.2em; color: var(--ink); line-height: 1.5; }
 .ans-box b { color: var(--good); font-size: 1.25em; }
@@ -207,46 +208,71 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 
 <script>
 const NAME = "지호";
+// 2단계 (2026-11-30): 여러 단 섞기·앞 빈칸·크기 비교·같은 값 찾기·두 단계 이야기 문제
 const SEC = {
-  1: ["2단 · 5단", "2단과 5단을 척척 외우는구나!"],
-  2: ["3단 · 6단", "3단과 6단도 잘 알고 있네!"],
-  3: ["4단 · 8단", "4단과 8단까지 해냈어, 대단해!"],
-  4: ["7단 · 9단", "어려운 7단과 9단도 맞혔어!"],
-  5: ["생활 속 곱셈", "생활 속 곱셈도 척척이구나!"]
+  1: ["섞어서 곱셈", "여러 단이 섞여도 척척이구나!"],
+  2: ["빈칸 채우기", "앞 빈칸, 뒤 빈칸 모두 찾아냈어!"],
+  3: ["크기 비교", "어느 쪽이 더 큰지 잘 아는구나!"],
+  4: ["같은 값 찾기", "같은 값을 쏙쏙 찾아냈네!"],
+  5: ["두 단계 이야기", "두 번 생각하는 문제도 해냈어, 대단해!"]
 };
-// c: 곱셈하기 (a × b = □), b: 빈칸 채우기 (a × □ = c), w: 이야기 문제
+// c: a × b = □, b: a × □ = c, f: □ × b = c, x: 크기 비교(번호), s: 같은 값 고르기(번호), e: a × b = c × □, t: 두 단계 이야기
 const C = (a, b) => ({type: "c", a, b});
 const B = (a, b) => ({type: "b", a, b});
-const W = (text, a, b, unit) => ({type: "w", text, a, b, unit});
+const F = (a, b) => ({type: "f", a, b});
+const X = (a, b, c, d) => ({type: "x", a, b, c, d});
+const S = (a, b, opts) => ({type: "s", a, b, opts});
+const E = (a, b, c) => ({type: "e", a, b, c});
+const T = (text, a, b, op, c, unit) => ({type: "t", text, a, b, op, c, unit});
 const RAW = {
-  1: [C(2,3), B(2,5), C(5,4), B(5,7), C(2,7), C(5,8), B(2,8), C(2,9), B(5,9), C(5,6)],
-  2: [C(3,4), B(3,5), C(6,3), B(6,7), C(3,7), C(6,6), B(3,8), C(3,9), B(6,9), C(6,8)],
-  3: [C(4,3), B(4,5), C(8,2), B(8,3), C(4,6), C(8,5), B(4,9), C(4,8), B(8,8), C(8,7)],
-  4: [C(7,3), B(7,6), C(9,2), B(9,3), C(7,5), C(9,4), B(7,9), C(7,8), B(9,6), C(9,7)],
+  1: [C(7,6), C(8,7), C(9,8), C(6,9), C(7,7), C(8,4), C(9,6), C(6,7), C(8,9), C(9,9)],
+  2: [F(7,8), B(6,7), F(9,4), B(8,6), F(6,6), B(9,7), F(8,3), B(7,9), F(4,7), F(9,6)],
+  3: [X(3,8,5,5), X(4,6,3,8), X(7,6,8,5), X(9,3,4,7), X(6,8,7,7), X(2,9,3,6), X(8,8,9,7), X(5,9,6,7), X(4,9,6,6), X(7,8,9,6)],
+  4: [S(4,6,[[3,7],[3,8],[2,9]]), E(2,9,3), S(3,6,[[2,9],[4,5],[2,8]]), E(4,8,8), S(6,4,[[3,9],[8,3],[5,5]]),
+      E(3,4,6), S(9,4,[[6,6],[5,7],[8,5]]), E(2,8,4), S(8,3,[[4,7],[5,5],[6,4]]), E(6,6,4)],
   5: [
-    W("한 상자에 쿠키가 4개씩 들어 있어요. 3상자에는 쿠키가 모두 몇 개일까요?", 4, 3, "개"),
-    W("자전거 한 대에 바퀴가 2개 있어요. 자전거 6대의 바퀴는 모두 몇 개일까요?", 2, 6, "개"),
-    W("꽃 한 송이에 꽃잎이 5장이에요. 꽃 7송이의 꽃잎은 모두 몇 장일까요?", 5, 7, "장"),
-    W("문어 한 마리의 다리는 8개예요. 문어 3마리의 다리는 모두 몇 개일까요?", 8, 3, "개"),
-    W("한 줄에 의자가 6개씩 4줄 있어요. 의자는 모두 몇 개일까요?", 6, 4, "개"),
-    W("일주일은 7일이에요. 3주일은 모두 며칠일까요?", 7, 3, "일"),
-    W("세발자전거 한 대의 바퀴는 3개예요. 세발자전거 5대의 바퀴는 모두 몇 개일까요?", 3, 5, "개"),
-    W("접시 4개가 있는데, 접시마다 사과가 하나도 없어요. 사과는 모두 몇 개일까요?", 0, 4, "개"),
-    W("상자 8개에 공이 1개씩 들어 있어요. 공은 모두 몇 개일까요?", 1, 8, "개"),
-    W("한 봉지에 사탕이 9개씩 있어요. 2봉지에는 사탕이 모두 몇 개일까요?", 9, 2, "개")
+    T("한 봉지에 사탕이 4개씩 들어 있어요. 3봉지를 사고, 친구에게 2개를 더 받았어요. 사탕은 모두 몇 개일까요?", 4, 3, "+", 2, "개"),
+    T("꽃 한 송이에 꽃잎이 5장이에요. 꽃 6송이에서 꽃잎 3장이 떨어졌어요. 남은 꽃잎은 몇 장일까요?", 5, 6, "-", 3, "장"),
+    T("한 줄에 의자가 7개씩 3줄 있고, 따로 의자 4개가 더 있어요. 의자는 모두 몇 개일까요?", 7, 3, "+", 4, "개"),
+    T("쿠키를 한 접시에 6개씩 4접시 담았어요. 그중 5개를 먹었어요. 남은 쿠키는 몇 개일까요?", 6, 4, "-", 5, "개"),
+    T("토끼 한 마리의 다리는 4개예요. 토끼 5마리와 다리가 2개인 닭 1마리가 있어요. 다리는 모두 몇 개일까요?", 4, 5, "+", 2, "개"),
+    T("연필이 한 묶음에 8자루씩 3묶음 있어요. 동생에게 6자루를 주었어요. 남은 연필은 몇 자루일까요?", 8, 3, "-", 6, "자루"),
+    T(`${NAME}는 하루에 동화책을 2권씩 7일 동안 읽었어요. 그리고 3권을 더 읽었어요. 모두 몇 권일까요?`, 2, 7, "+", 3, "권"),
+    T("구슬을 한 상자에 9개씩 4상자 담았어요. 그중 6개를 잃어버렸어요. 남은 구슬은 몇 개일까요?", 9, 4, "-", 6, "개"),
+    T("케이크 한 판을 8조각으로 잘랐어요. 케이크 2판과 따로 조각 케이크 3개가 있어요. 케이크 조각은 모두 몇 개일까요?", 8, 2, "+", 3, "개"),
+    T("스티커가 한 장에 6개씩 붙어 있어요. 5장 중에서 스티커 4개를 썼어요. 남은 스티커는 몇 개일까요?", 6, 5, "-", 4, "개")
   ]
 };
 function skip(a, n) { return Array.from({length: n}, (_, i) => a * (i + 1)).join(", "); }
+const NUM = ["①", "②", "③"];
+const expr = s => `<span class="expr">${s}</span>`;
+// 숫자 뒤 '와/과': 일·삼·육·칠·팔·영처럼 받침이 있으면 '과'
+const wa = n => [0, 1, 3, 6, 7, 8].includes(n % 10) ? "과" : "와";
 function makeQ(sec, r) {
   const p = r.a * r.b;
   if (r.type === "c") return {sec, q: "곱셈을 해 보세요.", f: [{p: `${r.a} × ${r.b} =`, a: p}],
-    hint: `${r.a}씩 ${r.b}번 세어 볼까? ${skip(r.a, Math.min(r.b, 3))}${r.b > 3 ? " …" : ""}`};
+    hint: `${r.a}단을 외워 볼까? ${skip(r.a, 3)} … ${r.b}번째 수는 무엇일까?`};
   if (r.type === "b") return {sec, q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${r.a} ×`, a: r.b, s: `= ${p}`}],
     hint: `${r.a}단을 외워 볼까? ${skip(r.a, 3)} … ${p}까지 몇 번 세면 될까?`};
-  const hint = r.a === 0 ? "하나도 없는 것을 여러 번 모아도 하나도 없어. 0에 어떤 수를 곱해도 0이야!"
-    : r.a === 1 ? `1개씩 ${r.b}번이면 ${r.b}개야. 1에 어떤 수를 곱하면 그 수가 그대로 나와!`
-    : `${r.a}씩 ${r.b}번이니까 곱셈식으로 쓰면 ${r.a} × ${r.b}야. ${r.a}단을 외워 볼까?`;
-  return {sec, q: r.text, f: [{a: p, s: r.unit}], hint};
+  if (r.type === "f") return {sec, q: "빈칸에 알맞은 수를 써 보세요.", f: [{a: r.a, s: `× ${r.b} = ${p}`}],
+    hint: `곱하는 순서를 바꿔도 값은 같아! ${r.b} × □ = ${p}로 생각해 볼까? ${r.b}단을 외워 봐.`};
+  if (r.type === "x") {
+    const L = p, R = r.c * r.d, ans = L > R ? 1 : L < R ? 2 : 3;
+    return {sec, q: `○ 안에 알맞은 것의 번호를 써 보세요.<br>${expr(`${r.a} × ${r.b} ○ ${r.c} × ${r.d}`)}`,
+      choices: ["① &gt; 왼쪽이 더 커요", "② &lt; 오른쪽이 더 커요", "③ = 둘이 같아요"], f: [{a: ans, s: "번"}],
+      hint: `${r.a} × ${r.b}${wa(r.b)} ${r.c} × ${r.d}의 값을 하나씩 먼저 구해 봐. 그다음 두 수를 비교해 볼까?`};
+  }
+  if (r.type === "s") {
+    const ans = r.opts.findIndex(([x, y]) => x * y === p) + 1;
+    return {sec, q: `${expr(`${r.a} × ${r.b}`)}${wa(r.b)} 값이 같은 곱셈을 찾아 번호를 써 보세요.`,
+      choices: r.opts.map(([x, y], k) => `${NUM[k]} ${x} × ${y}`), f: [{a: ans, s: "번"}],
+      hint: `${r.a} × ${r.b}의 값을 먼저 구해 봐. 그다음 보기를 하나씩 계산해서 같은 값을 찾아볼까?`};
+  }
+  if (r.type === "e") return {sec, q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${r.a} × ${r.b} = ${r.c} ×`, a: p / r.c}],
+    hint: `${r.a} × ${r.b}의 값을 먼저 구해 봐. 그다음 ${r.c}단을 외우다가 그 수에서 멈추면, 몇 번 셌을까?`};
+  const ans = r.op === "+" ? p + r.c : p - r.c;
+  return {sec, q: r.text, f: [{a: ans, s: r.unit}],
+    hint: `두 번에 나눠서 풀어 보자! 먼저 곱셈 ${r.a} × ${r.b}, 그다음 ${r.c}${r.unit} ${r.op === "+" ? "더하기" : "빼기"}!`};
 }
 const QS = [1, 2, 3, 4, 5].flatMap(s => RAW[s].map(r => makeQ(s, r))).map((q, i) => ({...q, n: i + 1}));
 
@@ -260,7 +286,7 @@ const DAYS = [0, 1, 2, 3, 4].map(d => {
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
 const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "gugudan-quiz-days-v1";
+const KEY = "gugudan-quiz-days-v2"; // 2단계 (v1은 1단계 기록)
 const fresh = () => ({days: DAYS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
 let state = load() || fresh();
 let cur = null, tries = 0, clockTimer = null;
@@ -425,7 +451,7 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${KID}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
-      <p class="lead">우리 구구단 같이 외워 보자~</p>
+      <p class="lead">구구단 2단계! 한 번 더 생각하는 문제야~</p>
     </section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
