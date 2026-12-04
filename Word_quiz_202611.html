@@ -985,16 +985,37 @@ function renderCelebrate() {
 }
 
 function confetti() {
+  // 크리스마스 축하: 산타 모자·지팡이 사탕·크리스마스 그림이 흔들흔들 떨어진다 (2026-12-04)
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("confetti"), ctx = cv.getContext("2d"); cv.hidden = false;
   const W = cv.width = innerWidth, H = cv.height = innerHeight;
-  const cols = ["#E8C75A", "#F5A9BF", "#8F6800", "#2B8A6B", "#FFE08A"];
-  const ps = Array.from({length: 140}, () => ({x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 3, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)], s: 6 + Math.random() * 6}));
+  const EMO = ["🎄", "🎁", "⛄", "🔔", "❄️", "⭐", "🦌", "🧦", "🎅", "🍪", "🤶", "🕯️"];
+  const ps = Array.from({length: 66}, (_, i) => ({x: Math.random() * W, y: -40 - Math.random() * H * .5, vx: (Math.random() - .5) * 1.2, vy: 2.2 + Math.random() * 2.6,
+    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: i % 3, e: EMO[i % EMO.length], s: 28 + Math.random() * 20}));
+  const hat = () => {
+    ctx.fillStyle = "#D62F3F"; ctx.beginPath(); ctx.moveTo(-14, 9); ctx.quadraticCurveTo(-11, -14, 11, -15); ctx.quadraticCurveTo(5, -4, 14, 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#E7D7DA"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-17, 7); ctx.lineTo(17, 7); ctx.arcTo(19, 7, 19, 11, 4); ctx.arcTo(19, 15, 15, 15, 4); ctx.lineTo(-15, 15); ctx.arcTo(-19, 15, -19, 11, 4); ctx.arcTo(-19, 7, -15, 7, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(12, -15, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  };
+  const cane = () => {
+    const path = () => { ctx.beginPath(); ctx.moveTo(5, 17); ctx.lineTo(5, -6); ctx.arc(-3, -6, 8, 0, Math.PI, true); ctx.lineTo(-11, -1); };
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    path(); ctx.strokeStyle = "rgba(150, 30, 45, .35)"; ctx.lineWidth = 9; ctx.stroke();
+    path(); ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 7; ctx.stroke();
+    path(); ctx.setLineDash([4, 5]); ctx.strokeStyle = "#E0313F"; ctx.stroke(); ctx.setLineDash([]);
+  };
   const start = performance.now();
   (function frame(t) {
     ctx.clearRect(0, 0, W, H);
-    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
-    if (t - start < 4500) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.hidden = true; }
+    ps.forEach(p => {
+      p.sw += .03; p.x += p.vx + Math.sin(p.sw) * .7; p.y += p.vy; p.a += p.va;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+      if (p.k === 2) { ctx.font = `${p.s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.e, 0, 0); }
+      else { ctx.scale(p.s / 36, p.s / 36); p.k === 0 ? hat() : cane(); }
+      ctx.restore();
+    });
+    if (t - start < 5500) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.hidden = true; }
   })(start);
 }
 

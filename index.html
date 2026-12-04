@@ -427,7 +427,7 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
       const party = () => {
         const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
         const layer = document.createElement("div"); layer.className = "party"; document.body.appendChild(layer);
-        const COLORS = ["#F48BAE", "#FFB3C9", "#C7B6F2", "#FFE08A", "#8FD6C4", "#9FD0F5"];
+        const COLORS = ["#E0313F", "#2E8B57", "#F2C14E", "#FFFFFF", "#F48BAE", "#3FA66B"]; // 크리스마스 빨강·초록·금색·흰색
         const HEART_P = "M20 35 C8 26 3 19 3 12.5 C3 7.5 7 4 11.5 4 C15 4 18 6 20 9 C22 6 25 4 28.5 4 C33 4 37 7.5 37 12.5 C37 19 32 26 20 35z";
         const STAR_P = "M20 2 L25 14 L38 15 L28 24 L31 37 L20 30 L9 37 L12 24 L2 15 L15 14z";
         // 칭찬 멘트 (폭죽과 함께 화면 가운데)
@@ -463,10 +463,11 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
           {transform: "translate(-50%, 0) rotate(0deg)", opacity: 1, offset: .85},
           {transform: "translate(-50%, -20px)", opacity: 0}
         ], {duration: 4600, easing: "ease-out", fill: "both"});
-        // 1) 터지는 폭죽: 하트·별·리본 모양 + 여자아이가 좋아하는 그림 글자
+        // 1) 터지는 폭죽: 하트·별·리본 모양 + 크리스마스 그림 글자
         const BOW_P = "M20 20 C14 12 4 8 3 14 C2 20 4 28 9 27 C13 26 17 23 20 20z M20 20 C26 12 36 8 37 14 C38 20 36 28 31 27 C27 26 23 23 20 20z M17 18 h6 v5 h-6z M18 23 L13 36 L17 34 L20 37 L19 23z M22 23 L27 36 L23 34 L20 37 L21 23z";
         const SHAPES = [HEART_P, STAR_P, BOW_P];
-        const EMO = ["🎀", "🦄", "🌸", "🦋", "💖", "🍓", "🧁", "🌈", "✨", "🌷", "🍭", "💎", "🐰", "🎈"];
+        const EMO = ["🎄", "🎁", "⛄", "🔔", "❄️", "⭐", "🦌", "🧦", "🎅", "🍪", "🤶", "🎀", "✨", "🕯️"];
+        const HAT_SVG = '<path d="M6 30 Q9 6 31 5 Q25 16 34 30z" fill="#D62F3F"/><rect x="3" y="28" width="34" height="8" rx="4" fill="#FFFFFF" stroke="#E7D7DA" stroke-width="1.5"/><circle cx="32" cy="6" r="5" fill="#FFFFFF" stroke="#E7D7DA" stroke-width="1.5"/>', CANE_SVG = '<path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="rgba(150,30,45,.35)" stroke-width="9" stroke-linecap="round"/><path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="#E0313F" stroke-width="7" stroke-dasharray="4 5"/>';
         const bursts = reduce ? 1 : 6, per = reduce ? 14 : 24;
         for (let b = 0; b < bursts; b++) {
           const ox = W * (0.15 + 0.7 * ((b * 0.37 + 0.5) % 1)), oy = H * (0.2 + 0.25 * ((b * 0.53) % 1));
@@ -493,34 +494,32 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
           }
         }
         if (!reduce) {
-          // 2) 위에서 내려오는 알록달록 색종이 (흔들흔들)
-          const CONF = COLORS.concat(["#FFFFFF", "#FFC6A8"]);
-          for (let i = 0; i < 46; i++) {
-            const el = document.createElement("i"); el.className = "conf";
-            const w = rnd(7, 12), h = rnd(12, 20);
-            el.style.cssText = `left:${rnd(0, W)}px;width:${w}px;height:${h}px;background:${CONF[i % CONF.length]};${i % 4 === 0 ? "border-radius:50%;height:" + w + "px;" : ""}`;
+          // 2) 위에서 흔들흔들 떨어지는 산타 모자·지팡이 사탕·크리스마스 그림
+          for (let i = 0; i < 42; i++) {
+            let el;
+            if (i % 3 === 2) { el = document.createElement("span"); el.className = "emo"; el.textContent = EMO[i % EMO.length]; el.style.fontSize = rnd(26, 42) + "px"; }
+            else { el = document.createElementNS(SVGNS, "svg"); const s = rnd(30, 50); el.setAttribute("viewBox", "0 0 40 40"); el.setAttribute("width", s); el.setAttribute("height", s); el.innerHTML = i % 3 ? CANE_SVG : HAT_SVG; }
+            el.style.left = rnd(0, W - 40) + "px"; el.style.top = "-60px";
             layer.appendChild(el);
-            const sway = rnd(30, 70) * (i % 2 ? 1 : -1), spin = rnd(360, 900);
+            const sway = rnd(30, 70) * (i % 2 ? 1 : -1), spin = rnd(-40, 40);
             el.animate([
               {transform: "translate(0, 0) rotate(0deg)"},
-              {transform: `translate(${sway}px, ${H * 0.35}px) rotate(${spin * 0.35}deg)`, offset: 0.33},
-              {transform: `translate(${-sway}px, ${H * 0.7}px) rotate(${spin * 0.7}deg)`, offset: 0.66},
-              {transform: `translate(${sway * 0.5}px, ${H + 60}px) rotate(${spin}deg)`}
-            ], {duration: rnd(3200, 5000), delay: rnd(200, 1800), easing: "linear", fill: "both"});
+              {transform: `translate(${sway}px, ${H * 0.35}px) rotate(${spin}deg)`, offset: 0.33},
+              {transform: `translate(${-sway}px, ${H * 0.7}px) rotate(${-spin}deg)`, offset: 0.66},
+              {transform: `translate(${sway * 0.5}px, ${H + 80}px) rotate(${spin}deg)`}
+            ], {duration: rnd(3600, 5400), delay: rnd(200, 2000), easing: "linear", fill: "both"});
           }
-          // 3) 아래에서 떠오르는 비눗방울
-          for (let i = 0; i < 16; i++) {
-            const el = document.createElement("i"); el.className = "bub";
-            const s = rnd(18, 54), x = rnd(0, W - s);
-            el.style.cssText = `left:${x}px;top:${H + 10}px;width:${s}px;height:${s}px;`;
+          // 3) 함께 내리는 흰 눈송이
+          for (let i = 0; i < 24; i++) {
+            const el = document.createElement("span"); el.className = "emo"; el.textContent = "❄";
+            el.style.cssText = `left:${rnd(0, W)}px;top:-30px;font-size:${rnd(14, 26)}px;color:#FFFFFF;`;
             layer.appendChild(el);
-            const drift = rnd(-60, 60);
+            const drift = rnd(-50, 50);
             el.animate([
-              {transform: "translate(0, 0) scale(.6)", opacity: 0},
-              {transform: `translate(${drift * 0.4}px, ${-H * 0.3}px) scale(1)`, opacity: 1, offset: 0.25},
-              {transform: `translate(${-drift * 0.3}px, ${-H * 0.65}px) scale(1)`, opacity: 1, offset: 0.7},
-              {transform: `translate(${drift}px, ${-H * 0.85}px) scale(1.25)`, opacity: 0}
-            ], {duration: rnd(3200, 4600), delay: rnd(300, 1600), easing: "ease-out", fill: "both"});
+              {transform: "translate(0, 0) rotate(0deg)", opacity: 1},
+              {transform: `translate(${drift}px, ${H * 0.5}px) rotate(180deg)`, opacity: 1, offset: 0.5},
+              {transform: `translate(${-drift}px, ${H + 40}px) rotate(360deg)`, opacity: .6}
+            ], {duration: rnd(4200, 6000), delay: rnd(0, 2200), easing: "linear", fill: "both"});
           }
           // 4) 칭찬 멘트 둘레에서 반짝반짝
           for (let i = 0; i < 12; i++) {
