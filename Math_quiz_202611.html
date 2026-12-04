@@ -281,7 +281,7 @@ const SEASON = rawBox("친구들이 좋아하는 계절", [
   ["윤슬", "🌸", "봄"], ["자연", "⛄", "겨울"], ["초롱", "☀️", "여름"], ["하늘", "🍁", "가을"], ["한결", "🌸", "봄"], ["해솔", "⛄", "겨울"], ["별이", "☀️", "여름"]]);
 const FRUIT_T = tableBox("좋아하는 과일별 친구 수", "과일", ["사과", "딸기", "바나나", "포도"], [3, null, 2, 2], 12, "친구 수(명)");
 const PET = tableBox("우리 반 친구들이 기르는 동물", "동물", ["강아지", "고양이", "햄스터", "물고기"], [6, 4, 3, 2], 15, "학생 수(명)");
-const BOOK = tableBox(`${NAME}네 모둠이 이번 주에 읽은 책`, "이름", [NAME, "민지", "준호", "하은"], [5, 3, null, 4], 16, "책 수(권)");
+const BOOK = tableBox(`${NAME}네 모둠이 이번 주에 읽은 책`, "이름", [NAME, "{A}", "{B}", "{C}"], [5, 3, null, 4], 16, "책 수(권)");
 const SPORT = graphBox("좋아하는 운동별 학생 수", "운동", ["줄넘기", "축구", "수영", "피구"], [4, 3, 5, 2], 5, "v", "학생 수(명)");
 const GIFT = graphBox("받고 싶은 크리스마스 선물", "선물", ["🧸 인형", "📚 책", "🧱 블록", "🚲 자전거"], [6, 2, 4, 3], 6, "h", "학생 수(명)");
 const SNACK = tableBox("좋아하는 간식별 학생 수", "간식", ["떡볶이", "과자", "아이스크림", "김밥"], [5, null, 6, 2], 17, "학생 수(명)");
@@ -305,11 +305,11 @@ const QS = [
   [2, "가장 많은 학생이 기르는 동물을 찾아 번호를 써 보세요.", pick(1), "표에서 가장 큰 수가 있는 칸을 찾아봐!", opts(["강아지", "고양이", "햄스터", "물고기"]), PET],
   [2, "강아지를 기르는 학생은 햄스터를 기르는 학생보다 몇 명 더 많을까요?", one(3, "명"), "강아지 6명, 햄스터 3명! 큰 수에서 작은 수를 빼 봐.", null, PET],
   [2, "고양이와 물고기를 기르는 학생은 모두 몇 명일까요?", one(6, "명"), "고양이 칸과 물고기 칸의 수를 더해 볼까?", null, PET],
-  [2, "준호가 읽은 책은 몇 권일까요? □ 안에 알맞은 수를 써 보세요.", one(4, "권"), "합계 16권에서 다른 친구들이 읽은 책 5, 3, 4권을 빼 보자!", null, BOOK],
-  [2, "책을 가장 적게 읽은 사람을 찾아 번호를 써 보세요.", pick(2), "표에서 가장 작은 수를 찾아봐! 준호 칸의 □도 먼저 구해 볼까?", opts([NAME, "민지", "준호", "하은"]), BOOK],
-  [2, `${NAME}는 민지보다 책을 몇 권 더 읽었을까요?`, one(2, "권"), `${NAME} 5권, 민지 3권! 큰 수에서 작은 수를 빼 봐.`, null, BOOK],
+  [2, "{B}가 읽은 책은 몇 권일까요? □ 안에 알맞은 수를 써 보세요.", one(4, "권"), "합계 16권에서 다른 친구들이 읽은 책 5, 3, 4권을 빼 보자!", null, BOOK],
+  [2, "책을 가장 적게 읽은 사람을 찾아 번호를 써 보세요.", pick(2), "표에서 가장 작은 수를 찾아봐! {B} 칸의 □도 먼저 구해 볼까?", opts([NAME, "{A}", "{B}", "{C}"]), BOOK],
+  [2, `${NAME}는 {A}보다 책을 몇 권 더 읽었을까요?`, one(2, "권"), `${NAME} 5권, {A} 3권! 큰 수에서 작은 수를 빼 봐.`, null, BOOK],
   [2, "책을 4권보다 많이 읽은 사람은 몇 명일까요?", one(1, "명"), "4권보다 많다는 건 5권, 6권…이야. 4권은 들어가지 않아!", null, BOOK],
-  [2, "준호와 하은이가 읽은 책은 모두 몇 권일까요?", one(8, "권"), "준호의 □를 먼저 구하고, 하은이 책 수와 더해 봐.", null, BOOK],
+  [2, "{B}와 {C}가 읽은 책은 모두 몇 권일까요?", one(8, "권"), "{B}의 □를 먼저 구하고, {C}의 책 수와 더해 봐.", null, BOOK],
   [3, "수영을 좋아하는 학생은 몇 명일까요?", one(5, "명"), "수영 위에 있는 ○를 아래에서부터 세어 봐!", null, SPORT],
   [3, "피구를 좋아하는 학생은 몇 명일까요?", one(2, "명"), "피구 위에 있는 ○의 수를 세어 볼까?", null, SPORT],
   [3, "가장 많은 학생이 좋아하는 운동을 찾아 번호를 써 보세요.", pick(3), "○가 가장 높이 올라간 운동을 찾아봐! 그래프는 한눈에 보여.", opts(["줄넘기", "축구", "수영", "피구"]), SPORT],
@@ -537,13 +537,21 @@ function startDay(k) {
   save(); renderQ(); window.scrollTo(0, 0);
 }
 
+// 친구 이름 바꾸기: {A}{B}{C} 자리에 볼 때마다 다른 이름을 넣는다(이름으로 답을 외우지 않게)
+const KIDS_ALL = ["서아", "하리", "도아", "유나", "지우", "시우", "예나", "수아", "하루", "소이", "리아", "채아", "나리", "주아", "보라", "이수"];
+function nameify(q) {
+  const p = shuf(KIDS_ALL), m = {A: p[0], B: p[1], C: p[2]};
+  const r = s => typeof s === "string" ? s.replace(/\{([ABC])\}/g, (_, k) => m[k]) : s;
+  return {...q, q: r(q.q), hint: r(q.hint), choices: q.choices && q.choices.map(r), vis: r(q.vis)};
+}
+
 function renderQ() {
   const d = state.days[cur];
   const base = DAYS[cur];
   let added = 0;
   if (d.i >= retryList(d, base).length && !(added = addRetry(d, base))) return finishDay();
   const re = d.i >= base.length;
-  const q = QS[retryList(d, base)[d.i] - 1]; tries = 0; armWait();
+  const q = nameify(QS[retryList(d, base)[d.i] - 1]); tries = 0; armWait();
   let html = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${countText(d, base, "Day " + (cur + 1))}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, d.i * 100 / base.length)}%"></i></div>
     <section class="card"><div class="sec">${re ? "🔁 다시 풀기 · " : ""}${SEC[q.sec][0]}</div>
@@ -682,7 +690,7 @@ function popup(kind, title, body, actions) {
 function closePopup() { const p = $("pop"); if (p) p.remove(); }
 
 function finishDay() {
-  const d = state.days[cur]; d.done = true; save(); logToday("clock", "Day " + (cur + 1)); reportDay("시계·달력", "Day " + (cur + 1), d, DAYS[cur], DAYS[cur].filter(n => d.res[n] === true).length);
+  const d = state.days[cur]; d.done = true; save(); logToday("graph", "Day " + (cur + 1)); reportDay("표와 그래프", "Day " + (cur + 1), d, DAYS[cur], DAYS[cur].filter(n => d.res[n] === true).length);
   if (state.days.every(x => x.done) && !state.celebrated) { state.celebrated = true; save(); return renderCelebrate(); }
   const score = DAYS[cur].filter(n => d.res[n] === true).length;
   main.innerHTML = `<section class="card center">

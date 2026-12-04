@@ -299,6 +299,20 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
         <line x1="18" y1="102" x2="102" y2="102" stroke="#4A3448" stroke-width="4" stroke-linecap="round"/>
       </svg>
       <span class="name">표와 그래프</span>
+      <span class="progress" id="p-graph">5일 · 50문제</span>
+      <span class="go">시작하기</span>
+    </a>
+    <a class="subject math" href="Clock_quiz_202611.html">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#E0AE36" stroke-width="5"/>
+        <g font-family="Jua, sans-serif" font-size="14" fill="#4A3448" text-anchor="middle" dominant-baseline="central">
+          <text x="60" y="18">12</text><text x="102" y="60">3</text><text x="60" y="102">6</text><text x="18" y="60">9</text>
+        </g>
+        <line x1="60" y1="60" x2="60" y2="30" stroke="#3E9461" stroke-width="4" stroke-linecap="round"/>
+        <line x1="60" y1="60" x2="80" y2="68" stroke="#E7799D" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="5" fill="#4A3448"/>
+      </svg>
+      <span class="name">시계·달력</span>
       <span class="progress" id="p-clock">5일 · 50문제</span>
       <span class="go">시작하기</span>
     </a>
@@ -388,7 +402,8 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
       ["kor", "맞춤법", "Hangul_quiz_202611.html"],
       ["dict", "받아쓰기", "Dictation_quiz_202611.html"],
       ["hanja", "한자 카드", "Hanja_quiz_202611.html"],
-      ["clock", "표와 그래프", "Math_quiz_202611.html"],
+      ["clock", "시계·달력", "Clock_quiz_202611.html"],
+      ["graph", "표와 그래프", "Math_quiz_202611.html"],
       ["gugu", "구구단", "Gugudan_quiz_202611.html"],
       ["eng", "읽기/듣기", "ENG_quiz_202611.html"],
       ["word", "단어", "Word_quiz_202611.html"]
@@ -530,7 +545,7 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
         if (!s.party) { s.party = true; localStorage.setItem("study-today-v1", JSON.stringify(s)); setTimeout(party, 400); }
       } catch (e) { setTimeout(party, 400); }
     }
-  })();  show("graph-quiz-days-v1", "p-clock", 5);
+  })();  show("graph-quiz-days-v1", "p-graph", 5); show("clock-quiz-days-v2", "p-clock", 5);
   show("gugudan-quiz-days-v2", "p-gugu"); // 구구단 2단계 (2026-11-30)
   show("hangul-quiz-days-v2", "p-kor"); // 맞춤법 2단계 (2026-11-30)
   // 한자 카드: 4A(50장)·5A(49장) 중 다 본 섹션과 '알아요' 글자 수
