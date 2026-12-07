@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#B8283A">
+<meta name="theme-color" content="#8C1A2A">
 <title>지호의 공부방</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: 크리스마스 (2026-11-30) — 꼬마전구 줄·웃는 트리 인사 카드 → 오늘의 공부 → 과목 카드. 눈 내리는 빨간 바탕 + 흰 카드, 초록·금색·빨강 포인트
-   예전 핑크·유니콘 판은 scratchpad backup_index_unicorn.html */
+/* Layout: 호두까기 인형 무대 (2026-12-07) — 금별 가랜드·빨간 커튼 무대 위 호두까기 인형 병정·트리·선물 인사 카드 → 오늘의 공부 → 과목 카드.
+   빨간 벨벳 극장 커튼 바탕(세로 주름 + #7A1424 → #A3202F) + 금색 반짝이, 흰 카드, 금색·남색 포인트. 바로 전 초록 크리스마스 판은 scratchpad before_nutcracker/index.html */
 :root {
-  --bg: #B8283A; --blush: #FDE4E4; --card: #FFFFFF; --ink: #3F3440; --muted: #7A6B76; --line: #E9DCD6;
+  --bg: #8C1A2A; --blush: #FDE4E4; --card: #FFFFFF; --ink: #3F3440; --muted: #7A6B76; --line: #E9DCD6;
   --pink: #D24D5A; --pink-soft: #FDECEC; --pink-line: #EFB3B5;
   --xgreen: #3E9461; --xgreen-soft: #E6F4EA; --xgreen-line: #B9DEC5; --gold: #E8B84A;
   --mint: #8FD6C4; --lav: #C7B6F2; --lav-soft: #F1ECFD; --sky: #6FB4E6; --sky-soft: #E6F3FC; --butter: #FFE08A;
@@ -24,10 +24,10 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.6;
   background-color: var(--bg);
-  /* 쌓인 눈송이 무늬 */
-  background-image: radial-gradient(circle, rgba(255,255,255,.32) 2.5px, transparent 3px), radial-gradient(circle, rgba(255,214,120,.22) 2px, transparent 2.5px), linear-gradient(180deg, #C8323F 0%, #A61F31 100%);
-  background-attachment: scroll, scroll, fixed;
-  background-size: 34px 34px, 34px 34px, 100% 100%; background-position: 0 0, 17px 17px, 0 0;
+  /* 빨간 벨벳 커튼 주름 + 금색 반짝이 */
+  background-image: radial-gradient(circle, rgba(255,226,140,.8) 1.8px, transparent 2.4px), repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 14px, rgba(255,255,255,.05) 22px, rgba(0,0,0,.14) 36px), linear-gradient(180deg, #7A1424 0%, #A3202F 55%, #8C1A2A 100%);
+  background-attachment: scroll, fixed, fixed;
+  background-size: 64px 58px, 100% 100%, 100% 100%; background-position: 0 0, 0 0, 0 0;
   padding: calc(20px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 a { -webkit-tap-highlight-color: transparent; }
@@ -39,11 +39,18 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 .dino { width: 260px; max-width: 100%; height: auto; }
 .dino .bob { animation: bob 2.6s ease-in-out infinite; }
+.dino .fly { animation: fly 4s ease-in-out infinite; }
+@keyframes fly { 0%,100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(8px, -7px) rotate(2deg); } }
+.dino .smoke { animation: smoke 3s ease-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.dino .smoke.s2 { animation-delay: 1.5s; }
+@keyframes smoke { 0% { transform: translateY(4px) scale(.6); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-14px) scale(1.2); opacity: 0; } }
+.dino .win { animation: glow 3.2s ease-in-out infinite; } .dino .win.w2 { animation-delay: 1.1s; } .dino .win.w3 { animation-delay: 2.2s; }
+@keyframes glow { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .dino .twinkle { animation: twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .dino .twinkle.t2 { animation-delay: .6s; } .dino .twinkle.t3 { animation-delay: 1.2s; }
 @keyframes twinkle { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.6); opacity: .5; } }
-h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(--pink); margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: #B5263A; margin: 0; line-height: 1.3; text-wrap: balance; }
 .date { font-family: var(--display); font-size: 22px; margin: 0; }
 .lead { margin: 0; font-size: 20px; color: var(--muted); }
 .subjects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -77,26 +84,28 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: var(
 .subject.kor { border-color: var(--xgreen-line); background: linear-gradient(180deg, var(--xgreen-soft), var(--card) 60%); }
 .kor .go { background: var(--xgreen); }
 /* 크리스마스 꾸미기 */
-.hero { position: relative; overflow: hidden; padding-top: 34px; border-color: var(--pink-line); background: linear-gradient(180deg, #FDE4E4 0%, #FFF8F3 45%, var(--card) 80%); }
+.hero { position: relative; overflow: hidden; padding-top: 34px; border-color: var(--pink-line); background: linear-gradient(180deg, #FFF3D6 0%, #FFF9EC 45%, var(--card) 80%); }
+.dino .wave { animation: wave 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 10% 95%; }
+@keyframes wave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
 .lights { position: absolute; left: 0; top: 0; width: 100%; height: 40px; }
-.lights .bulb { animation: blink 1.6s ease-in-out infinite; }
+.lights .bulb { animation: blink 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .lights .b2 { animation-delay: .4s; } .lights .b3 { animation-delay: .8s; } .lights .b4 { animation-delay: 1.2s; }
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-.xmas { margin: 0; font-family: var(--display); font-size: 21px; color: var(--xgreen); background: var(--xgreen-soft); border: 2px dashed var(--xgreen-line); border-radius: 99px; padding: 4px 18px; }
-.xmas b { color: var(--pink); font-weight: 400; font-size: 1.2em; }
-.group::before { content: "❄"; font-size: .7em; opacity: .55; }
+@keyframes blink { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
+.xmas { margin: 0; font-family: var(--display); font-size: 21px; color: #C2185B; background: #FFF0F5; border: 2px dashed #F7A8C4; border-radius: 99px; padding: 4px 18px; }
+.xmas b { color: #D9A21F; font-weight: 400; font-size: 1.2em; }
+.group::before { content: "★"; color: #F5D27A; font-size: .7em; opacity: .55; }
 .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .snow i { position: absolute; top: -20px; color: #FFFFFF; font-style: normal; text-shadow: 0 0 3px rgba(120, 160, 200, .6); animation: fall linear infinite; }
 @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(18px, 52vh) rotate(180deg); } 100% { transform: translate(-6px, 106vh) rotate(360deg); } }
 .wrap { position: relative; z-index: 1; }
-/* 빨간 바탕 위: 과목 제목은 흰색, 카드 테두리는 금색·초록 */
-.group, .math-h, .eng-h, .kor-h { color: #FFFFFF; text-shadow: 0 2px 0 rgba(110, 10, 25, .35); }
+/* 빨간 커튼 바탕 위: 과목 제목은 흰색, 카드 테두리는 금색 */
+.group, .math-h, .eng-h, .kor-h { color: #FFFFFF; text-shadow: 0 2px 0 rgba(60, 8, 16, .5); }
 .group::after, .math-h::after, .eng-h::after, .kor-h::after { background: linear-gradient(90deg, #F5D27A, rgba(255, 255, 255, .25)); }
 .group::before { opacity: .9; }
-.note { color: #FFE9B8; }
-.hero { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25, .25); }
-section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25, .25); }
-.subject { box-shadow: 0 5px 0 rgba(110, 10, 25, .25); }
+.note { color: #FFF4D6; }
+.hero { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .4); }
+section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .4); }
+.subject { box-shadow: 0 5px 0 rgba(60, 8, 16, .4); }
 .subject.math { border-color: #F2D78A; background: linear-gradient(180deg, #FFF6DC, var(--card) 60%); }
 .math .go { background: #D9A21F; }
 .math .tag { background: #FFF6DC; color: #9A6E08; }
@@ -107,7 +116,7 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
 /* 휴대폰 세로 화면: 화면 폭에 비례 */
 /* 오늘의 공부: 오늘 한 과목과 안 한 과목 */
 .today { background: var(--card); border: 3px solid var(--pink-line); border-radius: 24px; padding: 16px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
-.today-h { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--pink); }
+.today-h { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #2B3B78; }
 .today-n { font-size: 18px; color: var(--muted); white-space: nowrap; }
 .today-n b { color: var(--good); font-weight: 400; }
 .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -128,14 +137,16 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
 .party .conf { position: absolute; top: -30px; border-radius: 3px; }
 .party .rainbow { position: absolute; left: 50%; top: 40%; z-index: 1; width: min(560px, 96vw); height: auto; filter: none; }
 .party .crown { position: absolute; left: 50%; z-index: 3; font-size: 54px; line-height: 1; }
-.cheer { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 2; width: max-content; max-width: 92vw; text-align: center; font-family: var(--display); line-height: 1.15; }
-.cheer b { display: block; font-weight: 400; font-size: 60px; color: #E7799D; -webkit-text-stroke: 2px #FFFFFF; paint-order: stroke fill; text-shadow: 0 4px 0 #FFFFFF, 0 6px 16px rgba(196, 83, 122, .45); white-space: nowrap; }
-.cheer span { display: inline-block; margin-top: 10px; font-size: 26px; color: #8A5BC9; background: rgba(255, 255, 255, .92); border: 3px solid #E9DDFB; border-radius: 99px; padding: 6px 20px; }
+.cheer { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 2; width: max-content; max-width: 92vw; text-align: center; font-family: var(--display); line-height: 1.15;
+  background: rgba(255, 255, 255, .94); border: 4px solid #FFD25E; border-radius: 30px; padding: 14px 28px 18px; box-shadow: 0 8px 0 rgba(60, 8, 16, .35), 0 0 0 8px rgba(255, 255, 255, .45); }
+.cheer b { display: block; font-weight: 400; font-size: 60px; color: #D62E6E; text-shadow: 0 3px 0 #FFE08A; white-space: nowrap; }
+.cheer span { display: inline-block; margin-top: 10px; font-size: 26px; color: #FFFFFF; background: #F04E5E; border-radius: 99px; padding: 6px 20px; }
 
 @media (max-width: 560px), (orientation: portrait) {
   .cheer b { font-size: clamp(38px, 12vw, 96px); }
   .cheer span { font-size: clamp(20px, 5.6vw, 44px); padding: 1.5vw 5vw; }
-  body { font-size: clamp(20px, 5.2vw, 42px); padding-top: calc(3vw + env(safe-area-inset-top, 0px)); background-size: 8vw 8vw, 8vw 8vw, 100% 100%; background-position: 0 0, 4vw 4vw, 0 0; }
+  .cheer { padding: 3vw 6vw 4vw; border-radius: 7vw; }
+  body { font-size: clamp(20px, 5.2vw, 42px); padding-top: calc(3vw + env(safe-area-inset-top, 0px)); background-size: 13vw 12vw, 100% 100%, 100% 100%; background-position: 0 0, 0 0, 0 0; }
   .wrap { max-width: none; gap: 4vw; }
   .hero { border-radius: 7vw; padding: 5vw 4.5vw; gap: 2.5vw; }
   .dino { width: 68vw; }
@@ -163,75 +174,126 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
   .chip .c-name { font-size: clamp(15px, 4.6vw, 36px); }
   .sticker { width: 10.5vw; height: 10.5vw; margin-top: 1vw; }
 }
-@media (prefers-reduced-motion: reduce) { .sticker.on { animation: none; } .subject { transition: none; } .dino .bob, .dino .twinkle, .lights .bulb { animation: none; } .snow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sticker.on { animation: none; } .subject { transition: none; } .dino .bob, .dino .wave, .dino .twinkle, .dino .fly, .dino .smoke, .dino .win, .lights .bulb { animation: none; } .snow { display: none; } }
 </style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="wrap">
   <section class="hero">
-    <!-- 꼬마전구 줄 (반짝반짝) -->
+    <!-- 별 가랜드 (반짝반짝) -->
     <svg class="lights" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 6 Q50 26 100 8 T200 8 T300 8 T400 6" fill="none" stroke="#3E9461" stroke-width="2.5"/>
-      <g>
-        <ellipse class="bulb" cx="25" cy="22" rx="5" ry="7" fill="#F15B66"/><ellipse class="bulb b2" cx="62" cy="22" rx="5" ry="7" fill="#F5C343"/>
-        <ellipse class="bulb b3" cx="100" cy="15" rx="5" ry="7" fill="#6FB4E6"/><ellipse class="bulb b4" cx="138" cy="22" rx="5" ry="7" fill="#7CCB8F"/>
-        <ellipse class="bulb" cx="175" cy="20" rx="5" ry="7" fill="#F28BB6"/><ellipse class="bulb b2" cx="212" cy="20" rx="5" ry="7" fill="#F15B66"/>
-        <ellipse class="bulb b3" cx="250" cy="22" rx="5" ry="7" fill="#F5C343"/><ellipse class="bulb b4" cx="288" cy="18" rx="5" ry="7" fill="#6FB4E6"/>
-        <ellipse class="bulb" cx="325" cy="22" rx="5" ry="7" fill="#7CCB8F"/><ellipse class="bulb b2" cx="362" cy="18" rx="5" ry="7" fill="#F28BB6"/>
+      <path d="M0 6 Q50 26 100 8 T200 8 T300 8 T400 6" fill="none" stroke="#D9B25A" stroke-width="2"/>
+      <g stroke="#B88F30" stroke-width=".8" stroke-linejoin="round">
+        <path class="bulb" d="M25 12 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#F5C343"/>
+        <path class="bulb b2" d="M62 13 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#FFFFFF"/>
+        <path class="bulb b3" d="M100 6 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#F5C343"/>
+        <path class="bulb b4" d="M138 13 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#C9D3FF"/>
+        <path class="bulb" d="M175 11 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#F5C343"/>
+        <path class="bulb b2" d="M212 11 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#FFFFFF"/>
+        <path class="bulb b3" d="M250 13 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#F5C343"/>
+        <path class="bulb b4" d="M288 9 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#C9D3FF"/>
+        <path class="bulb" d="M325 13 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#F5C343"/>
+        <path class="bulb b2" d="M362 9 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#FFFFFF"/>
       </g>
     </svg>
-    <!-- 웃는 크리스마스트리와 선물, 눈사람 (새로 그린 그림) -->
-    <svg class="dino" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="별을 단 웃는 크리스마스트리 옆에 선물 상자와 눈사람이 있는 그림">
-      <!-- 눈송이 -->
-      <g fill="#B9D7EE">
-        <path class="twinkle" d="M24 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
-        <path class="twinkle t2" d="M214 46 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
-        <path class="twinkle t3" d="M30 120 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+    <!-- 호두까기 인형 무대: 빨간 커튼 아래 반짝이는 트리, 선물, 호두를 든 호두까기 인형 병정 (새로 그린 그림) -->
+    <svg class="dino" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="빨간 커튼이 드리운 무대 위에서 호두까기 인형 병정이 호두를 들고 웃고 있고, 옆에는 반짝이는 크리스마스트리와 선물 상자가 있는 그림">
+      <defs>
+        <linearGradient id="stageBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3F86"/><stop offset=".7" stop-color="#6D5BB8"/><stop offset="1" stop-color="#C9A6E6"/></linearGradient>
+        <radialGradient id="spot" cx=".5" cy=".9" r=".6"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
+        <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9E1B2E"/><stop offset=".5" stop-color="#D2394B"/><stop offset="1" stop-color="#9E1B2E"/></linearGradient>
+      </defs>
+      <rect x="4" y="4" width="232" height="212" rx="26" fill="url(#stageBg)"/>
+      <!-- 창밖 눈송이·별 -->
+      <g fill="#FFFFFF">
+        <path class="twinkle" d="M70 40 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+        <path class="twinkle t2" d="M176 46 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/>
+        <path class="twinkle t3" d="M150 30 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z"/>
+        <circle cx="96" cy="34" r="1.5"/><circle cx="198" cy="70" r="1.3"/><circle cx="56" cy="74" r="1.4"/><circle cx="186" cy="100" r="1.2"/>
       </g>
-      <circle cx="58" cy="76" r="3.5" fill="#F5C343"/><circle cx="190" cy="92" r="3.5" fill="#F28BB6"/><circle cx="206" cy="128" r="3" fill="#7CCB8F"/>
-      <!-- 눈 덮인 땅 -->
-      <ellipse cx="120" cy="204" rx="112" ry="14" fill="#FFFFFF" stroke="#CFE3F1" stroke-width="3"/>
-      <g class="bob">
-        <!-- 줄기 -->
-        <rect x="108" y="170" width="24" height="24" rx="4" fill="#B07A52"/>
-        <!-- 트리 세 단 -->
-        <path d="M120 112 L178 178 Q120 188 62 178 Z" fill="#4FA36B" stroke="#3E8A58" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M120 74 L166 134 Q120 144 74 134 Z" fill="#5DB57A" stroke="#3E8A58" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M120 40 L152 92 Q120 100 88 92 Z" fill="#6CC487" stroke="#3E8A58" stroke-width="3" stroke-linejoin="round"/>
-        <!-- 눈이 살짝 쌓인 가지 끝 -->
-        <path d="M66 176 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-        <path d="M150 176 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-        <!-- 금색 줄 장식 -->
-        <path d="M82 128 Q120 146 160 126" fill="none" stroke="#E8B84A" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M72 170 Q120 186 170 166" fill="none" stroke="#E8B84A" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- 방울 -->
-        <circle class="twinkle" cx="98" cy="88" r="5" fill="#F15B66"/><circle class="twinkle t2" cx="144" cy="86" r="5" fill="#6FB4E6"/>
-        <circle cx="86" cy="150" r="6" fill="#F28BB6"/><circle class="twinkle t3" cx="156" cy="152" r="6" fill="#F5C343"/>
-        <circle cx="120" cy="160" r="5" fill="#6FB4E6"/><circle class="twinkle" cx="102" cy="132" r="4.5" fill="#F5C343"/><circle cx="142" cy="128" r="4.5" fill="#F15B66"/>
-        <!-- 얼굴 -->
-        <ellipse cx="110" cy="110" rx="4" ry="5" fill="#3F3440"/><ellipse cx="130" cy="110" rx="4" ry="5" fill="#3F3440"/>
-        <circle cx="111.5" cy="108" r="1.5" fill="#FFFFFF"/><circle cx="131.5" cy="108" r="1.5" fill="#FFFFFF"/>
-        <ellipse cx="102" cy="119" rx="5" ry="3" fill="#F28BB6" opacity=".7"/><ellipse cx="138" cy="119" rx="5" ry="3" fill="#F28BB6" opacity=".7"/>
-        <path d="M114 118 q6 6 12 0" fill="none" stroke="#3F3440" stroke-width="2.6" stroke-linecap="round"/>
-        <!-- 꼭대기 별 -->
-        <path class="twinkle" d="M120 14 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#F5C343" stroke="#E2A93A" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- 무대 조명 -->
+      <ellipse cx="120" cy="150" rx="78" ry="80" fill="url(#spot)"/>
+      <!-- 나무 무대 바닥 -->
+      <path d="M4 178 H236 V190 Q236 216 210 216 H30 Q4 216 4 190z" fill="#E2AE78"/>
+      <path d="M4 178 H236" stroke="#F5C343" stroke-width="3"/>
+      <path d="M60 180 L40 216 M120 180 V216 M180 180 L200 216" stroke="#C98D57" stroke-width="1.6"/>
+      <!-- 크리스마스트리 -->
+      <g>
+        <rect x="38" y="162" width="10" height="16" fill="#8A5A38"/>
+        <path d="M43 70 L20 108 h12 L14 138 h13 L8 168 h70 L59 138 h13 L54 108 h12z" fill="#2F8A57"/>
+        <g fill="#F04C5A"><circle cx="34" cy="120" r="3.2"/><circle cx="58" cy="150" r="3.2"/><circle cx="26" cy="156" r="3"/></g>
+        <g fill="#F5C343"><circle cx="50" cy="100" r="3"/><circle cx="40" cy="140" r="3.2"/><circle cx="66" cy="160" r="2.6"/></g>
+        <g fill="#9FD0F5"><circle cx="54" cy="124" r="2.8"/><circle cx="28" cy="140" r="2.4"/></g>
+        <path d="M24 112 q20 10 38 -4 M18 146 q26 12 52 -6" fill="none" stroke="#FFF3B8" stroke-width="1.6" stroke-dasharray="1 3" stroke-linecap="round"/>
+        <path class="twinkle" d="M43 56 l3.5 7.2 8 1.2 -5.8 5.6 1.4 8 -7.1 -3.8 -7.1 3.8 1.4 -8 -5.8 -5.6 8 -1.2z" fill="#F5C343"/>
       </g>
       <!-- 선물 상자 -->
-      <rect x="26" y="168" width="34" height="30" rx="4" fill="#F15B66"/>
-      <rect x="40" y="168" width="6" height="30" fill="#FFE08A"/><rect x="26" y="178" width="34" height="6" fill="#FFE08A"/>
-      <path d="M43 168 q-12 -12 -14 -2 q2 6 14 2 q12 4 14 -2 q-2 -10 -14 2z" fill="#FFE08A" stroke="#E2B94A" stroke-width="1.5"/>
-      <rect x="62" y="180" width="24" height="20" rx="3" fill="#8FC9F0"/>
-      <rect x="71" y="180" width="5" height="20" fill="#FFFFFF"/>
-      <!-- 눈사람 -->
-      <circle cx="192" cy="180" r="20" fill="#FFFFFF" stroke="#CFE3F1" stroke-width="3"/>
-      <circle cx="192" cy="146" r="14" fill="#FFFFFF" stroke="#CFE3F1" stroke-width="3"/>
-      <circle cx="187" cy="143" r="2" fill="#3F3440"/><circle cx="197" cy="143" r="2" fill="#3F3440"/>
-      <path d="M192 148 l9 2 -9 2z" fill="#F29A4A"/>
-      <ellipse cx="184" cy="150" rx="3" ry="2" fill="#F28BB6" opacity=".7"/><ellipse cx="200" cy="150" rx="3" ry="2" fill="#F28BB6" opacity=".7"/>
-      <path d="M178 158 q14 8 28 0 l2 6 q-16 8 -32 0z" fill="#F15B66"/>
-      <path d="M180 136 q12 -20 26 -4 z" fill="#F15B66"/><rect x="178" y="133" width="30" height="6" rx="3" fill="#FFFFFF"/><circle cx="208" cy="128" r="4" fill="#FFFFFF"/>
-      <circle cx="192" cy="176" r="2" fill="#3F3440"/><circle cx="192" cy="186" r="2" fill="#3F3440"/>
+      <g>
+        <rect x="168" y="152" width="28" height="26" rx="3" fill="#7A5BC0"/><rect x="179" y="152" width="6" height="26" fill="#F5C343"/>
+        <path d="M182 152 q-10 -10 -12 -2 q4 4 12 2 q10 -10 12 -2 q-4 4 -12 2z" fill="#F5C343"/>
+        <rect x="198" y="160" width="24" height="18" rx="3" fill="#F04C5A"/><rect x="207" y="160" width="5" height="18" fill="#FFFFFF"/>
+        <path d="M209.5 160 q-8 -8 -10 -1 q3 3 10 1 q8 -8 10 -1 q-3 3 -10 1z" fill="#FFFFFF"/>
+      </g>
+      <!-- 호두 -->
+      <g transform="translate(166 184)">
+        <ellipse cx="0" cy="0" rx="9" ry="7.5" fill="#B9834F"/>
+        <path d="M-1 -7 q3 7 0 14" fill="none" stroke="#8A5A38" stroke-width="1.6"/>
+        <path d="M-6 -3 q2 2 0 5 M5 -3 q-2 2 0 5" fill="none" stroke="#8A5A38" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <!-- 호두까기 인형 병정 -->
+      <g class="bob">
+        <ellipse cx="120" cy="197" rx="26" ry="4" fill="#9C6B3E" opacity=".45"/>
+        <!-- 다리·장화 -->
+        <rect x="105" y="150" width="13" height="32" rx="3" fill="#2F55A8"/><rect x="122" y="150" width="13" height="32" rx="3" fill="#2F55A8"/>
+        <path d="M107 150 v30 M133 150 v30" stroke="#FFFFFF" stroke-width="1.6"/>
+        <path d="M102 180 h17 v10 q0 5 -5 5 h-14 q-4 0 -4 -4 q0 -4 6 -5z" fill="#2B2430"/>
+        <path d="M121 180 h17 l0 6 q6 1 6 5 q0 4 -4 4 h-14 q-5 0 -5 -5z" fill="#2B2430"/>
+        <rect x="103" y="178" width="16" height="3" fill="#F5C343"/><rect x="121" y="178" width="16" height="3" fill="#F5C343"/>
+        <!-- 팔(왼쪽: 호두 들기) -->
+        <rect x="88" y="110" width="13" height="30" rx="6.5" fill="#D62F3F" transform="rotate(14 94 112)"/>
+        <circle cx="90" cy="142" r="6.5" fill="#FFFFFF" stroke="#E6D9D2" stroke-width="1"/>
+        <ellipse cx="88" cy="134" rx="6" ry="5" fill="#B9834F"/><path d="M88 129.5 q2 4.5 0 9" fill="none" stroke="#8A5A38" stroke-width="1.2"/>
+        <!-- 몸(빨간 재킷) -->
+        <rect x="100" y="106" width="40" height="46" rx="9" fill="#D62F3F"/>
+        <rect x="114" y="106" width="12" height="46" fill="#FFFFFF" opacity=".92"/>
+        <g stroke="#F5C343" stroke-width="2.4" stroke-linecap="round"><path d="M106 117 h28 M106 127 h28 M106 137 h28"/></g>
+        <g fill="#F5C343"><circle cx="120" cy="117" r="2.4"/><circle cx="120" cy="127" r="2.4"/><circle cx="120" cy="137" r="2.4"/></g>
+        <rect x="100" y="144" width="40" height="8" fill="#2B2430"/><rect x="115" y="143" width="10" height="10" rx="2" fill="none" stroke="#F5C343" stroke-width="2.4"/>
+        <!-- 견장 -->
+        <ellipse cx="101" cy="108" rx="9" ry="4.5" fill="#F5C343"/><ellipse cx="139" cy="108" rx="9" ry="4.5" fill="#F5C343"/>
+        <path d="M94 111 v4 M97 112 v4 M100 112 v4 M103 112 v4 M137 112 v4 M140 112 v4 M143 112 v4 M146 111 v4" stroke="#E2A93A" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- 팔(오른쪽: 경례하듯 흔들기) -->
+        <g class="wave">
+          <path d="M141 113 L155 90" stroke="#D62F3F" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="157" cy="85" r="6.5" fill="#FFFFFF" stroke="#E6D9D2" stroke-width="1"/>
+        </g>
+        <!-- 머리 -->
+        <rect x="102" y="70" width="36" height="40" rx="11" fill="#FFE1CF"/>
+        <rect x="99" y="78" width="6" height="22" rx="3" fill="#FFFFFF"/><rect x="135" y="78" width="6" height="22" rx="3" fill="#FFFFFF"/>
+        <path d="M110 82 q4 -3 7 0 M123 82 q4 -3 7 0" fill="none" stroke="#2B2430" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="113.5" cy="88" r="2.8" fill="#2B2430"/><circle cx="126.5" cy="88" r="2.8" fill="#2B2430"/>
+        <circle cx="114.5" cy="87" r="1" fill="#FFFFFF"/><circle cx="127.5" cy="87" r="1" fill="#FFFFFF"/>
+        <ellipse cx="108" cy="96" rx="4" ry="2.6" fill="#F7A8B4"/><ellipse cx="132" cy="96" rx="4" ry="2.6" fill="#F7A8B4"/>
+        <circle cx="120" cy="94" r="2.6" fill="#F2A98F"/>
+        <!-- 수염과 웃는 입 -->
+        <path d="M102 100 q2 18 18 18 q16 0 18 -18 q-4 7 -18 7 q-14 0 -18 -7z" fill="#FFFFFF"/>
+        <path d="M110 99 q5 -4 10 0 q5 -4 10 0 q-5 4 -10 1 q-5 3 -10 -1z" fill="#FFFFFF" stroke="#E6D9D2" stroke-width=".8"/>
+        <path d="M113 104 h14 q0 6 -7 6 q-7 0 -7 -6z" fill="#B3404A"/><path d="M114.5 104 h11 v2 h-11z" fill="#FFFFFF"/>
+        <!-- 높은 모자 -->
+        <path d="M104 74 L106 44 Q120 38 134 44 L136 74z" fill="#2B3B78"/>
+        <rect x="103" y="66" width="34" height="8" rx="2" fill="#F5C343"/>
+        <path d="M102 74 h36 q-2 5 -18 5 q-16 0 -18 -5z" fill="#1E2550"/>
+        <path d="M120 49 l2.4 4.9 5.4 .8 -3.9 3.8 .9 5.4 -4.8 -2.5 -4.8 2.5 .9 -5.4 -3.9 -3.8 5.4 -.8z" fill="#F5C343"/>
+        <ellipse cx="120" cy="34" rx="6" ry="9" fill="#F04C5A"/><path d="M120 26 q4 6 0 14" fill="none" stroke="#FFB1BC" stroke-width="1.4"/>
+      </g>
+      <!-- 빨간 커튼 -->
+      <path d="M4 30 Q4 4 30 4 H210 Q236 4 236 30 V34 Q206 50 180 30 Q150 50 120 30 Q90 50 60 30 Q34 50 4 34z" fill="url(#curtain)"/>
+      <path d="M4 34 Q34 50 60 30 Q90 50 120 30 Q150 50 180 30 Q206 50 236 34" fill="none" stroke="#F5C343" stroke-width="3"/>
+      <g fill="#F5C343"><circle cx="60" cy="31" r="3"/><circle cx="120" cy="31" r="3"/><circle cx="180" cy="31" r="3"/></g>
+      <path d="M4 30 V190 Q16 120 30 40 Q22 36 4 30z" fill="#B5263A"/>
+      <path d="M236 30 V190 Q224 120 210 40 Q218 36 236 30z" fill="#B5263A"/>
+      <path d="M12 44 Q14 110 8 170 M228 44 Q226 110 232 170" fill="none" stroke="#8E1A2B" stroke-width="2"/>
     </svg>
     <h1><span class="nw">안녕, 지호야!</span> <span class="nw">반가워!</span></h1>
     <p class="date" id="today"></p>
@@ -290,30 +352,18 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
   <nav class="subjects" aria-label="수학 퀴즈 고르기">
     <a class="subject math" href="Math_quiz_202611.html">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="8" y="8" width="104" height="104" rx="20" fill="#FFFFFF" stroke="#E0AE36" stroke-width="5"/>
-        <g fill="none" stroke-width="4">
-          <circle cx="32" cy="88" r="8" stroke="#E7799D"/><circle cx="32" cy="68" r="8" stroke="#E7799D"/>
-          <circle cx="60" cy="88" r="8" stroke="#3E9461"/><circle cx="60" cy="68" r="8" stroke="#3E9461"/><circle cx="60" cy="48" r="8" stroke="#3E9461"/><circle cx="60" cy="28" r="8" stroke="#3E9461"/>
-          <circle cx="88" cy="88" r="8" stroke="#E0AE36"/><circle cx="88" cy="68" r="8" stroke="#E0AE36"/><circle cx="88" cy="48" r="8" stroke="#E0AE36"/>
-        </g>
-        <line x1="18" y1="102" x2="102" y2="102" stroke="#4A3448" stroke-width="4" stroke-linecap="round"/>
+        <rect x="8" y="16" width="70" height="62" rx="10" fill="#FFFFFF" stroke="#E0AE36" stroke-width="4"/>
+        <rect x="8" y="16" width="70" height="16" rx="8" fill="#E0AE36"/><rect x="8" y="26" width="70" height="6" fill="#E0AE36"/>
+        <g fill="#4A3448"><circle cx="22" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="50" cy="44" r="3"/><circle cx="64" cy="44" r="3"/><circle cx="22" cy="58" r="3"/><circle cx="50" cy="58" r="3"/><circle cx="64" cy="58" r="3"/></g>
+        <circle cx="36" cy="58" r="6" fill="none" stroke="#E7799D" stroke-width="3"/>
+        <circle cx="82" cy="78" r="30" fill="#FFFFFF" stroke="#3E9461" stroke-width="4"/>
+        <line x1="82" y1="78" x2="82" y2="58" stroke="#3E9461" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="82" y1="78" x2="96" y2="84" stroke="#E7799D" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="82" cy="78" r="3.5" fill="#4A3448"/>
+        <g fill="none" stroke-width="3"><circle cx="18" cy="100" r="5" stroke="#E7799D"/><circle cx="32" cy="100" r="5" stroke="#3E9461"/><circle cx="32" cy="88" r="5" stroke="#3E9461"/></g>
       </svg>
-      <span class="name">표와 그래프</span>
-      <span class="progress" id="p-graph">5일 · 50문제</span>
-      <span class="go">시작하기</span>
-    </a>
-    <a class="subject math" href="Clock_quiz_202611.html">
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#E0AE36" stroke-width="5"/>
-        <g font-family="Jua, sans-serif" font-size="14" fill="#4A3448" text-anchor="middle" dominant-baseline="central">
-          <text x="60" y="18">12</text><text x="102" y="60">3</text><text x="60" y="102">6</text><text x="18" y="60">9</text>
-        </g>
-        <line x1="60" y1="60" x2="60" y2="30" stroke="#3E9461" stroke-width="4" stroke-linecap="round"/>
-        <line x1="60" y1="60" x2="80" y2="68" stroke="#E7799D" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="60" cy="60" r="5" fill="#4A3448"/>
-      </svg>
-      <span class="name">시계·달력</span>
-      <span class="progress" id="p-clock">5일 · 50문제</span>
+      <span class="name">수학 공부</span>
+      <span class="progress" id="p-math">5일 · 50문제</span>
       <span class="go">시작하기</span>
     </a>
     <a class="subject math" href="Gugudan_quiz_202611.html">
@@ -369,8 +419,8 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
   (function () {
     const x = document.getElementById("xmas"), m = d.getMonth() + 1, day = d.getDate();
     const left = Math.round((new Date(d.getFullYear(), 11, 25) - new Date(d.getFullYear(), d.getMonth(), day)) / 864e5);
-    if (left === 0) x.innerHTML = "🎅 메리 크리스마스, 지호야! 🎄";
-    else if (left > 0 && left <= 40) x.innerHTML = `🎄 크리스마스까지 <b>${left}</b>일 남았어!`;
+    if (left === 0) x.innerHTML = "🎄 메리 크리스마스, 지호야! ⭐";
+    else if (left > 0 && left <= 40) x.innerHTML = `🎄 크리스마스까지 <b>${left}</b>일!`;
     else return;
     x.hidden = false;
   })();
@@ -402,8 +452,7 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
       ["kor", "맞춤법", "Hangul_quiz_202611.html"],
       ["dict", "받아쓰기", "Dictation_quiz_202611.html"],
       ["hanja", "한자 카드", "Hanja_quiz_202611.html"],
-      ["clock", "시계·달력", "Clock_quiz_202611.html"],
-      ["graph", "표와 그래프", "Math_quiz_202611.html"],
+      ["math", "수학 공부", "Math_quiz_202611.html"],
       ["gugu", "구구단", "Gugudan_quiz_202611.html"],
       ["eng", "읽기/듣기", "ENG_quiz_202611.html"],
       ["word", "단어", "Word_quiz_202611.html"]
@@ -420,7 +469,7 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
       return `<a class="chip${d ? " done" : ""}" href="${href}"><span class="c-name">${name}</span><span class="sticker${d ? " on" : ""}" role="img" aria-label="${d ? "끝냈어요" : "아직"}">${d ? HEART : ""}</span></a>`;
     }).join("");
     document.getElementById("todayN").innerHTML = `<b>${cnt}</b> / ${SUBJ.length}`;
-    // 6과목을 다 끝낸 날: 하트·별 폭죽 (그날 처음 볼 때 한 번, '오늘의 공부' 제목을 누르면 다시)
+    // 모든 과목을 다 끝낸 날: 하트·별 폭죽 (그날 처음 볼 때 한 번, '오늘의 공부' 제목을 누르면 다시)
     if (cnt === SUBJ.length) {
       const box = document.querySelector(".today");
       box.classList.add("all");
@@ -463,25 +512,25 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
           {transform: "translate(-50%, 0) rotate(0deg)", opacity: 1, offset: .85},
           {transform: "translate(-50%, -20px)", opacity: 0}
         ], {duration: 4600, easing: "ease-out", fill: "both"});
-        // 1) 터지는 폭죽: 하트·별·리본 모양 + 크리스마스 그림 글자
+        // 1) 터지는 폭죽: 고른 한 종류 (2026-12-07부터 축하할 때마다 종류가 바뀜)
         const BOW_P = "M20 20 C14 12 4 8 3 14 C2 20 4 28 9 27 C13 26 17 23 20 20z M20 20 C26 12 36 8 37 14 C38 20 36 28 31 27 C27 26 23 23 20 20z M17 18 h6 v5 h-6z M18 23 L13 36 L17 34 L20 37 L19 23z M22 23 L27 36 L23 34 L20 37 L21 23z";
         const SHAPES = [HEART_P, STAR_P, BOW_P];
         const EMO = ["🎄", "🎁", "⛄", "🔔", "❄️", "⭐", "🦌", "🧦", "🎅", "🍪", "🤶", "🎀", "✨", "🕯️"];
         const HAT_SVG = '<path d="M6 30 Q9 6 31 5 Q25 16 34 30z" fill="#D62F3F"/><rect x="3" y="28" width="34" height="8" rx="4" fill="#FFFFFF" stroke="#E7D7DA" stroke-width="1.5"/><circle cx="32" cy="6" r="5" fill="#FFFFFF" stroke="#E7D7DA" stroke-width="1.5"/>', CANE_SVG = '<path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="rgba(150,30,45,.35)" stroke-width="9" stroke-linecap="round"/><path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="#E0313F" stroke-width="7" stroke-dasharray="4 5"/>';
+        const KINDS = ["hat", "cane", "🎄", "🎁", "⛄", "⭐", "❄️", "🦌", "🔔", "🍪", "🧦", "🎅"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
+        let ki = 0; try { ki = (Number(localStorage.getItem("xmas-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("xmas-fall-kind-v1", ki); } catch (e) {}
+        const KIND = KINDS[ki];
+        const mk = size => { // 고른 종류 하나 만들기
+          let el;
+          if (KIND === "hat" || KIND === "cane") { el = document.createElementNS(SVGNS, "svg"); el.setAttribute("viewBox", "0 0 40 40"); el.setAttribute("width", size); el.setAttribute("height", size); el.innerHTML = KIND === "hat" ? HAT_SVG : CANE_SVG; }
+          else { el = document.createElement("span"); el.className = "emo"; el.textContent = KIND; el.style.fontSize = size * .85 + "px"; }
+          return el;
+        };
         const bursts = reduce ? 1 : 6, per = reduce ? 14 : 24;
         for (let b = 0; b < bursts; b++) {
           const ox = W * (0.15 + 0.7 * ((b * 0.37 + 0.5) % 1)), oy = H * (0.2 + 0.25 * ((b * 0.53) % 1));
           for (let i = 0; i < per; i++) {
-            let el;
-            if (i % 3 === 2) {
-              el = document.createElement("span"); el.className = "emo"; el.textContent = EMO[(i + b * 5) % EMO.length];
-              el.style.fontSize = rnd(22, 40) + "px";
-            } else {
-              el = document.createElementNS(SVGNS, "svg");
-              const size = rnd(18, 42), color = COLORS[(i + b) % COLORS.length];
-              el.setAttribute("viewBox", "0 0 40 40"); el.setAttribute("width", size); el.setAttribute("height", size);
-              el.innerHTML = `<path d="${SHAPES[(i + b) % 3]}" fill="${color}" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>`;
-            }
+            const el = mk(rnd(26, 46));
             el.style.left = ox + "px"; el.style.top = oy + "px";
             layer.appendChild(el);
             const ang = Math.random() * Math.PI * 2, dist = (reduce ? 60 : 100) + Math.random() * Math.min(W, H) * 0.38;
@@ -494,11 +543,9 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
           }
         }
         if (!reduce) {
-          // 2) 위에서 흔들흔들 떨어지는 산타 모자·지팡이 사탕·크리스마스 그림
+          // 2) 위에서 흔들흔들 떨어지는 그림 (고른 한 종류)
           for (let i = 0; i < 42; i++) {
-            let el;
-            if (i % 3 === 2) { el = document.createElement("span"); el.className = "emo"; el.textContent = EMO[i % EMO.length]; el.style.fontSize = rnd(26, 42) + "px"; }
-            else { el = document.createElementNS(SVGNS, "svg"); const s = rnd(30, 50); el.setAttribute("viewBox", "0 0 40 40"); el.setAttribute("width", s); el.setAttribute("height", s); el.innerHTML = i % 3 ? CANE_SVG : HAT_SVG; }
+            const el = mk(rnd(30, 50));
             el.style.left = rnd(0, W - 40) + "px"; el.style.top = "-60px";
             layer.appendChild(el);
             const sway = rnd(30, 70) * (i % 2 ? 1 : -1), spin = rnd(-40, 40);
@@ -508,18 +555,6 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
               {transform: `translate(${-sway}px, ${H * 0.7}px) rotate(${-spin}deg)`, offset: 0.66},
               {transform: `translate(${sway * 0.5}px, ${H + 80}px) rotate(${spin}deg)`}
             ], {duration: rnd(3600, 5400), delay: rnd(200, 2000), easing: "linear", fill: "both"});
-          }
-          // 3) 함께 내리는 흰 눈송이
-          for (let i = 0; i < 24; i++) {
-            const el = document.createElement("span"); el.className = "emo"; el.textContent = "❄";
-            el.style.cssText = `left:${rnd(0, W)}px;top:-30px;font-size:${rnd(14, 26)}px;color:#FFFFFF;`;
-            layer.appendChild(el);
-            const drift = rnd(-50, 50);
-            el.animate([
-              {transform: "translate(0, 0) rotate(0deg)", opacity: 1},
-              {transform: `translate(${drift}px, ${H * 0.5}px) rotate(180deg)`, opacity: 1, offset: 0.5},
-              {transform: `translate(${-drift}px, ${H + 40}px) rotate(360deg)`, opacity: .6}
-            ], {duration: rnd(4200, 6000), delay: rnd(0, 2200), easing: "linear", fill: "both"});
           }
           // 4) 칭찬 멘트 둘레에서 반짝반짝
           for (let i = 0; i < 12; i++) {
@@ -544,9 +579,9 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
         if (!s.party) { s.party = true; localStorage.setItem("study-today-v1", JSON.stringify(s)); setTimeout(party, 400); }
       } catch (e) { setTimeout(party, 400); }
     }
-  })();  show("graph-quiz-days-v1", "p-graph", 5); show("clock-quiz-days-v2", "p-clock", 5);
-  show("gugudan-quiz-days-v2", "p-gugu"); // 구구단 2단계 (2026-11-30)
-  show("hangul-quiz-days-v2", "p-kor"); // 맞춤법 2단계 (2026-11-30)
+  })();  show("math-study-days-v1", "p-math"); // 수학 공부: 시계·달력 + 표와 그래프 (2026-12-07)
+  show("gugudan-quiz-days-v3", "p-gugu"); // 구구단 3단계: 매번 새 숫자 (2026-12-07)
+  show("hangul-quiz-days-v3", "p-kor"); // 맞춤법 3단계: 문제 은행 (2026-12-07)
   // 한자 카드: 4A(50장)·5A(49장) 중 다 본 섹션과 '알아요' 글자 수
   try {
     const h = JSON.parse(localStorage.getItem("hanja-study-v1"));
@@ -557,7 +592,7 @@ section.today { border: 4px solid #F2C766; box-shadow: 0 6px 0 rgba(110, 10, 25,
       else if (fin.length || known) document.getElementById("p-hanja").innerHTML = `${fin.length ? `<b>${fin[0]}</b> 봤어요 · ` : ""}💖${known}자`;
     }
   } catch (e) {}
-  show("english-quiz-days-v1", "p-eng");
+  show("english-quiz-days-v2", "p-eng"); // 읽기/듣기 2단계: 문제 은행 (2026-12-07)
   // 받아쓰기: 9~14급, 급수마다 빈칸 채우기 + 받아쓰기
   try {
     const s = JSON.parse(localStorage.getItem("dictation-quiz-9-14-v1"));

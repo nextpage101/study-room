@@ -208,7 +208,7 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 
 <script>
 const NAME = "지호";
-// 2단계 (2026-11-30): 여러 단 섞기·앞 빈칸·크기 비교·같은 값 찾기·두 단계 이야기 문제
+// 3단계 (2026-12-07): 2단계와 같은 다섯 묶음, 숫자는 나올 때마다 새로 (2단계 2026-11-30)
 const SEC = {
   1: ["섞어서 곱셈", "여러 단이 섞여도 척척이구나!"],
   2: ["빈칸 채우기", "앞 빈칸, 뒤 빈칸 모두 찾아냈어!"],
@@ -224,25 +224,6 @@ const X = (a, b, c, d) => ({type: "x", a, b, c, d});
 const S = (a, b, opts) => ({type: "s", a, b, opts});
 const E = (a, b, c) => ({type: "e", a, b, c});
 const T = (text, a, b, op, c, unit) => ({type: "t", text, a, b, op, c, unit});
-const RAW = {
-  1: [C(7,6), C(8,7), C(9,8), C(6,9), C(7,7), C(8,4), C(9,6), C(6,7), C(8,9), C(9,9)],
-  2: [F(7,8), B(6,7), F(9,4), B(8,6), F(6,6), B(9,7), F(8,3), B(7,9), F(4,7), F(9,6)],
-  3: [X(3,8,5,5), X(4,6,3,8), X(7,6,8,5), X(9,3,4,7), X(6,8,7,7), X(2,9,3,6), X(8,8,9,7), X(5,9,6,7), X(4,9,6,6), X(7,8,9,6)],
-  4: [S(4,6,[[3,7],[3,8],[2,9]]), E(2,9,3), S(3,6,[[2,9],[4,5],[2,8]]), E(4,8,8), S(6,4,[[3,9],[8,3],[5,5]]),
-      E(3,4,6), S(9,4,[[6,6],[5,7],[8,5]]), E(2,8,4), S(8,3,[[4,7],[5,5],[6,4]]), E(6,6,4)],
-  5: [
-    T("한 봉지에 사탕이 4개씩 들어 있어요. 3봉지를 사고, 친구에게 2개를 더 받았어요. 사탕은 모두 몇 개일까요?", 4, 3, "+", 2, "개"),
-    T("꽃 한 송이에 꽃잎이 5장이에요. 꽃 6송이에서 꽃잎 3장이 떨어졌어요. 남은 꽃잎은 몇 장일까요?", 5, 6, "-", 3, "장"),
-    T("한 줄에 의자가 7개씩 3줄 있고, 따로 의자 4개가 더 있어요. 의자는 모두 몇 개일까요?", 7, 3, "+", 4, "개"),
-    T("쿠키를 한 접시에 6개씩 4접시 담았어요. 그중 5개를 먹었어요. 남은 쿠키는 몇 개일까요?", 6, 4, "-", 5, "개"),
-    T("토끼 한 마리의 다리는 4개예요. 토끼 5마리와 다리가 2개인 닭 1마리가 있어요. 다리는 모두 몇 개일까요?", 4, 5, "+", 2, "개"),
-    T("연필이 한 묶음에 8자루씩 3묶음 있어요. 동생에게 6자루를 주었어요. 남은 연필은 몇 자루일까요?", 8, 3, "-", 6, "자루"),
-    T(`${NAME}는 하루에 동화책을 2권씩 7일 동안 읽었어요. 그리고 3권을 더 읽었어요. 모두 몇 권일까요?`, 2, 7, "+", 3, "권"),
-    T("구슬을 한 상자에 9개씩 4상자 담았어요. 그중 6개를 잃어버렸어요. 남은 구슬은 몇 개일까요?", 9, 4, "-", 6, "개"),
-    T("케이크 한 판을 8조각으로 잘랐어요. 케이크 2판과 따로 조각 케이크 3개가 있어요. 케이크 조각은 모두 몇 개일까요?", 8, 2, "+", 3, "개"),
-    T("스티커가 한 장에 6개씩 붙어 있어요. 5장 중에서 스티커 4개를 썼어요. 남은 스티커는 몇 개일까요?", 6, 5, "-", 4, "개")
-  ]
-};
 function skip(a, n) { return Array.from({length: n}, (_, i) => a * (i + 1)).join(", "); }
 const NUM = ["①", "②", "③"];
 const expr = s => `<span class="expr">${s}</span>`;
@@ -274,7 +255,54 @@ function makeQ(sec, r) {
   return {sec, q: r.text, f: [{a: ans, s: r.unit}],
     hint: `두 번에 나눠서 풀어 보자! 먼저 곱셈 ${r.a} × ${r.b}, 그다음 ${r.c}${r.unit} ${r.op === "+" ? "더하기" : "빼기"}!`};
 }
-const QS = [1, 2, 3, 4, 5].flatMap(s => RAW[s].map(r => makeQ(s, r))).map((q, i) => ({...q, n: i + 1}));
+// 3단계 (2026-12-07): 같은 다섯 묶음이지만 숫자가 나올 때마다 새로 정해진다(답을 외울 수 없게).
+const Rn = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pkn = a => a[Math.floor(Math.random() * a.length)];
+const BIG = [3, 4, 6, 7, 8, 9, 6, 7, 8, 9];          // 어려운 단이 더 자주 나오게
+const PAIRS = []; for (let x = 2; x <= 9; x++) for (let y = 2; y <= 9; y++) PAIRS.push([x, y]);
+const byP = {}; PAIRS.forEach(([x, y]) => (byP[x * y] = byP[x * y] || []).push([x, y]));
+const MULTI = Object.keys(byP).map(Number).filter(p => byP[p].some(([x, y]) => byP[p].some(([u, v]) => u !== x && u !== y)));
+function rowX() {
+  if (Math.random() < .25) { const p = pkn(MULTI), ps = shuf(byP[p]); const [a, b] = ps[0]; const [c, d] = ps.find(([u]) => u !== a && u !== b) || ps[1]; return X(a, b, c, d); }
+  let a, b, c, d; do { a = Rn(2, 9); b = Rn(3, 9); c = Rn(2, 9); d = Rn(3, 9); } while (a * b === c * d || Math.abs(a * b - c * d) > 12 || a === c);
+  return X(a, b, c, d);
+}
+function rowS() {
+  const p = pkn(MULTI), ps = shuf(byP[p]), [a, b] = ps[0], right = ps.find(([u]) => u !== a && u !== b);
+  const wr = []; while (wr.length < 2) { const [x, y] = pkn(PAIRS), q = x * y; if (q !== p && Math.abs(q - p) <= 6 && !wr.some(([u, v]) => u * v === q)) wr.push([x, y]); }
+  return S(a, b, shuf([right, ...wr]));
+}
+function rowE() {
+  let a, b, c; do { a = Rn(2, 9); b = Rn(2, 9); c = Rn(2, 9); } while (c === a || c === b || (a * b) % c || a * b / c > 9 || a * b / c < 2);
+  return E(a, b, c);
+}
+const STORY = [
+  [(a, b, c) => `한 봉지에 사탕이 ${a}개씩 들어 있어요. ${b}봉지를 사고, 친구에게 ${c}개를 더 받았어요. 사탕은 모두 몇 개일까요?`, "+", "개"],
+  [(a, b, c) => `꽃 한 송이에 꽃잎이 ${a}장이에요. 꽃 ${b}송이에서 꽃잎 ${c}장이 떨어졌어요. 남은 꽃잎은 몇 장일까요?`, "-", "장"],
+  [(a, b, c) => `한 줄에 의자가 ${a}개씩 ${b}줄 있고, 따로 의자 ${c}개가 더 있어요. 의자는 모두 몇 개일까요?`, "+", "개"],
+  [(a, b, c) => `쿠키를 한 접시에 ${a}개씩 ${b}접시 담았어요. 그중 ${c}개를 먹었어요. 남은 쿠키는 몇 개일까요?`, "-", "개"],
+  [(a, b, c) => `연필이 한 묶음에 ${a}자루씩 ${b}묶음 있어요. 동생에게 ${c}자루를 주었어요. 남은 연필은 몇 자루일까요?`, "-", "자루"],
+  [(a, b, c) => `${NAME}는 하루에 동화책을 ${a}권씩 ${b}일 동안 읽었어요. 그리고 ${c}권을 더 읽었어요. 모두 몇 권일까요?`, "+", "권"],
+  [(a, b, c) => `구슬을 한 상자에 ${a}개씩 ${b}상자 담았어요. 그중 ${c}개를 잃어버렸어요. 남은 구슬은 몇 개일까요?`, "-", "개"],
+  [(a, b, c) => `스티커가 한 장에 ${a}개씩 붙어 있어요. ${b}장 중에서 스티커 ${c}개를 썼어요. 남은 스티커는 몇 개일까요?`, "-", "개"],
+  [(a, b, c) => `달걀이 한 줄에 ${a}개씩 ${b}줄 있어요. 그중 ${c}개로 빵을 만들었어요. 남은 달걀은 몇 개일까요?`, "-", "개"],
+  [(a, b, c) => `풍선을 한 묶음에 ${a}개씩 ${b}묶음 샀어요. 풍선 가게에서 ${c}개를 선물로 더 주었어요. 풍선은 모두 몇 개일까요?`, "+", "개"],
+  [(a, b, c) => `한 상자에 크리스마스 방울이 ${a}개씩 ${b}상자 있어요. 트리에 ${c}개를 달았어요. 상자에 남은 방울은 몇 개일까요?`, "-", "개"],
+  [(a, b, c) => `양말 한 켤레는 2짝이에요. 양말 ${b}켤레와 짝이 없는 양말 ${c}짝이 있어요. 양말은 모두 몇 짝일까요?`, "+", "짝", 2]
+];
+function rowT() {
+  const [txt, op, unit, fixA] = pkn(STORY), a = fixA || Rn(3, 9), b = Rn(3, 9);
+  let c = Rn(2, 9); if (op === "-" && c >= a * b) c = Rn(1, a * b - 1);
+  return T(txt(a, b, c), a, b, op, c, unit);
+}
+const MAKE = {
+  1: () => C(pkn(BIG), Rn(3, 9)),
+  2: () => coin2() ? F(Rn(3, 9), pkn(BIG)) : B(pkn(BIG), Rn(3, 9)),
+  3: rowX, 4: k => k % 2 ? rowE() : rowS(), 5: rowT
+};
+function coin2() { return Math.random() < .5; }
+const QS = [1, 2, 3, 4, 5].flatMap(s => Array.from({length: 10}, (_, k) => ({sec: s, gen: () => makeQ(s, MAKE[s](k))}))).map((q, i) => ({...q, n: i + 1}));
+const genQ = t => ({...t, ...t.gen()});
 
 // 하루 10문제: 묶음마다 2문제씩, 묶음이 섞이도록 배치 (원래 문제 번호)
 const DAYS = [0, 1, 2, 3, 4].map(d => {
@@ -286,7 +314,7 @@ const DAYS = [0, 1, 2, 3, 4].map(d => {
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
 const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "gugudan-quiz-days-v2"; // 2단계 (v1은 1단계 기록)
+const KEY = "gugudan-quiz-days-v3"; // 3단계 자동 생성 (v2·v1 기록은 남김)
 const fresh = () => ({days: DAYS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
 let state = load() || fresh();
 let cur = null, tries = 0, clockTimer = null;
@@ -396,6 +424,8 @@ function sheetSend(row) {
 function reportDay(subj, day, bag, base, score, memo) {
   const fast = Object.values(bag.fast || {}).reduce((a, b) => a + b, 0);
   const retry = new Set(bag.extra || []).size;
+  const peek = Object.keys(bag.peek || {}).length;
+  if (peek) memo = [memo, "정답 본 문제 " + peek].filter(Boolean).join(" · ");
   sheetSend({subj, day, score, total: base.length, retry, fast, memo: memo || ""});
 }
 window.addEventListener("online", sheetFlush);
@@ -423,7 +453,7 @@ const retryList = (bag, base) => [...base, ...(bag.extra || [])];
 const missOf = (bag, base) => base.filter(id => bag.res[id] !== true && !(bag.clear || {})[id]);
 const missLeft = (bag, base) => missOf(bag, base).length > 0;
 function addRetry(bag, base) {
-  const miss = missOf(bag, base);
+  const miss = missOf(bag, base).filter(id => timesRetried(bag, id) < 3); // 같은 틀은 3번까지 다시
   if (!miss.length) return 0;
   bag.extra = [...(bag.extra || []), ...shuf(miss)]; save();
   return miss.length;
@@ -451,7 +481,7 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${KID}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
-      <p class="lead">구구단 2단계! 한 번 더 생각하는 문제야~</p>
+      <p class="lead">구구단 3단계! 매번 새로운 숫자가 나와~</p>
     </section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
@@ -474,7 +504,7 @@ function renderQ() {
   let added = 0;
   if (d.i >= retryList(d, base).length && !(added = addRetry(d, base))) return finishDay();
   const re = d.i >= base.length;
-  const q = QS[retryList(d, base)[d.i] - 1]; tries = 0; armWait();
+  const q = genQ(QS[retryList(d, base)[d.i] - 1]); tries = 0; armWait();
   let html = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${countText(d, base, "Day " + (cur + 1))}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, d.i * 10)}%"></i></div>
     <section class="card"><div class="sec">${re ? "🔁 다시 풀기 · " : ""}${SEC[q.sec][0]}</div>
@@ -530,7 +560,7 @@ function check(q, ins) {
   }
   const first = ins.find((el, k) => !ok[k]);
   const acts = [["다시 해 볼게!", () => { first.focus(); first.select(); }]];
-  if (tries >= 2) acts.push(["같이 정답 보기", () => showAnswer(q, ins), "soft"]);
+  if (tries >= 3) acts.push(["같이 정답 보기", () => showAnswer(q, ins), "soft"]);
   popup("try", oops(), part + hint, acts);
 }
 
@@ -567,6 +597,7 @@ function answerText(q) {
 function showAnswer(q, ins) {
   const res = state.days[cur].res;
   if (!(q.n in res)) res[q.n] = false;
+  { const bg = state.days[cur]; (bg.peek = bg.peek || {})[q.n] = (bg.peek[q.n] || 0) + 1; }
   save();
   ins.forEach((el, k) => { el.value = q.f[k].a; el.classList.remove("again"); el.classList.add("ok"); el.readOnly = true; });
   $("btns").innerHTML = "";
@@ -640,13 +671,15 @@ function renderCelebrate() {
 }
 
 function confetti() {
-  // 크리스마스 축하: 산타 모자·지팡이 사탕·크리스마스 그림이 흔들흔들 떨어진다 (2026-12-04)
+  // 크리스마스 축하: 산타 모자·지팡이 사탕·크리스마스 그림 중 한 종류가 흔들흔들 떨어진다 (2026-12-04, 2026-12-07 한 종류씩 돌아가며)
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("confetti"), ctx = cv.getContext("2d"); cv.hidden = false;
   const W = cv.width = innerWidth, H = cv.height = innerHeight;
-  const EMO = ["🎄", "🎁", "⛄", "🔔", "❄️", "⭐", "🦌", "🧦", "🎅", "🍪", "🤶", "🕯️"];
+  const KINDS = ["hat", "cane", "🎄", "🎁", "⛄", "⭐", "❄️", "🦌", "🔔", "🍪", "🧦", "🎅"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
+  let ki = 0; try { ki = (Number(localStorage.getItem("xmas-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("xmas-fall-kind-v1", ki); } catch (e) {}
+  const KIND = KINDS[ki];
   const ps = Array.from({length: 66}, (_, i) => ({x: Math.random() * W, y: -40 - Math.random() * H * .5, vx: (Math.random() - .5) * 1.2, vy: 2.2 + Math.random() * 2.6,
-    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: i % 3, e: EMO[i % EMO.length], s: 28 + Math.random() * 20}));
+    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: KIND === "hat" ? 0 : KIND === "cane" ? 1 : 2, e: KIND, s: 28 + Math.random() * 20}));
   const hat = () => {
     ctx.fillStyle = "#D62F3F"; ctx.beginPath(); ctx.moveTo(-14, 9); ctx.quadraticCurveTo(-11, -14, 11, -15); ctx.quadraticCurveTo(5, -4, 14, 9); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#E7D7DA"; ctx.lineWidth = 1.5;

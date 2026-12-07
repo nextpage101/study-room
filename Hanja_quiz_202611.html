@@ -500,13 +500,15 @@ window.addEventListener("online", sheetFlush);
 setTimeout(sheetFlush, 1500);
 
 function confetti() {
-  // 크리스마스 축하: 산타 모자·지팡이 사탕·크리스마스 그림이 흔들흔들 떨어진다 (2026-12-04)
+  // 크리스마스 축하: 산타 모자·지팡이 사탕·크리스마스 그림 중 한 종류가 흔들흔들 떨어진다 (2026-12-04, 2026-12-07 한 종류씩 돌아가며)
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("confetti"), ctx = cv.getContext("2d"); cv.hidden = false;
   const W = cv.width = innerWidth, H = cv.height = innerHeight;
-  const EMO = ["🎄", "🎁", "⛄", "🔔", "❄️", "⭐", "🦌", "🧦", "🎅", "🍪", "🤶", "🕯️"];
+  const KINDS = ["hat", "cane", "🎄", "🎁", "⛄", "⭐", "❄️", "🦌", "🔔", "🍪", "🧦", "🎅"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
+  let ki = 0; try { ki = (Number(localStorage.getItem("xmas-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("xmas-fall-kind-v1", ki); } catch (e) {}
+  const KIND = KINDS[ki];
   const ps = Array.from({length: 66}, (_, i) => ({x: Math.random() * W, y: -40 - Math.random() * H * .5, vx: (Math.random() - .5) * 1.2, vy: 2.2 + Math.random() * 2.6,
-    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: i % 3, e: EMO[i % EMO.length], s: 28 + Math.random() * 20}));
+    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: KIND === "hat" ? 0 : KIND === "cane" ? 1 : 2, e: KIND, s: 28 + Math.random() * 20}));
   const hat = () => {
     ctx.fillStyle = "#D62F3F"; ctx.beginPath(); ctx.moveTo(-14, 9); ctx.quadraticCurveTo(-11, -14, 11, -15); ctx.quadraticCurveTo(5, -4, 14, 9); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#E7D7DA"; ctx.lineWidth = 1.5;
