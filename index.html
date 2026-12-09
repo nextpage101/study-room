@@ -363,7 +363,7 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
         <g fill="none" stroke-width="3"><circle cx="18" cy="100" r="5" stroke="#E7799D"/><circle cx="32" cy="100" r="5" stroke="#3E9461"/><circle cx="32" cy="88" r="5" stroke="#3E9461"/></g>
       </svg>
       <span class="name">수학 공부</span>
-      <span class="progress" id="p-math">5일 · 50문제</span>
+      <span class="progress" id="p-math">5일 · 75문제</span>
       <span class="go">시작하기</span>
     </a>
     <a class="subject math" href="Gugudan_quiz_202611.html">
@@ -579,7 +579,7 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
         if (!s.party) { s.party = true; localStorage.setItem("study-today-v1", JSON.stringify(s)); setTimeout(party, 400); }
       } catch (e) { setTimeout(party, 400); }
     }
-  })();  show("math-study-days-v1", "p-math"); // 수학 공부: 시계·달력 + 표와 그래프 (2026-12-07)
+  })();  show("math-study-days-v2", "p-math"); // 수학 공부: 표와 그래프 하루 15문제 (2026-12-09)
   show("gugudan-quiz-days-v3", "p-gugu"); // 구구단 3단계: 매번 새 숫자 (2026-12-07)
   show("hangul-quiz-days-v3", "p-kor"); // 맞춤법 3단계: 문제 은행 (2026-12-07)
   // 한자 카드: 4A(50장)·5A(49장) 중 다 본 섹션과 '알아요' 글자 수

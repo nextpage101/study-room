@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#E8F5FD">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: 첫 화면(환영 그림·그래프 그림·Day 카드) → Day 1~5, 하루 10문제(시계 3·달력 3·표와 그래프 4, 나올 때마다 새 숫자) → 하루 완료 → 5일 모두 완료 시 축하 */
+/* Layout: 첫 화면(환영 그림·그래프 그림·Day 카드) → Day 1~5, 하루 15문제(5단원 표와 그래프, 나올 때마다 새 숫자) → 하루 완료 → 5일 모두 완료 시 축하 */
 :root {
   --bg: #E8F5FD; --card: #FFFFFF; --ink: #1E3A52; --muted: #56738D; --line: #CBE5F5;
   --accent: #2A84C4; --accent-ink: #FFFFFF; --sun: #7CC8F2; --sun-soft: #DDF0FC;
@@ -241,14 +241,11 @@ const NAME = "지호";
 // 2학년 2학기 5단원 '표와 그래프' (2026-12-03 연구자 요청으로 시계·달력 대신). 5일 × 10문제
 // 수학 공부 (2026-12-07 연구자 요청): 시계·달력(4단원) + 표와 그래프(5단원)를 하나로.
 // 문제는 '틀'만 있고, 화면에 나올 때마다 숫자·날짜·자료·이름을 새로 만든다 → 답을 외워도 소용없고,
-// 정답을 본 문제도 다시 풀기에서는 다른 숫자로 나온다. 하루 10문제: 시계 3 · 달력 3 · 표와 그래프 4.
+// 정답을 본 문제도 다시 풀기에서는 다른 숫자로 나온다. 2026-12-09: 시계·달력을 빼고 표와 그래프만 하루 15문제.
 const SEC = {
-  1: ["시간과 분 바꾸기", "시간과 분을 척척 바꾸었어!"],
-  2: ["시각과 시간 이야기 문제", "이야기 문제도 차근차근 잘 풀었어!"],
-  3: ["달력 보기", "달력을 척척 읽는구나!"],
-  4: ["요일과 날수 생각하기", "요일과 날수를 잘 생각했어!"],
   5: ["자료와 표", "자료와 표를 꼼꼼하게 읽었어!"],
-  6: ["○ 그래프", "○ 그래프를 한눈에 읽었어!"]
+  6: ["○ 그래프", "○ 그래프를 한눈에 읽었어!"],
+  7: ["표와 그래프로 알아보기", "표와 그래프로 척척 알아냈어!"]
 };
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pk = a => a[Math.floor(Math.random() * a.length)];
@@ -330,78 +327,6 @@ const D31 = [1, 3, 5, 7, 8, 10, 12], D30 = [4, 6, 9, 11];
 
 // [묶음, 문제 만들기]
 const TPL = [
-  // ===== 1 시간과 분 바꾸기 (6) =====
-  [1, () => { let m; do m = R(62, 175); while (m % 60 === 0); return {q: `${m}분은 몇 시간 몇 분일까요?`, f: HM(Math.floor(m / 60), m % 60), hint: `60분이 1시간이야. ${m}분에서 60분씩 빼 보고, 남은 분을 세어 볼까?`}; }],
-  [1, () => { const h = R(1, 2), m = R(1, 11) * 5; return {q: `${h}시간 ${m}분은 모두 몇 분일까요?`, f: M(h * 60 + m), hint: `${h}시간은 몇 분일까? 1시간은 60분이야. 거기에 ${m}분을 더해 봐!`}; }],
-  [1, () => { const [A] = kids(1); let m = R(14, 28) * 5; if (m % 60 === 0) m += 5; return {q: `${A}는 ${pk(ACT)} ${m}분 동안 했어요. 몇 시간 몇 분 동안 했을까요?`, f: HM(Math.floor(m / 60), m % 60), hint: `60분이 1시간이야. ${m}분에서 60분씩 빼 보고, 남은 분을 세어 봐!`}; }],
-  [1, () => { const [A, B] = kids(2); let a, b; do { a = R(13, 22) * 5; b = R(1, 10) * 5; } while (a === 60 + b);
-    const c = choose([A, B], a > 60 + b ? 0 : 1);
-    return {q: `${A}는 ${a}분 동안, ${B}는 1시간 ${b}분 동안 수영을 했어요. 더 오래 수영한 사람을 찾아 번호를 써 보세요.`, ...c, hint: `1시간 ${b}분을 분으로 바꿔 볼까? 1시간은 60분이야.`}; }],
-  [1, () => { const [A] = kids(1); let x, y; do { x = R(6, 11) * 5; y = R(6, 11) * 5; } while (x + y <= 60 || x + y === 120);
-    return {q: `${A}는 숙제를 ${x}분, 피아노 연습을 ${y}분 했어요. 모두 몇 시간 몇 분 동안 했을까요?`, f: HM(Math.floor((x + y) / 60), (x + y) % 60), hint: `${x}분과 ${y}분을 더하면 몇 분일까? 그다음 60분을 1시간으로 바꿔 봐!`}; }],
-  [1, () => { const [A, B, C] = kids(3), h = R(1, 2), m = R(1, 11) * 5; let x; do x = R(65, 115); while (x % 60 === 0);
-    const wrong = coin() ? `${h + 1}시간은 ${(h + 1) * 100}분이야.` : `${x}분은 1시간 ${x - 50}분이야.`;
-    const st = [`${h}시간 ${m}분은 ${h * 60 + m}분이야.`, `${x}분은 ${Math.floor(x / 60)}시간 ${x % 60}분이야.`, wrong];
-    const o = shuf([0, 1, 2]), who = [A, B, C];
-    return {q: "잘못 말한 사람을 찾아 번호를 써 보세요.", choices: o.map((k, j) => `${NUMS[j]} ${who[j]}: ${st[k]}`), f: pickA(o.indexOf(2) + 1), hint: "1시간은 60분이야. 하나씩 분으로 바꿔서 맞는지 확인해 볼까?"}; }],
-  // ===== 2 시각과 시간 이야기 문제 (9) =====
-  [2, () => { const [A] = kids(1); let h, m, dur, t; do { h = R(1, 11); m = R(1, 11) * 5; dur = R(3, 11) * 5; t = m + dur; } while (t % 60 === 0);
-    return {q: `시계가 나타내는 시각에 ${A}는 ${pk(ACT)} 시작해서 ${dur}분 동안 했어요. 끝난 시각은 몇 시 몇 분일까요?`, f: T(t >= 60 ? h12(h + 1) : h, t % 60),
-      hint: t >= 60 ? `${h12(h + 1)}시가 되려면 몇 분이 더 필요할까? 그다음 남은 분을 더해 봐!` : `긴바늘이 ${dur}분만큼 더 가면 어디일까?`, clock: [h, m]}; }],
-  [2, () => { const [A] = kids(1); let h, m, dur, s; do { h = R(2, 11); m = R(1, 11) * 5; dur = R(3, 11) * 5; s = h * 60 + m - dur; } while (s % 60 === 0);
-    return {q: `${A}는 ${pk(ACT)} ${dur}분 동안 했더니 ${h}시 ${m}분이 되었어요. 시작한 시각은 몇 시 몇 분일까요?`, f: T(Math.floor(s / 60), s % 60), hint: `${h}시 ${m}분에서 거꾸로 ${dur}분을 가 볼까? 먼저 ${h}시까지 거꾸로 가 보자.`}; }],
-  [2, () => { const [A] = kids(1), h = R(8, 11), m1 = R(7, 11) * 5, m2 = R(1, m1 / 5 - 1) * 5;
-    return {q: `${A}는 ${h}시 ${m1}분에 도서관에 도착했어요. 도서관은 ${h + 1}시 ${m2}분에 문을 열어요. 몇 분을 기다려야 할까요?`, f: M(60 - m1 + m2), hint: `${h + 1}시까지 몇 분, 그다음 ${h + 1}시 ${m2}분까지 몇 분인지 나눠서 세어 볼까?`}; }],
-  [2, () => { const h = R(1, 4), H = R(1, 2), m = R(0, 5) * 5, mm = R(1, 6) * 5;
-    return {q: `영화가 오후 ${h}시${m ? ` ${m}분` : ""}에 시작해서 오후 ${h + H}시 ${m + mm}분에 끝났어요. 영화는 몇 시간 몇 분 동안 했을까요?`, f: HM(H, mm), hint: `오후 ${h}시${m ? ` ${m}분` : ""}에서 ${h + H}시${m ? ` ${m}분` : ""}까지 몇 시간일까? 그다음 남은 분을 세어 봐!`}; }],
-  [2, () => { const [A] = kids(1), s = R(8, 11), e = R(1, 5);
-    return {q: `${A}는 오전 ${s}시에 놀이공원에 들어가서 오후 ${e}시에 나왔어요. 놀이공원에 있었던 시간은 몇 시간일까요?`, f: one(12 - s + e, "시간"), hint: `오전 ${s}시에서 낮 12시까지 몇 시간, 낮 12시에서 오후 ${e}시까지 몇 시간인지 더해 봐!`}; }],
-  [2, () => { const [A] = kids(1), s = R(8, 10), w = R(6, 8);
-    return {q: `${A}는 밤 ${s}시에 잠들어서 다음 날 아침 ${w}시에 일어났어요. 몇 시간 동안 잤을까요?`, f: one(12 - s + w, "시간"), hint: `밤 ${s}시에서 밤 12시까지 몇 시간, 밤 12시에서 아침 ${w}시까지 몇 시간인지 더해 봐!`}; }],
-  [2, () => { const h = R(1, 11), m = R(8, 11) * 5;
-    return {q: `${h}시 ${m}분은 ${h + 1}시 몇 분 전일까요?`, f: one(60 - m, "분 전", `${h + 1}시`), hint: `${h}시 ${m}분에서 ${h + 1}시가 되려면 긴바늘이 몇 칸 더 가야 할까? 숫자 한 칸은 5분!`}; }],
-  [2, () => { const [A] = kids(1), h = R(2, 12), y = R(1, 3) * 5;
-    return {q: `${A}는 ${h}시 ${y}분 전에 집을 나섰어요. 집을 나선 시각은 몇 시 몇 분일까요?`, f: T(h - 1, 60 - y), hint: `${h}시가 되기 ${y}분 전이니까 아직 ${h}시가 안 됐어. 그럼 몇 시일까?`}; }],
-  [2, () => { let h, m, add, t; do { h = R(1, 10); m = R(1, 11) * 5; add = R(2, 10) * 5; t = m + add; } while (t % 60 === 0);
-    return {q: `시계를 보세요. 이 시각에서 1시간 ${add}분이 지나면 몇 시 몇 분일까요?`, f: T(h12(h + 1 + (t >= 60 ? 1 : 0)), t % 60), hint: `먼저 1시간 뒤가 몇 시인지 생각하고, 그다음 ${add}분을 더 가 볼까?`, clock: [h, m]}; }],
-  // ===== 3 달력 보기 (7) =====
-  [3, () => { const c = randCal(), d = R(1, c.days);
-    return {q: `달력을 보세요. ${c.mo}월 ${d}일은 무슨 요일일까요? 번호를 써 보세요.`, f: one(widx(dowOf(c, d)), "번"), choices: WEEK, cal: c, hint: `${d}일을 달력에서 찾아서 맨 위 요일 칸까지 올라가 봐!`}; }],
-  [3, () => { const c = randCal(), w = R(0, 6); let n = 0; for (let d = 1; d <= c.days; d++) if (dowOf(c, d) === w) n++;
-    return {q: `달력을 보세요. ${c.mo}월에 ${WK[w]}요일은 모두 몇 번 있을까요?`, f: one(n, "번"), cal: c, hint: `${WK[w]}요일 칸에 있는 날짜를 하나씩 세어 볼까?`}; }],
-  [3, () => { const c = randCal(), n = R(2, 4), w = R(0, 6), first = 1 + (w - c.start + 7) % 7;
-    return {q: `달력을 보세요. ${c.mo}월의 ${ORD[n]} ${WK[w]}요일은 며칠일까요?`, f: one(first + 7 * (n - 1), "일"), cal: c, hint: `${WK[w]}요일 칸을 위에서부터 첫째, 둘째… 세어 볼까? 빈칸은 세지 않아!`}; }],
-  [3, () => { const c = randCal(), [A] = kids(1), k = pk([7, 14]), d = R(1, c.days - k);
-    return {q: `달력을 보세요. ${A}의 생일은 ${c.mo}월 ${d}일이에요. 생일에서 ${k === 7 ? "1주일" : "2주일"} 뒤는 며칠일까요?`, f: one(d + k, "일"), cal: c, hint: `1주일은 7일! 달력에서 ${d}일을 찾고 바로 아래 칸을 보면 1주일 뒤야.`}; }],
-  [3, () => { const c = randCal();
-    return {q: `달력을 보세요. ${c.mo}월의 마지막 날은 며칠이고, 무슨 요일일까요?`, f: [{a: c.days, s: "일,"}, {p: "요일 번호", a: widx(dowOf(c, c.days)), s: "번"}], choices: WEEK, cal: c, hint: "달력의 맨 마지막 날짜를 찾고, 맨 위 요일 칸까지 올라가 봐!"}; }],
-  [3, () => { const c = randCal(), d = c.days - R(0, 2), k = R(2, 5), nm = c.mo % 12 + 1;
-    return {q: `달력을 보세요. ${c.mo}월 ${d}일에서 ${k}일 뒤는 몇 월 며칠일까요?`, f: MD(nm, d + k - c.days), cal: c, hint: `${c.mo}월은 ${c.days}일까지 있어. ${c.days}일 다음 날은 ${nm}월 1일이야!`}; }],
-  [3, () => { const c = randCal(), [A] = kids(1), len = R(4, 9), a = R(1, c.days - 10);
-    return {q: `달력을 보세요. ${A}의 캠프는 ${c.mo}월 ${a}일부터 ${a + len - 1}일까지예요. 캠프는 모두 며칠 동안일까요?`, f: one(len, "일"), cal: c, hint: `${a}일부터 ${a + len - 1}일까지 달력에서 하루씩 짚으며 세어 볼까? 첫날도 세어야 해!`}; }],
-  // ===== 4 요일과 날수 생각하기 (8) =====
-  [4, () => { const a = R(1, 10), w = R(0, 6); let b; do b = a + 7 * R(1, 2) + R(-3, 3); while (b === a || b > 31);
-    return {q: `어느 달 ${a}일이 ${WK[w]}요일이에요. 같은 달 ${b}일은 무슨 요일일까요? 번호를 써 보세요.`, f: one(widx((w + (b - a) % 7 + 7) % 7), "번"), choices: WEEK, hint: `같은 요일은 7일마다 다시 와. ${a}일에서 7일씩 뛰어 보고, 남은 날은 하루씩 세어 볼까?`}; }],
-  [4, () => { const mo = R(1, 12), d = R(8, 20), right = d + pk([7, -7, 14].filter(k => d + k <= 28)); const wr = new Set();
-    while (wr.size < 3) { const x = d + R(-6, 12); if (x >= 1 && x <= 28 && (x - d) % 7 !== 0) wr.add(x); }
-    const c = choose([right, ...wr].map(x => `${mo}월 ${x}일`), 0);
-    return {q: `${mo}월 ${d}일과 요일이 같은 날을 찾아 번호를 써 보세요.`, ...c, hint: `같은 요일은 7일마다 다시 와. ${d}에 7을 더하거나 빼 볼까?`}; }],
-  [4, () => { if (coin()) { const n = R(2, 5); return {q: `${n}주일은 며칠일까요?`, f: one(7 * n, "일"), hint: "1주일은 7일! 7씩 뛰어 세어 볼까?"}; }
-    let x; do x = R(10, 34); while (x % 7 === 0); return {q: `${x}일은 몇 주일 며칠일까요?`, f: [{a: Math.floor(x / 7), s: "주일"}, {a: x % 7, s: "일"}], hint: `7일이 1주일이야. ${x}에서 7씩 빼 보고, 남은 날을 세어 봐!`}; }],
-  [4, () => { if (coin()) { const y = R(2, 3); return {q: `${y}년은 몇 개월일까요?`, f: one(12 * y, "개월"), hint: "1년은 12개월! 12씩 더해 볼까?"}; }
-    let m; do m = R(13, 35); while (m % 12 === 0); return {q: `${m}개월은 몇 년 몇 개월일까요?`, f: [{a: Math.floor(m / 12), s: "년"}, {a: m % 12, s: "개월"}], hint: `12개월이 1년이야. ${m}에서 12씩 빼 보고, 남은 개월을 세어 봐!`}; }],
-  [4, () => { const w31 = coin(), right = pk(w31 ? D31 : D30), wrong = shuf(w31 ? [...D30, 2] : [...D31, 2]).slice(0, 3);
-    const c = choose([right, ...wrong].map(m => `${m}월`), 0);
-    return {q: `날수가 ${w31 ? 31 : 30}일인 달을 찾아 번호를 써 보세요.`, ...c, hint: "주먹을 쥐고 손등의 볼록한 곳(31일)과 오목한 곳(30일)으로 세어 볼까? 2월은 28일이나 29일이야!"}; }],
-  [4, () => { const [A] = kids(1); let mo; do mo = R(1, 12); while (mo === 2); const D = monthDays(mo), s = D - R(1, 4), e = R(1, 4), nm = mo % 12 + 1;
-    return {q: `${A}는 ${mo}월 ${s}일부터 ${nm}월 ${e}일까지 여행을 했어요. 여행한 날은 모두 며칠일까요?`, f: one(D - s + 1 + e, "일"), hint: `${mo}월은 ${D}일까지 있어! ${mo}월에 며칠, ${nm}월에 며칠인지 나눠서 세어 볼까?`}; }],
-  [4, () => { const [A] = kids(1), w = R(0, 6), a = R(1, 7), n = R(2, 4);
-    return {q: `${A}는 매주 ${WK[w]}요일에 수영을 가요. 이번 달 ${a}일이 ${WK[w]}요일이면, 이번 달에 ${ORD[n]}로 수영 가는 날은 며칠일까요?`, f: one(a + 7 * (n - 1), "일"), hint: `${a}일부터 7일씩 뛰어 보자! 첫째는 ${a}일, 둘째는?`}; }],
-  [4, () => { const [A, B, C] = kids(3);
-    const tru = shuf(["1주일은 7일이야.", "1년은 12개월이야.", "2주일은 14일이야.", "3월은 31일까지 있어.", "9월은 30일까지 있어.", "하루는 24시간이야.", "8월은 31일까지 있어."]).slice(0, 2);
-    const fal = pk(["4월은 31일까지 있어.", "1주일은 5일이야.", "1년은 10개월이야.", "2주일은 12일이야.", "6월은 31일까지 있어.", "하루는 12시간이야.", "11월은 31일까지 있어."]);
-    const st = [...tru, fal], o = shuf([0, 1, 2]), who = [A, B, C];
-    return {q: "잘못 말한 사람을 찾아 번호를 써 보세요.", choices: o.map((k, j) => `${NUMS[j]} ${who[j]}: ${st[k]}`), f: pickA(o.indexOf(2) + 1), hint: "하나씩 천천히 확인해 볼까? 주먹으로 달의 날수를 세어 봐도 좋아!"}; }],
   // ===== 5 자료와 표 (11) =====
   [5, () => { const d = dat(6), i = R(0, 3), x = d.cats[i]; return {q: `${x}${eul(x)} ${d.v} 친구는 몇 명일까요?`, f: one(d.cnt[i], "명"), vis: rawOf(d), hint: `${d.th.c[i][1]} 그림을 하나씩 세면서 ∨표를 해 볼까? 빠뜨리지 않게!`}; }],
   [5, () => { const d = dat(6); return {q: "조사한 친구는 모두 몇 명일까요?", f: one(d.sum, "명"), vis: rawOf(d), hint: "친구 이름을 하나씩 세면서 ∨표를 해 볼까?"}; }],
@@ -439,25 +364,45 @@ const TPL = [
       ["○ 그래프에 ○를 그리는 바른 방법을 찾아 번호를 써 보세요.", ["아래(또는 왼쪽)부터 한 칸에 하나씩 빈칸 없이 그려요.", "위에서부터 띄엄띄엄 그려요.", "한 칸에 ○를 여러 개 그려요."], "○는 한 칸에 하나씩, 빈칸 없이 차례대로 그려야 해!"],
       ["표에서 '합계' 칸의 수는 무엇을 나타낼까요? 번호를 써 보세요.", ["조사한 전체 수", "가장 많은 것의 수", "가장 적은 것의 수"], "합계는 모두 더한 수야!"],
       ["자료를 표로 정리할 때 빠뜨리거나 두 번 세지 않는 방법을 찾아 번호를 써 보세요.", ["센 자료에 ∨표를 하면서 세어요.", "생각나는 대로 세어요.", "많아 보이는 것만 세어요."], "센 자료에 표시를 해 두면 다시 세지 않아!"]];
-    const [q, items, hint] = pk(P); return {q, ...choose(items, 0), hint}; }]
+    const [q, items, hint] = pk(P); return {q, ...choose(items, 0), hint}; }],
+  // ===== 7 표와 그래프로 알아보기 (10) — 2026-12-09 =====
+  [7, () => { const d = dat(); return {q: "가장 많은 것과 가장 적은 것은 몇 명 차이가 날까요?", f: one(d.cnt[d.iMax] - d.cnt[d.iMin], "명"), vis: vg(d), hint: "○가 가장 높은 줄과 가장 낮은 줄을 찾아서 세어 보고, 큰 수에서 작은 수를 빼 봐!"}; }],
+  [7, () => { const d = dat(), o = d.cnt.map((_, k) => k).sort((x, y) => d.cnt[y] - d.cnt[x]), c = choose(d.cats, o[1]);
+    return {q: `두 번째로 많은 학생이 ${d.v} ${d.l}${eul(d.l)} 찾아 번호를 써 보세요.`, ...c, vis: tbl(d), hint: "표의 수를 큰 수부터 차례로 늘어놓아 볼까? 가장 큰 수 다음이 두 번째야!"}; }],
+  [7, () => { const d = dat(), i = R(0, 3), c = choose(d.cats, i);
+    return {q: `${d.cnt[i]}명이 ${d.v} ${d.l}${eul(d.l)} 찾아 번호를 써 보세요.`, ...c, vis: hg(d), hint: `줄마다 ○를 세어서 ${d.cnt[i]}개인 줄을 찾아봐!`}; }],
+  [7, () => { const d = dat(), i = R(0, 3), x = d.cats[i], cnt2 = d.cnt.map((v, k) => k === i ? 0 : v);
+    return {q: `조사한 학생은 모두 ${d.sum}명이에요. 그래프에서 '${x}'의 ○가 지워졌어요. ${x}${eul(x)} ${d.v} 학생은 몇 명일까요?`, f: one(d.cnt[i], "명"), vis: graphBox(`${d.th.t}별 학생 수`, d.l, d.cats, cnt2, Math.max(...d.cnt), "v", UNIT), hint: `남은 ○를 모두 세어 보고, ${d.sum}에서 그 수를 빼 볼까?`}; }],
+  [7, () => { const d = dat(), [A, B, C] = kids(3), i = R(0, 3); let j, w; do j = R(0, 3); while (j === i); do w = d.cnt[j] + pk([-2, -1, 1, 2]); while (w < 1);
+    const mx = d.cats[d.iMax], x = d.cats[i], y = d.cats[j];
+    const st = [`가장 많은 학생이 ${d.v} ${d.l}${eun(d.l)} ${mx}${josa(mx, "이야", "야")}.`, `${x}${eul(x)} ${d.v} 학생은 ${d.cnt[i]}명이야.`, `${y}${eul(y)} ${d.v} 학생은 ${w}명이야.`];
+    const o = shuf([0, 1, 2]), who = [A, B, C];
+    return {q: "그래프를 보고 잘못 말한 사람을 찾아 번호를 써 보세요.", choices: o.map((k, n) => `${NUMS[n]} ${who[n]}: ${st[k]}`), f: pickA(o.indexOf(2) + 1), vis: vg(d), hint: "친구 말을 하나씩 그래프와 맞춰 볼까? ○를 직접 세어 봐!"}; }],
+  [7, () => { let d, k, n; do { d = dat(); k = R(3, 6); n = d.cnt.filter(v => v < k).length; } while (n === 0 || n === 4);
+    return {q: `${k}명보다 적은 학생이 ${d.v} ${d.l}${eun(d.l)} 몇 가지일까요?`, f: one(n, "가지"), vis: vg(d), hint: `${k}명보다 적다는 건 ${k - 1}명, ${k - 2}명…이야. ${k}명은 들어가지 않아!`}; }],
+  [7, () => { const d = dat(), [i, j] = two(d), x = d.cats[i], y = d.cats[j];
+    return {q: `${y}${eul(y)} ${d.v} 학생은 ${x}${eul(x)} ${d.v} 학생보다 몇 명 더 적을까요?`, f: one(d.cnt[i] - d.cnt[j], "명"), vis: hg(d), hint: "두 줄의 ○를 각각 세어서 큰 수에서 작은 수를 빼 봐!"}; }],
+  [7, () => { const d = dat(6), i = R(0, 3), x = d.cats[i];
+    return {q: `자료를 ○ 그래프로 나타내려고 해요. '${x}'에는 ○를 몇 개 그려야 할까요?`, f: one(d.cnt[i], "개"), vis: rawOf(d), hint: `${d.th.c[i][1]} 그림을 하나씩 세면서 ∨표를 해 볼까? 한 명은 ○ 하나야!`}; }],
+  [7, () => { const d = dat(); return {q: "그래프를 보고 표를 만들었어요. 합계 칸 □에 알맞은 수를 써 보세요.", f: one(d.sum, "명"), vis: hg(d) + tbl(d, d.cnt, null), hint: "줄마다 ○를 세어서 모두 더해 볼까?"}; }],
+  [7, () => { const d = dat(), i = R(0, 3), x = d.cats[i];
+    return {q: `조사한 학생 중에서 ${x}${eul(x)} 고르지 않은 학생은 몇 명일까요?`, f: one(d.sum - d.cnt[i], "명"), vis: tbl(d), hint: `합계에서 '${x}' 칸의 수를 빼 볼까?`}; }]
 ];
 const QS = TPL.map(([sec, gen], i) => ({n: i + 1, sec, gen}));
 // 화면에 낼 때마다 새 숫자로 만든다
 const makeQ = t => ({...t, ...t.gen()});
 
-// 하루 10문제: 시계 3(묶음 1·2) · 달력 3(묶음 3·4) · 표와 그래프 4(묶음 5·6), 번갈아 놓는다
+// 하루 15문제 (2026-12-09): 표와 그래프만(묶음 5 자료와 표 · 6 ○ 그래프 · 7 표와 그래프로 알아보기). 시계·달력은 뺌
 const idsOf = (...s) => QS.filter(q => s.includes(q.sec)).map(q => q.n);
 const mixIds = (a, b) => { const o = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (i < a.length) o.push(a[i]); if (i < b.length) o.push(b[i]); } return o; };
-const CLK = mixIds(idsOf(2), idsOf(1)), CAL = mixIds(idsOf(3), idsOf(4)), GRA = mixIds(idsOf(5), idsOf(6));
-const DAYS = [0, 1, 2, 3, 4].map(d => {
-  const c = CLK.slice(d * 3, d * 3 + 3), k = CAL.slice(d * 3, d * 3 + 3), g = GRA.slice(d * 4, d * 4 + 4);
-  return [c[0], k[0], g[0], c[1], k[1], g[1], c[2], k[2], g[2], g[3]];
-});
+const ALL = mixIds(mixIds(idsOf(5), idsOf(6)), idsOf(7)); // 30개
+const PER_DAY = 15;
+const DAYS = [0, 1, 2, 3, 4].map(d => Array.from({length: PER_DAY}, (_, i) => ALL[(d * 12 + i) % ALL.length]));
 
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
 const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "math-study-days-v1"; // 2026-12-07 수학 공부(자동 생성). 예전 기록 graph-quiz-days-v1·clock-quiz-days-v2는 남김
+const KEY = "math-study-days-v2"; // 2026-12-09 표와 그래프 하루 15문제. 예전 기록 math-study-days-v1·graph-quiz-days-v1·clock-quiz-days-v2는 남김
 const fresh = () => ({days: DAYS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
 let state = load() || fresh();
 let cur = null, tries = 0, clockTimer = null;
@@ -629,7 +574,7 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${KID}${MINI}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
-      <p class="lead">시계·달력, 표와 그래프! 오늘도 같이 해보자~</p>
+      <p class="lead">표와 그래프! 오늘도 같이 해보자~</p>
     </section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
@@ -831,7 +776,7 @@ function renderCelebrate() {
   main.innerHTML = `<section class="card center celebrate">
     <div class="art">${TROPHY}${MASCOT("풍선을 들고 축하하는 시나모롤")}</div>
     <h2><span class="nw">축하해,</span> <span class="nw">${NAME}야!</span></h2>
-    <p class="q">${DAYS.length}일 동안 수학 문제 ${DAYS.flat().length}개를 모두 풀었어! 이제 ${NAME}는 시계·달력·그래프 박사야.</p>
+    <p class="q">${DAYS.length}일 동안 수학 문제 ${DAYS.flat().length}개를 모두 풀었어! 이제 ${NAME}는 표와 그래프 박사야.</p>
     <div class="badges">${DAYS.map((_, k) => `<span>Day ${k + 1} ✓</span>`).join("")}</div>
     <p class="lead">처음에 바로 맞힌 문제: <b>${total} / ${DAYS.flat().length}</b></p>
     ${record(DAYS.map((_, k) => k))}
