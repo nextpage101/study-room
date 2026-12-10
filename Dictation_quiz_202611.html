@@ -453,6 +453,7 @@ const TROPHY = `<svg class="trophy" viewBox="0 0 200 200" xmlns="http://www.w3.o
 
 // 오늘 한 공부를 첫 화면(오늘의 공부)에 알려 주는 기록. 날짜가 바뀌면 새로 시작한다
 function logToday(subj, label) {
+  if (/[?&]date=/.test(location.search)) return; // 미리 보기 날짜에서는 남기지 않음
   try {
     const k = "study-today-v1", n = new Date(), day = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
     let s = JSON.parse(localStorage.getItem(k)) || {};
@@ -473,11 +474,12 @@ const lvDone = k => state.lv[k].mc.done && state.lv[k].dict.done;
 /* ---------- 보호자 기록 보내기 (구글 시트) ----------
    Day(섹션)를 끝낼 때마다 과목·Day·점수를 보호자의 구글 시트에 한 줄 보낸다.
    인터넷이 안 되면 이 기기에 모아 두었다가 다음에 퀴즈를 열 때 다시 보낸다. */
+const IS_TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]date=/.test(location.search); // 미리보기에서는 시트로 보내지 않음 (2026-12-10)
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyNrz-5pALJx00it3LzFE39aT3N-ybech0PHhkLrE7Em4sy8oUSMISfSwSHzuGqRCub8w/exec";
 const SHEET_KEY = "jiho-study-2026";
 const SHEET_Q = "sheet-queue-v1";
 function sheetFlush() {
-  if (!SHEET_URL || !navigator.onLine) return;
+  if (!SHEET_URL || !navigator.onLine || IS_TEST) return;
   let q = [];
   try { q = JSON.parse(localStorage.getItem(SHEET_Q)) || []; } catch (e) {}
   if (!q.length) return;

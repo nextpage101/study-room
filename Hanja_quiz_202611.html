@@ -262,6 +262,21 @@ button.btn.again { background: var(--sun-soft); color: #6E5530; border: 2px soli
 }
 @media (prefers-reduced-motion: reduce) { .face { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .celebrate .trophy, .mascot.bob, .pop { animation: none; } }
+
+/* 요일별 과정 (2026-12-10) */
+.day.lock { opacity: .55; }
+.day.today { border-color: var(--sun); box-shadow: 0 0 0 3px var(--sun-soft, #FFF1C9); }
+.day .k { font-size: 17px; font-family: var(--display); white-space: nowrap; }
+.banner { background: var(--card); border: 2px dashed var(--sun); border-radius: 18px; padding: 12px 16px; text-align: center; margin: 0; }
+.qbox { display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--sun-soft); border: 3px solid var(--sun); border-radius: 18px; padding: 16px; }
+.qbox .big-ko { font-family: var(--display); font-size: 40px; margin: 0; }
+.opt .hz { font-family: var(--hanja); font-weight: 700; font-size: 44px; line-height: 1.1; }
+@media (max-width: 560px), (orientation: portrait) {
+  .day .k { font-size: clamp(16px, 4.6vw, 36px); }
+  .banner { border-radius: 4vw; padding: 3vw 4vw; }
+  .qbox .big-ko { font-size: clamp(30px, 9vw, 72px); }
+  .opt .hz { font-size: clamp(36px, 11vw, 88px); }
+}
 </style>
 </head>
 <body>
@@ -457,6 +472,7 @@ const TROPHY = `<svg class="trophy" viewBox="0 0 200 200" xmlns="http://www.w3.o
 </svg>`;
 
 function logToday(subj, label) {
+  if (/[?&]date=/.test(location.search)) return; // 미리 보기 날짜에서는 남기지 않음
   try {
     const k = "study-today-v1", n = new Date(), day = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
     let s = JSON.parse(localStorage.getItem(k)) || {};
@@ -470,11 +486,12 @@ function logToday(subj, label) {
 /* ---------- 보호자 기록 보내기 (구글 시트) ----------
    Day(섹션)를 끝낼 때마다 과목·Day·점수를 보호자의 구글 시트에 한 줄 보낸다.
    인터넷이 안 되면 이 기기에 모아 두었다가 다음에 퀴즈를 열 때 다시 보낸다. */
+const IS_TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]date=/.test(location.search); // 미리보기에서는 시트로 보내지 않음 (2026-12-10)
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyNrz-5pALJx00it3LzFE39aT3N-ybech0PHhkLrE7Em4sy8oUSMISfSwSHzuGqRCub8w/exec";
 const SHEET_KEY = "jiho-study-2026";
 const SHEET_Q = "sheet-queue-v1";
 function sheetFlush() {
-  if (!SHEET_URL || !navigator.onLine) return;
+  if (!SHEET_URL || !navigator.onLine || IS_TEST) return;
   let q = [];
   try { q = JSON.parse(localStorage.getItem(SHEET_Q)) || []; } catch (e) {}
   if (!q.length) return;
@@ -540,6 +557,7 @@ const knownIn = ns => ns.filter(n => state.mark[n] === "know").length;
 const againList = () => QS.filter(q => state.mark[q.n] === "again").map(q => q.n);
 
 function renderHome() {
+  if (HSCHED) return renderHSched();
   stopSound(); run = null;
   const again = againList(), known = knownIn(QS.map(q => q.n));
   const packBtns = s => PACKS.filter(p => p.sec === s).map(p => {
@@ -554,14 +572,15 @@ function renderHome() {
       <p class="lead">카드를 눌러 뒤집으면 뜻과 소리가 나와. 천천히 익혀 보자~</p>
       <p class="kcount">알아요 💖 <b>${known}</b> / ${QS.length}자</p>
     </section>
-    ${again.length ? `<div class="btns"><button class="btn" id="again">🔁 다시 볼 글자 ${again.length}개 보기</button></div>` : ""}
+    ${hBanner()}
+    ${again.length && !repOn() ? `<div class="btns"><button class="btn" id="again">🔁 다시 볼 글자 ${again.length}개 보기</button></div>` : ""}
     ${SETS.map(s => `<h3 class="sethead"><span class="lv lv${s}">${s}</span><span class="sn">${QS.filter(q => q.sec === s).length}자 · 한 번에 이어서</span></h3>
     <section class="days" aria-label="${s} 카드 묶음">${packBtns(s)}</section>`).join("")}`;
   main.querySelectorAll(".pack").forEach(b => b.addEventListener("click", () => {
     const p = PACKS.find(x => x.id === b.dataset.p);
     startRun({title: p.sec, ns: p.ns.slice(), pack: p}, state.pos[p.id] || 0);
   }));
-  if (again.length) $("again").addEventListener("click", () => startRun({title: "다시 볼 글자", ns: againList(), pack: null}));
+  if ($("again")) $("again").addEventListener("click", () => startRun({title: "다시 볼 글자", ns: againList(), pack: null}));
 }
 
 function startRun(r, at = 0) { run = {...r, i: at, flipped: false}; renderCard(); window.scrollTo(0, 0); }
@@ -598,7 +617,7 @@ function renderCard() {
     else if (f.classList.contains("on")) say(q);
   });
   $("say").addEventListener("click", () => say(q));
-  const mark = v => { state.mark[q.n] = v; run.i++; if (run.pack) state.pos[run.pack.id] = run.i < run.ns.length ? run.i : 0; save(); run.flipped = false; renderCard(); window.scrollTo(0, 0); };
+  const mark = v => { state.mark[q.n] = v; if (run.step != null) schedMark(q.n, v); else if (run.rep && v === "again") { run.cnt = run.cnt || {}; run.cnt[q.n] = (run.cnt[q.n] || 0) + 1; if (!run.ns.slice(run.i + 1).includes(q.n) && run.cnt[q.n] <= 2) run.ns.splice(Math.min(run.ns.length, run.i + 4), 0, q.n); } run.i++; if (run.pack) state.pos[run.pack.id] = run.i < run.ns.length ? run.i : 0; save(); run.flipped = false; renderCard(); window.scrollTo(0, 0); };
   $("know").addEventListener("click", () => mark("know"));
   $("againBtn").addEventListener("click", () => mark("again"));
   if ($("prev")) $("prev").addEventListener("click", () => { run.i--; run.flipped = false; renderCard(); });
@@ -606,6 +625,8 @@ function renderCard() {
 
 function finishRun() {
   stopSound();
+  if (run.step != null) return finishHLearn();
+  if (run.rep) { const u = [...new Set(run.ns)]; logToday("hanja", "다시 보기 반복"); sheetSend({subj: "한자", day: "다시 보기 반복", score: 0, total: 0, retry: 0, fast: 0, memo: `다시 볼 글자 반복 ${u.length}자 · 카드 ${run.ns.length}장 · 남은 다시 볼 글자 ${u.filter(n => state.mark[n] === "again").length}`}); run.ns = u; }
   const ns = run.ns, k = knownIn(ns), again = ns.filter(n => state.mark[n] === "again");
   let all = false;
   if (run.pack) {
@@ -630,7 +651,228 @@ function finishRun() {
   window.scrollTo(0, 0);
 }
 
-renderHome();
+
+/* ---------- 요일별 과정 (2026-12-10 연구자 요청) ----------
+   월 4A 카드 · 화 4A 다시 볼 글자 · 수 5A 카드 · 목 5A 다시 볼 글자 · 금 퀴즈 1 · 토 퀴즈 2 · 일 쉬는 날.
+   이미 아는 글자에 시간을 덜 쓰도록 화·목은 전날 '다시 볼래요' 글자만 3번씩(사이를 두고) 나오고,
+   그날 또 '다시 볼래요'를 누르면 조금 뒤에 한 번 더 나온다(한 글자에 2번까지). */
+let HSCHED = false;
+const H_START = new Date(2026, 11, 14), H_DAY = 86400000;
+const HSTEPS = [
+  {d: "월", kind: "learn", set: "4A", name: "4A 카드"},
+  {d: "화", kind: "learn", set: "4A", name: "4A 다시 보기", focusOf: 0},
+  {d: "수", kind: "learn", set: "5A", name: "5A 카드"},
+  {d: "목", kind: "learn", set: "5A", name: "5A 다시 보기", focusOf: 2},
+  {d: "금", kind: "quiz", dir: "hm", name: "퀴즈 1 · 뜻과 소리"},
+  {d: "토", kind: "quiz", dir: "mh", name: "퀴즈 2 · 한자 찾기"}
+];
+const HLABEL = k => HSTEPS[k].d + " " + HSTEPS[k].name;
+let hs = null, hcur = null, htries = 0;
+function hToday() {
+  const m = /[?&]date=(\d{4})-(\d{1,2})-(\d{1,2})/.exec(location.search); // 미리 보기용
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function hInfo() {
+  const idx = Math.round((hToday() - H_START) / H_DAY), wi = Math.floor(idx / 7);
+  return {idx, wi, wd: ((idx % 7) + 7) % 7, mon: new Date(H_START.getTime() + wi * 7 * H_DAY)};
+}
+const hKey = wi => "hanja-sched-v1-w" + wi;
+const hmd = d => `${d.getMonth() + 1}월 ${d.getDate()}일`;
+const hOpen = (info, k) => info.wd === 6 || k <= info.wd;
+function hSave() { try { localStorage.setItem(hKey(hInfo().wi), JSON.stringify(hs)); } catch (e) {} }
+function enterHSched() {
+  const info = hInfo();
+  if (info.idx < 0) { HSCHED = false; return renderHome(); }
+  HSCHED = true;
+  try { hs = JSON.parse(localStorage.getItem(hKey(info.wi))); } catch (e) { hs = null; }
+  if (!hs || !hs.days || hs.days.length !== HSTEPS.length) hs = {wi: info.wi, days: HSTEPS.map(() => ({done: false})), celebrated: false};
+  hSave(); renderHSched();
+}
+const REP_END = new Date(2026, 11, 13); // 12-10(목) ~ 12-12(토)
+const repOn = () => hToday() < REP_END;
+function hBanner() {
+  const info = hInfo();
+  if (repOn()) {
+    const ag = againList();
+    return (ag.length ? `<div class="btns"><button class="btn" onclick="startRun({title: '헷갈리는 글자 반복', ns: hSpread(againList()), pack: null, rep: true})">🔁 헷갈리는 글자 ${ag.length}자 · 3번씩 반복하기</button></div><p class="banner">토요일까지는 <b>'다시 볼래요'</b> 표시한 글자만 여러 번 반복해요. 이미 아는 글자는 건너뛰어요!</p>`
+      : `<p class="banner">아직 '다시 볼래요' 표시한 글자가 없어요. 아래 카드를 보면서 헷갈리는 글자에 🔁 표시를 해 보자!</p>`)
+      + `<p class="banner">📅 <b>${hmd(H_START)}(월)</b>부터 요일별 한자 과정이 시작돼요!</p>`;
+  }
+  if (info.idx >= 0) return `<div class="btns"><button class="btn" onclick="enterHSched()">📅 이번 주 한자 과정으로</button></div>`;
+  return `<p class="banner">📅 <b>${hmd(H_START)}(월)</b>부터 요일별 한자 과정이 시작돼요!<br><span class="note">월 4A 카드 → 화 4A 다시 보기 → 수 5A 카드 → 목 5A 다시 보기 → 금·토 퀴즈</span></p>`;
+}
+function renderHSched() {
+  stopSound(); run = null; hcur = null; closeHPop();
+  const info = hInfo();
+  if (!hs || hs.wi !== info.wi) return enterHSched();
+  const sun = new Date(info.mon.getTime() + 6 * H_DAY);
+  const cards = HSTEPS.map((st, k) => {
+    const d = hs.days[k], open = hOpen(info, k);
+    const sub = d.done ? (st.kind === "quiz" ? `다 했어! ${hScore(k)}/${d.qs.length}` : "다 봤어!") : !open ? `🔒 ${st.d}요일에 열려요` : k === info.wd ? "오늘 할 공부" : (d.i > 0 ? "하는 중" : "밀린 공부");
+    return `<button class="day ${d.done ? "done" : ""} ${!open ? "lock" : ""} ${k === info.wd && !d.done ? "today" : ""}" data-k="${k}" aria-label="${st.d}요일 ${st.name}, ${sub}"><span class="d">${st.d}요일</span><span class="k">${st.name}</span><span class="s">${sub}</span></button>`;
+  }).join("");
+  const lead = info.wd === 6 ? "오늘은 쉬는 날! 하고 싶으면 이번 주 공부를 다시 해 봐도 좋아." : `오늘은 ${HSTEPS[info.wd].d}요일, <b>${HSTEPS[info.wd].name}</b> 하는 날!`;
+  const again = againList().length, known = knownIn(QS.map(q => q.n));
+  main.innerHTML = `
+    <a class="link" href="index.html">← 과목 고르기</a>
+    <section class="card hero">
+      ${MASCOT("먹물 붓 친구가 지호를 반기는 그림", "bob")}
+      <h2><span class="nw">이번 주</span> <span class="nw">한자 공부</span></h2>
+      <p class="lead">${lead}</p>
+      <p class="kcount">알아요 💖 <b>${known}</b> / ${QS.length}자 · 다시 볼 글자 🔁 <b>${again}</b>자</p>
+      <p class="note">${hmd(info.mon)} ~ ${hmd(sun)}</p>
+    </section>
+    <section class="days" aria-label="요일별 공부">${cards}</section>
+    <div class="btns"><button class="btn soft" id="free">🃏 카드 마음대로 보기</button></div>`;
+  main.querySelectorAll(".day").forEach(b => b.addEventListener("click", () => startHStep(Number(b.dataset.k))));
+  $("free").addEventListener("click", () => { HSCHED = false; renderHome(); });
+}
+// 화·목: 전날 '다시 볼래요' 글자만 3번씩, 같은 글자가 붙지 않게
+function hSpread(f) { let out = []; for (let r = 0; r < 3; r++) { let part = shuffle(f); if (out.length && part.length > 1 && part[0] === out[out.length - 1]) part.push(part.shift()); out = out.concat(part); } return out; }
+function hDeck(k) {
+  const st = HSTEPS[k], all = QS.filter(q => q.sec === st.set).map(q => q.n);
+  if (st.focusOf == null) return {deck: all, why: ""};
+  const prev = hs.days[st.focusOf];
+  let focus = prev.again ? Object.keys(prev.again).map(Number) : [];
+  let why = `${HSTEPS[st.focusOf].d}요일에 '다시 볼래요'한 글자`;
+  if (!prev.done && !focus.length) { focus = all.filter(n => state.mark[n] === "again"); why = `${st.set} 다시 볼 글자`; }
+  if (!focus.length) return prev.done ? {deck: shuffle(all).slice(0, 10), why: "all-known"} : {deck: all, why: `${HSTEPS[st.focusOf].d}요일 카드를 아직 안 봐서 ${st.set} 모든 글자`};
+  return {deck: hSpread(focus), why, focus: focus.length};
+}
+function startHStep(k) {
+  const info = hInfo(), st = HSTEPS[k];
+  if (!hOpen(info, k)) { hPop("try", "아직 열리지 않았어", `${st.name}은 ${st.d}요일에 열려. 그때 만나자! 🐣`, [["알겠어!", () => {}]]); return; }
+  hcur = k;
+  if (hs.days[k].done || hs.days[k].i == null) {
+    hs.days[k] = st.kind === "learn" ? {...hDeck(k), i: 0, again: {}, first: {}, done: false} : {qs: hQuiz(k), i: 0, res: {}, extra: [], done: false};
+    hSave();
+  }
+  if (st.kind === "learn") { const L = hs.days[k]; startRun({title: HLABEL(k), ns: L.deck, pack: null, step: k}, L.i); }
+  else renderHQ();
+}
+function schedMark(n, v) {
+  const L = hs.days[run.step], seen = run.ns.slice(0, run.i).includes(n);
+  if (v === "know" && !seen && !(n in L.again)) L.first[n] = true;
+  if (v === "again") {
+    L.again[n] = (L.again[n] || 0) + 1;
+    if (!run.ns.slice(run.i + 1).includes(n) && L.again[n] <= 2) run.ns.splice(Math.min(run.ns.length, run.i + 4), 0, n);
+  }
+  L.deck = run.ns; L.i = run.i + 1; hSave();
+}
+function finishHLearn() {
+  const k = run.step, L = hs.days[k]; L.done = true; L.i = L.deck.length; hSave();
+  const uniq = [...new Set(L.deck)], ag = Object.keys(L.again).map(Number), know = Object.keys(L.first).length;
+  logToday("hanja", HLABEL(k));
+  sheetSend({subj: "한자", day: HLABEL(k), score: 0, total: 0, retry: 0, fast: 0, memo: `카드 학습 ${uniq.length}자 · 카드 ${L.deck.length}장 · 바로 알아요 ${know} · 다시 볼래요 ${ag.length}`});
+  if (hs.days.every(x => x.done) && !hs.celebrated) return hCelebrate();
+  const nextFocus = k === 0 || k === 2;
+  main.innerHTML = `<section class="card center">${MASCOT("먹물 붓 친구가 웃는 그림")}
+    <h2>${HLABEL(k)} 다 봤어!</h2>
+    <p class="q">글자 ${uniq.length}개, 카드 ${L.deck.length}장을 끝까지 봤어!${ag.length ? (nextFocus ? ` 🔁 '다시 볼래요'한 ${ag.length}자는 내일 여러 번 나와서 금방 알게 될 거야.` : ` 🔁 ${ag.length}자는 금·토 퀴즈에 먼저 나와.`) : " 모두 '알아요'야. 정말 멋져!"}</p>
+    ${ag.length ? `<div class="minis">${ag.map(n => { const q = QS[n - 1]; return `<span class="mini again"><span class="pc">${q.c}</span>${q.right}<i>🔁</i></span>`; }).join("")}</div>` : ""}
+    <div class="btns"><button class="btn" id="home">처음 화면으로</button></div></section>`;
+  $("home").addEventListener("click", renderHSched);
+  window.scrollTo(0, 0);
+}
+// 퀴즈 20문제: 4A 10 · 5A 10. 다시 볼 글자(와 금요일에 틀린 글자)를 먼저 넣고 나머지는 무작위
+function hQuiz(k) {
+  const wrong1 = k === 5 && hs.days[4].qs ? hs.days[4].qs.filter((q, p) => hs.days[4].res[p] !== true).map(q => q.n) : [];
+  const pick = set => {
+    const ns = QS.filter(q => q.sec === set).map(q => q.n);
+    const first = shuffle([...new Set([...wrong1, ...ns.filter(n => state.mark[n] === "again")])].filter(n => ns.includes(n))).slice(0, 10);
+    return first.concat(shuffle(ns.filter(n => !first.includes(n))).slice(0, 10 - first.length));
+  };
+  const dir = HSTEPS[k].dir;
+  return shuffle([...pick("4A"), ...pick("5A")]).map(n => {
+    const q = QS[n - 1], m = shuffle(mates(q)).filter(x => x.right !== q.right);
+    const pool = shuffle(QS.filter(x => x.sec === q.sec && x.n !== n && x.right !== q.right && x.c !== q.c && !m.includes(x)));
+    const opts = shuffle([n, ...[...m, ...pool].slice(0, 2).map(x => x.n)]);
+    return {n, dir, opts, ans: opts.indexOf(n)};
+  });
+}
+const hScore = k => { const d = hs.days[k]; return d.qs ? d.qs.filter((_, p) => d.res[p] === true).length : 0; };
+function renderHQ() {
+  closeHPop(); stopSound();
+  const d = hs.days[hcur], list = [...d.qs.map((_, p) => p), ...d.extra];
+  if (d.i >= list.length) {
+    const miss = d.qs.map((_, p) => p).filter(p => d.res[p] !== true && !d.extra.includes(p));
+    if (!miss.length) return finishHQ();
+    d.extra = d.extra.concat(shuffle(miss)); hSave();
+    hPop("try", `${NAME}야, 처음에 틀린 문제를<br>한 번 더 풀어 볼까?`, `${miss.length}문제가 다시 나와. 천천히 생각해 보자!`, [["좋아, 해 볼게!", () => {}]]);
+    return renderHQ2();
+  }
+  renderHQ2();
+}
+function renderHQ2() {
+  const d = hs.days[hcur], list = [...d.qs.map((_, p) => p), ...d.extra], p = list[d.i], re = d.i >= d.qs.length;
+  const raw = d.qs[p], o = re ? shuffle(raw.opts) : raw.opts, item = {...raw, opts: o, ans: o.indexOf(raw.n)}, q = QS[item.n - 1];
+  htries = 0;
+  const head = item.dir === "hm"
+    ? `<p class="q"><span class="qnum">${re ? "다시" : d.i + 1 + "번"}</span>이 한자의 뜻과 소리를 골라 보세요.</p><div class="qbox"><span class="hanja">${q.c}</span></div>`
+    : `<p class="q"><span class="qnum">${re ? "다시" : d.i + 1 + "번"}</span>뜻과 소리에 맞는 한자를 골라 보세요.</p><div class="qbox"><p class="big-ko">${q.right}</p></div>`;
+  const opts = item.opts.map((n, k) => `<button class="opt" data-k="${k}"><span class="no">${k + 1}</span>${item.dir === "hm" ? `<span>${QS[n - 1].right}</span>` : `<span class="hz">${QS[n - 1].c}</span>`}</button>`).join("");
+  main.innerHTML = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${HLABEL(hcur)} · ${re ? `다시 풀기 ${d.i - d.qs.length + 1} / ${d.extra.length}` : `${d.i + 1} / ${d.qs.length}`}</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, d.i * 100 / list.length)}%"></i></div>
+    <section class="card"><div class="sec">${re ? "🔁 다시 풀기 · " : ""}<span class="lv lv${q.sec}">${q.sec}</span></div>${head}
+      <div class="opts" role="group" aria-label="보기">${opts}</div></section>`;
+  $("home").addEventListener("click", renderHSched);
+  main.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => hChoose(item, p, b, re)));
+}
+function hChoose(item, p, btn, re) {
+  if (btn.classList.contains("tried") || btn.classList.contains("right")) return;
+  const d = hs.days[hcur], q = QS[item.n - 1], k = Number(btn.dataset.k);
+  htries++;
+  const next = () => { d.i++; hSave(); renderHQ(); window.scrollTo(0, 0); };
+  if (k === item.ans) {
+    if (!re && !(p in d.res)) d.res[p] = htries === 1;
+    hSave(); btn.classList.add("right"); main.querySelectorAll(".opt").forEach(b => b.disabled = true); say(q);
+    hPop("good", "정답이야! 🎉", `${picOf(q)}<br><b>${q.c}</b> = ${q.right}`, [["다음 문제", next]]);
+    return;
+  }
+  if (!re && !(p in d.res)) d.res[p] = false;
+  hSave(); btn.classList.add("tried");
+  const acts = [["다시 해 볼게!", () => {}]];
+  if (htries >= 2) acts.push(["같이 정답 보기", () => { main.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (Number(b.dataset.k) === item.ans) b.classList.add("right"); }); say(q); hPop("good", `${NAME}야, 같이 정답을 봐요`, `${picOf(q)}<br><b>${q.c}</b> = ${q.right}<br>다음엔 꼭 알 수 있을 거야!`, [["다음 문제", next]]); }, "soft"]);
+  hPop("try", "앗, 다시 생각해 볼까?", `${picOf(q)}<br>💡 ${q.hint.replace(/○/g, q.right.split(" ").pop())}`, acts);
+}
+function finishHQ() {
+  const d = hs.days[hcur]; d.done = true; hSave();
+  const s = hScore(hcur), total = d.qs.length, miss = d.qs.filter((_, p) => d.res[p] !== true).map(x => x.n);
+  miss.forEach(n => { state.mark[n] = "again"; }); save(); // 퀴즈에서 틀린 글자는 '다시 볼 글자'로
+  logToday("hanja", HLABEL(hcur));
+  sheetSend({subj: "한자", day: HLABEL(hcur), score: s, total, retry: miss.length, fast: 0, memo: "주간 퀴즈"});
+  if (hs.days.every(x => x.done) && !hs.celebrated) return hCelebrate();
+  main.innerHTML = `<section class="card center">${MASCOT("먹물 붓 친구가 웃는 그림")}
+    <div class="sec">${HLABEL(hcur)} 완료!</div>
+    <div class="big">${s} / ${total}</div>
+    <p class="q">${NAME}야, ${total}문제를 끝까지 다 풀었어! 처음에 바로 맞힌 문제가 ${s}개야.${miss.length ? " 틀린 글자는 '다시 볼 글자'에 넣어 둘게." : " 하나도 안 틀렸어, 최고야!"}</p>
+    ${miss.length ? `<div class="minis">${miss.map(n => { const q = QS[n - 1]; return `<span class="mini again"><span class="pc">${q.c}</span>${q.right}<i>🔁</i></span>`; }).join("")}</div>` : ""}
+    <div class="btns"><button class="btn" id="home">처음 화면으로</button></div></section>`;
+  $("home").addEventListener("click", renderHSched);
+  window.scrollTo(0, 0);
+}
+function hCelebrate() {
+  hs.celebrated = true; hSave();
+  main.innerHTML = `<section class="card center celebrate"><div class="art">${TROPHY}${MASCOT("먹물 붓 친구가 축하하는 그림")}</div>
+    <h2><span class="nw">축하해,</span> <span class="nw">${NAME}야!</span></h2>
+    <p class="q">이번 주 한자 6일 과정을 모두 해냈어! 이제 ${NAME}는 한자 박사야.</p>
+    <p class="lead">퀴즈 점수: 금 ${hScore(4)}/${hs.days[4].qs.length} · 토 ${hScore(5)}/${hs.days[5].qs.length}</p>
+    <div class="btns"><button class="btn" id="home">처음 화면으로</button></div></section>`;
+  $("home").addEventListener("click", renderHSched);
+  confetti(); window.scrollTo(0, 0);
+}
+function hPop(kind, title, body, actions) {
+  closeHPop();
+  const bg = document.createElement("div"); bg.className = "pop-bg"; bg.id = "hpop";
+  bg.innerHTML = `<div class="pop ${kind}" role="alertdialog" aria-modal="true"><div class="pop-face" aria-hidden="true">${kind === "good" ? "🌟" : "💗"}</div><strong>${title}</strong><p>${body}</p><div class="pop-btns"></div></div>`;
+  const box = bg.querySelector(".pop-btns");
+  actions.forEach(([label, fn, style]) => { const b = document.createElement("button"); b.className = "btn " + (style || ""); b.textContent = label; b.addEventListener("click", () => { closeHPop(); fn(); }); box.appendChild(b); });
+  document.body.appendChild(bg); box.querySelector("button").focus({preventScroll: true});
+}
+function closeHPop() { const x = document.getElementById("hpop"); if (x) x.remove(); }
+
+if (hInfo().idx >= 0) enterHSched(); else renderHome();
 
 </script>
 </body>
