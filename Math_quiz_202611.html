@@ -228,6 +228,13 @@ table.graph.h th:first-child { white-space: nowrap; }
   .pop p { font-size: clamp(20px, 6vw, 48px); margin-bottom: 4vw; }
   .pop .btn { min-height: 15vw; font-size: clamp(22px, 6.6vw, 52px); border-radius: 4vw; }
 }
+/* 2026-12-14 단원평가 대비 */
+.prepbox { background: #FFF6E5; border: 3px solid #F2B233; }
+.prepbox h3 { margin: 0 0 6px; font-family: var(--display); font-size: clamp(22px, 6vw, 40px); font-weight: 400; color: var(--ink); text-align: center; }
+.prepbox p { margin: 0 0 12px; text-align: center; color: var(--muted); }
+.prepbox .days { margin: 0; }
+.day.prep .s:nth-child(2) { font-weight: 700; color: #B7791F; word-break: keep-all; }
+.day[disabled] { opacity: .55; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .kid .hand, .celebrate .trophy, .mascot.bob, .pop { animation: none; } }
 </style>
 </head>
@@ -245,7 +252,8 @@ const NAME = "지호";
 const SEC = {
   5: ["자료와 표", "자료와 표를 꼼꼼하게 읽었어!"],
   6: ["○ 그래프", "○ 그래프를 한눈에 읽었어!"],
-  7: ["표와 그래프로 알아보기", "표와 그래프로 척척 알아냈어!"]
+  7: ["표와 그래프로 알아보기", "표와 그래프로 척척 알아냈어!"],
+  8: ["단원평가 대비 · 도전 문제", "어려운 문제도 척척! 단원평가 준비 끝!"]
 };
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pk = a => a[Math.floor(Math.random() * a.length)];
@@ -386,8 +394,80 @@ const TPL = [
     return {q: `자료를 ○ 그래프로 나타내려고 해요. '${x}'에는 ○를 몇 개 그려야 할까요?`, f: one(d.cnt[i], "개"), vis: rawOf(d), hint: `${d.th.c[i][1]} 그림을 하나씩 세면서 ∨표를 해 볼까? 한 명은 ○ 하나야!`}; }],
   [7, () => { const d = dat(); return {q: "그래프를 보고 표를 만들었어요. 합계 칸 □에 알맞은 수를 써 보세요.", f: one(d.sum, "명"), vis: hg(d) + tbl(d, d.cnt, null), hint: "줄마다 ○를 세어서 모두 더해 볼까?"}; }],
   [7, () => { const d = dat(), i = R(0, 3), x = d.cats[i];
-    return {q: `조사한 학생 중에서 ${x}${eul(x)} 고르지 않은 학생은 몇 명일까요?`, f: one(d.sum - d.cnt[i], "명"), vis: tbl(d), hint: `합계에서 '${x}' 칸의 수를 빼 볼까?`}; }]
+    return {q: `조사한 학생 중에서 ${x}${eul(x)} 고르지 않은 학생은 몇 명일까요?`, f: one(d.sum - d.cnt[i], "명"), vis: tbl(d), hint: `합계에서 '${x}' 칸의 수를 빼 볼까?`}; }],
+  // ===== 8 단원평가 대비 · 도전 문제 (12) — 2026-12-14, 수 12-16 단원평가 앞 =====
+  // H1 두 칸이 빈 표: 합계와 '몇 명 더 많다'로 찾기
+  [8, () => { const d = dat(7), [i, j] = two(d), x = d.cats[i], y = d.cats[j], df = d.cnt[i] - d.cnt[j], vals = d.cnt.map((v, k) => k === i || k === j ? null : v);
+    return {q: `조사한 학생은 모두 ${d.sum}명이고, ${x}${eul(x)} ${d.v} 학생은 ${y}${eul(y)} ${d.v} 학생보다 ${df}명 더 많아요. ${x}${eul(x)} ${d.v} 학생은 몇 명일까요?`, f: one(d.cnt[i], "명"), vis: tbl(d, vals), hint: `먼저 ${d.sum}에서 보이는 두 수를 빼서 빈 두 칸을 합친 수를 구해 봐. 그 수를 ${x}${josa(x, "이", "가")} ${df}명 더 많게 나누어 볼까?`}; }],
+  // H2 표와 그래프에서 서로 다른 곳이 지워짐 → 합계
+  [8, () => { const d = dat(7), [i, j] = shuf([0, 1, 2, 3]), cnt2 = d.cnt.map((v, k) => k === i ? 0 : v), vals = d.cnt.map((v, k) => k === j ? null : v);
+    return {q: "표와 그래프는 같은 자료를 나타낸 거예요. 그런데 두 곳이 지워졌어요. 조사한 학생은 모두 몇 명일까요?", f: one(d.sum, "명"), vis: graphBox(`${d.th.t}별 학생 수`, d.l, d.cats, cnt2, Math.max(...d.cnt), "v", UNIT) + tbl(d, vals, null), hint: `그래프에서 지워진 '${d.cats[i]}'${josa(d.cats[i], "은", "는")} 표에서, 표에서 지워진 '${d.cats[j]}'${josa(d.cats[j], "은", "는")} 그래프에서 찾아봐! 그다음 네 수를 모두 더해 볼까?`}; }],
+  // H3 몇 배
+  [8, () => { let d, r; do { d = dat(7); r = d.cnt[d.iMax] / d.cnt[d.iMin]; } while (!(Number.isInteger(r) && r >= 2 && r <= 4));
+    const mx = d.cats[d.iMax], mn = d.cats[d.iMin];
+    return {q: `${mx}${eul(mx)} ${d.v} 학생 수는 ${mn}${eul(mn)} ${d.v} 학생 수의 몇 배일까요?`, f: one(r, "배"), vis: vg(d), hint: `두 줄의 ○를 세어 봐. ${mn}의 수를 몇 번 더하면 ${mx}의 수가 될까?`}; }],
+  // H4 두 가지씩 묶어 비교
+  [8, () => { let d, a, b, c, e, s1, s2; do { d = dat(7); [a, b, c, e] = shuf([0, 1, 2, 3]); s1 = d.cnt[a] + d.cnt[b]; s2 = d.cnt[c] + d.cnt[e]; } while (s1 === s2);
+    if (s1 < s2) { [a, b, c, e] = [c, e, a, b]; [s1, s2] = [s2, s1]; }
+    const w = (p, q) => `${d.cats[p]}${josa(d.cats[p], "과", "와")} ${d.cats[q]}`;
+    return {q: `${w(a, b)}${eul(d.cats[b])} ${d.v} 학생은 ${w(c, e)}${eul(d.cats[e])} ${d.v} 학생보다 모두 몇 명 더 많을까요?`, f: one(s1 - s2, "명"), vis: tbl(d), hint: `먼저 ${w(a, b)}${eul(d.cats[b])} 더하고, ${w(c, e)}${eul(d.cats[e])} 더해 봐. 그다음 큰 수에서 작은 수를 빼 볼까?`}; }],
+  // H5 말을 읽고 그래프 완성하기
+  [8, () => { const d = dat(7), [i, j] = two(d), x = d.cats[i], y = d.cats[j], df = d.cnt[i] - d.cnt[j], cnt2 = d.cnt.map((v, k) => k === i ? 0 : v);
+    return {q: `${x}${eul(x)} ${d.v} 학생은 ${y}${eul(y)} ${d.v} 학생보다 ${df}명 더 많아요. 그래프를 완성하려면 '${x}'에 ○를 몇 개 그려야 할까요?`, f: one(d.cnt[i], "개"), vis: graphBox(`${d.th.t}별 학생 수`, d.l, d.cats, cnt2, Math.max(...d.cnt), "v", UNIT), hint: `'${y}'의 ○를 세어 보고, 거기에 ${df}${josa(String(df), "을", "를")} 더해 봐!`}; }],
+  // H6 두 반을 합쳐 가장 많은 것
+  [8, () => { let th, a, b, c, ic; do { th = pk(THEMES); a = shuf([1, 2, 3, 4, 5, 6, 7]).slice(0, 4); b = shuf([1, 2, 3, 4, 5, 6, 7]).slice(0, 4); c = a.map((v, k) => v + b[k]); ic = c.indexOf(Math.max(...c)); }
+    while (c.filter(v => v === c[ic]).length > 1 || (a.indexOf(Math.max(...a)) === ic && b.indexOf(Math.max(...b)) === ic));
+    const cats = th.c.map(x => x[0]), most = coin(), idx = most ? ic : c.indexOf(Math.min(...c));
+    if (!most && c.filter(v => v === c[idx]).length > 1) return TPL.find(t => t[0] === 8)[1]();
+    return {q: `1반과 2반을 합쳐서, 가장 ${most ? "많은" : "적은"} 학생이 ${th.v} ${th.l}${eul(th.l)} 찾아 번호를 써 보세요.`, ...choose(cats, idx), vis: tableBox(`1반 ${th.t}별 학생 수`, th.l, cats, a, a.reduce((p, q) => p + q, 0), UNIT) + tableBox(`2반 ${th.t}별 학생 수`, th.l, cats, b, b.reduce((p, q) => p + q, 0), UNIT), hint: `한 반만 보면 안 돼! ${th.l}마다 1반 수와 2반 수를 더해 보고 비교해 볼까?`}; }],
+  // H7 두 반을 합친 수
+  [8, () => { const th = pk(THEMES), a = shuf([1, 2, 3, 4, 5, 6, 7]).slice(0, 4), b = shuf([1, 2, 3, 4, 5, 6, 7]).slice(0, 4), cats = th.c.map(x => x[0]), i = R(0, 3), x = cats[i];
+    return {q: `1반과 2반에서 ${x}${eul(x)} ${th.v} 학생은 모두 몇 명일까요?`, f: one(a[i] + b[i], "명"), vis: graphBox(`1반 ${th.t}별 학생 수`, th.l, cats, a, Math.max(...a), "v", UNIT) + tableBox(`2반 ${th.t}별 학생 수`, th.l, cats, b, b.reduce((p, q) => p + q, 0), UNIT), hint: `1반은 그래프에서 ○를 세고, 2반은 표에서 찾아서 더해 봐!`}; }],
+  // H8 표와 다르게 그린 그래프 찾기
+  [8, () => { const d = dat(7), k = R(0, 3), w = d.cnt.slice(); w[k] += w[k] === 1 ? 1 : pk([-1, 1]);
+    return {q: "표를 보고 ○ 그래프를 그렸는데, 한 곳을 잘못 그렸어요. 잘못 그린 것을 찾아 번호를 써 보세요.", ...choose(d.cats, k), vis: tbl(d) + graphBox(`${d.th.t}별 학생 수`, d.l, d.cats, w, Math.max(...w, ...d.cnt), "v", UNIT), hint: "표의 수와 그래프의 ○ 수를 하나씩 맞춰 볼까? ∨표를 하면서 비교해 봐!"}; }],
+  // H9 '보다 많고 보다 적은'
+  [8, () => { let d, k, m, n; do { d = dat(7); k = R(1, 4); m = k + R(3, 4); n = d.cnt.filter(v => v > k && v < m).length; } while (n < 1 || n > 3);
+    return {q: `${k}명보다 많고 ${m}명보다 적은 학생이 ${d.v} ${d.l}${eun(d.l)} 몇 가지일까요?`, f: one(n, "가지"), vis: hg(d), hint: `${k}명과 ${m}명은 들어가지 않아! ${k + 1}명부터 ${m - 1}명까지인 것만 세어 봐.`}; }],
+  // H10 잘못 말한 사람 (더하기·빼기 문장)
+  [8, () => { const d = dat(7), [A, B, C] = kids(3), [i, j] = shuf([0, 1, 2, 3]), [p, q] = two(d), df = d.cnt[p] - d.cnt[q];
+    let wr; do wr = df + pk([-2, -1, 1, 2]); while (wr < 1);
+    const x = d.cats[i], y = d.cats[j], mn = d.cats[d.iMin], P = d.cats[p], Q = d.cats[q];
+    const st = [`${x}${josa(x, "과", "와")} ${y}${eul(y)} ${d.v} 학생은 모두 ${d.cnt[i] + d.cnt[j]}명이야.`, `가장 적은 학생이 ${d.v} ${d.l}${eun(d.l)} ${mn}${josa(mn, "이야", "야")}.`, `${P}${eul(P)} ${d.v} 학생은 ${Q}${eul(Q)} ${d.v} 학생보다 ${wr}명 더 많아.`];
+    const o = shuf([0, 1, 2]), who = [A, B, C];
+    return {q: "그래프를 보고 잘못 말한 사람을 찾아 번호를 써 보세요.", choices: o.map((k, n) => `${NUMS[n]} ${who[n]}: ${st[k]}`), f: pickA(o.indexOf(2) + 1), vis: hg(d), hint: "친구 말을 하나씩 그래프와 맞춰 볼까? 더하고 빼는 것도 직접 해 봐!"}; }],
+  // H11 빈칸을 구한 뒤 그래프 칸 수
+  [8, () => { const d = dat(7), vals = d.cnt.map((v, k) => k === d.iMax ? null : v);
+    return {q: "이 표를 세로로 쌓는 ○ 그래프로 그리려고 해요. 세로는 적어도 몇 칸이 있어야 할까요?", f: one(d.cnt[d.iMax], "칸"), vis: tbl(d, vals), hint: `먼저 합계 ${d.sum}에서 다른 수를 빼서 □를 구해 봐. 그다음 가장 큰 수만큼 칸이 있어야 해!`}; }],
+  // H12 조사하지 못한 학생
+  [8, () => { const d = dat(7), add = R(1, 4), N = d.sum + add;
+    return {q: `우리 반은 모두 ${N}명이에요. 조사하는 날 몇 명이 결석해서 그래프에 나오지 않았어요. 결석한 학생은 몇 명일까요?`, f: one(add, "명"), vis: vg(d), hint: `먼저 그래프의 ○를 모두 세어 봐. 그다음 ${N}에서 그 수를 빼 볼까?`}; }],
+  // ===== 잘못 말한 사람 찾기 더 (2026-12-14 연구자 요청: 늘리고, 조금 덜 어렵게) =====
+  [8, () => sayWrong(dat(7), tbl, "표")],
+  [8, () => sayWrong(dat(7), vg, "그래프")],
+  [8, () => sayWrong(dat(7), hg, "그래프")]
 ];
+// 문장 7종 중 3개를 골라 2개는 맞게, 1개는 틀리게 말한다
+function sayWrong(d, visFn, what) {
+  const [A, B, C] = kids(3), v = d.v, l = d.l, c = d.cats, n = d.cnt;
+  const o = n.map((_, k) => k).sort((x, y) => n[y] - n[x]);
+  const off = (a, lo = 1) => { let w; do w = a + pk([-2, -1, 1, 2]); while (w < lo || w === a); return w; };
+  const ya = w => `${w}${josa(w, "이야", "야")}.`;
+  const [i, j] = shuf([0, 1, 2, 3]), [p, q] = two(d), [e, f] = shuf([0, 1, 2, 3]);
+  const kinds = [
+    () => [`가장 많은 학생이 ${v} ${l}${eun(l)} ${ya(c[o[0]])}`, `가장 많은 학생이 ${v} ${l}${eun(l)} ${ya(c[o[1]])}`],
+    () => [`가장 적은 학생이 ${v} ${l}${eun(l)} ${ya(c[o[3]])}`, `가장 적은 학생이 ${v} ${l}${eun(l)} ${ya(c[o[2]])}`],
+    () => { const t = w => `${c[i]}${eul(c[i])} ${v} 학생은 ${w}명이야.`; return [t(n[i]), t(off(n[i]))]; },
+    () => { const t = w => `${c[p]}${eul(c[p])} ${v} 학생은 ${c[q]}${eul(c[q])} ${v} 학생보다 ${w}명 더 많아.`; return [t(n[p] - n[q]), t(off(n[p] - n[q]))]; },
+    () => { const t = w => `조사한 학생은 모두 ${w}명이야.`; return [t(d.sum), t(off(d.sum))]; },
+    () => { const t = w => `${c[e]}${josa(c[e], "과", "와")} ${c[f]}${eul(c[f])} ${v} 학생은 모두 ${w}명이야.`; return [t(n[e] + n[f]), t(off(n[e] + n[f], 2))]; },
+    () => [`두 번째로 많은 학생이 ${v} ${l}${eun(l)} ${ya(c[o[1]])}`, `두 번째로 많은 학생이 ${v} ${l}${eun(l)} ${ya(c[o[2]])}`]
+  ];
+  const pick = shuf(kinds).slice(0, 3).map(g => g()), bad = R(0, 2);
+  const st = pick.map((x, k) => k === bad ? x[1] : x[0]), who = [A, B, C];
+  return {q: `${what}를 보고 잘못 말한 사람을 찾아 번호를 써 보세요.`, choices: st.map((t, k) => `${NUMS[k]} ${who[k]}: ${t}`), f: pickA(bad + 1), vis: visFn(d),
+    hint: `친구 말을 하나씩 ${what}${josa(what, "과", "와")} 맞춰 볼까? 맞는 말에는 ∨표를 해 봐!`};
+}
 const QS = TPL.map(([sec, gen], i) => ({n: i + 1, sec, gen}));
 // 화면에 낼 때마다 새 숫자로 만든다
 const makeQ = t => ({...t, ...t.gen()});
@@ -398,6 +478,14 @@ const mixIds = (a, b) => { const o = []; for (let i = 0; i < Math.max(a.length, 
 const ALL = mixIds(mixIds(idsOf(5), idsOf(6)), idsOf(7)); // 30개
 const PER_DAY = 15;
 const DAYS = [0, 1, 2, 3, 4].map(d => Array.from({length: PER_DAY}, (_, i) => ALL[(d * 12 + i) % ALL.length]));
+// 2026-12-14: 수요일(12-16) 단원평가 대비 Day 6·7 — 도전 문제(묶음 8) 10개 + 어려운 기존 문제 5개를 번갈아
+{ const H = idsOf(8); // 31~42
+  // 12-14 고침: 잘못 말한 사람을 늘리고(Day 6 4문제·Day 7 5문제), 가장 어려운 H1(빈칸 둘 나누기)·H3(몇 배)은 뺌
+  DAYS.push([43, 10, 32, 25, 34, 44, 35, 24, 36, 45, 38, 26, 42, 30, 37]);
+  DAYS.push([44, 22, 37, 25, 39, 43, 41, 21, 34, 45, 35, 29, 36, 40, 42]); }
+const PREP = {5: ["2026-12-14", "월요일", "단원평가 대비 ①", "12월 14일"], 6: ["2026-12-15", "화요일", "단원평가 대비 ②", "12월 15일"]};
+const todayISO = () => { const m = location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/); if (m) return m[1]; const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
+const locked = k => PREP[k] && todayISO() < PREP[k][0];
 
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
@@ -409,7 +497,9 @@ let cur = null, tries = 0, clockTimer = null;
 const $ = id => document.getElementById(id);
 const main = $("main");
 
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.days && s.days.length === DAYS.length ? s : null; } catch (e) { return null; } }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (!s || !s.days || s.days.length > DAYS.length) return null;
+  while (s.days.length < DAYS.length) { s.days.push({i: 0, res: {}, done: false}); s.celebrated = false; } // 2026-12-14 Day 6·7 붙임(예전 Day 1~5 기록은 그대로)
+  return s; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
 function clockSVG(h, m, s, cls) {
@@ -566,11 +656,17 @@ function renderHome() {
   stopClock(); cur = null;
   const firstOpen = state.days.findIndex(d => !d.done);
   const allDone = firstOpen === -1;
-  let cards = state.days.map((d, k) => {
+  const today = todayISO(), prepNow = Object.keys(PREP).map(Number).find(k => PREP[k][0] === today && !state.days[k].done);
+  const card = (d, k) => {
     const score = DAYS[k].filter(n => d.res[n] === true).length;
-    const N = DAYS[k].length, sub = d.done ? `다 했어! ${score}/${N}` : d.i > 0 ? `${Math.min(d.i, N)}/${N} 하는 중` : `${N}문제`;
-    return `<button class="day ${d.done ? "done" : ""} ${k === firstOpen ? "next" : ""}" data-day="${k}" aria-label="Day ${k + 1}, ${sub}"><span class="d">Day ${k + 1}</span><span class="s">${sub}</span></button>`;
-  }).join("");
+    const N = DAYS[k].length, sub = locked(k) ? `${PREP[k][1]}에 열려요 🔒` : d.done ? `다 했어! ${score}/${N}` : d.i > 0 ? `${Math.min(d.i, N)}/${N} 하는 중` : `${N}문제`;
+    const nm = PREP[k] ? `${PREP[k][1]}` : `Day ${k + 1}`;
+    const nx = prepNow !== undefined ? k === prepNow : k === firstOpen;
+    return `<button class="day ${PREP[k] ? "prep" : ""} ${d.done ? "done" : ""} ${nx ? "next" : ""}" data-day="${k}" ${locked(k) ? "disabled" : ""} aria-label="${nm}, ${sub}"><span class="d">${nm}</span>${PREP[k] ? `<span class="s">${PREP[k][3]} · 도전 ${PREP[k][2].slice(-1)}</span>` : ""}<span class="s">${sub}</span></button>`;
+  };
+  const prepIdx = Object.keys(PREP).map(Number);
+  let cards = state.days.map((d, k) => prepIdx.includes(k) ? "" : card(d, k)).join("");
+  const prepCards = prepIdx.map(k => card(state.days[k], k)).join("");
   main.innerHTML = `
     <a class="link" href="index.html">← 과목 고르기</a>
     <section class="card hero">
@@ -578,15 +674,19 @@ function renderHome() {
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
       <p class="lead">표와 그래프! 오늘도 같이 해보자~</p>
     </section>
+    <section class="card prepbox"><h3>🎯 수요일 단원평가 대비 · 도전 문제</h3><p>평소보다 살짝 어려운 문제야. 천천히 읽고, 표와 그래프를 꼼꼼히 맞춰 봐!</p>
+      <div class="days" aria-label="단원평가 대비">${prepCards}</div></section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
-  main.querySelectorAll(".day").forEach(b => b.addEventListener("click", () => startDay(Number(b.dataset.day))));
+  main.querySelectorAll(".day:not([disabled])").forEach(b => b.addEventListener("click", () => startDay(Number(b.dataset.day))));
   if (allDone) $("party").addEventListener("click", renderCelebrate);
 }
 
 function liveClock() { const d = new Date(); return clockSVG(d.getHours(), d.getMinutes(), d.getSeconds(), "live"); }
 
+const dayName = k => PREP[k] ? `Day ${k + 1} ${PREP[k][2]}` : `Day ${k + 1}`;
 function startDay(k) {
+  if (locked(k)) return;
   stopClock(); cur = k;
   if (state.days[k].done) state.days[k] = {i: 0, res: {}, done: false};
   save(); renderQ(); window.scrollTo(0, 0);
@@ -607,7 +707,7 @@ function renderQ() {
   if (d.i >= retryList(d, base).length && !(added = addRetry(d, base))) return finishDay();
   const re = d.i >= base.length;
   const q = makeQ(QS[retryList(d, base)[d.i] - 1]); tries = 0; armWait();
-  let html = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${countText(d, base, "Day " + (cur + 1))}</span></div>
+  let html = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${countText(d, base, dayName(cur))}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, d.i * 100 / base.length)}%"></i></div>
     <section class="card"><div class="sec">${re ? "🔁 다시 풀기 · " : ""}${SEC[q.sec][0]}</div>
     <p class="q"><span class="qnum">${re ? "다시" : d.i + 1 + "번"}</span>${q.q}</p>`;
@@ -749,7 +849,7 @@ function popup(kind, title, body, actions) {
 function closePopup() { const p = $("pop"); if (p) p.remove(); }
 
 function finishDay() {
-  const d = state.days[cur]; d.done = true; save(); logToday("math", "Day " + (cur + 1)); reportDay("수학 공부", "Day " + (cur + 1), d, DAYS[cur], DAYS[cur].filter(n => d.res[n] === true).length);
+  const d = state.days[cur]; d.done = true; save(); logToday("math", dayName(cur)); reportDay("수학 공부", dayName(cur), d, DAYS[cur], DAYS[cur].filter(n => d.res[n] === true).length);
   if (state.days.every(x => x.done) && !state.celebrated) { state.celebrated = true; save(); return renderCelebrate(); }
   const score = DAYS[cur].filter(n => d.res[n] === true).length;
   main.innerHTML = `<section class="card center">
