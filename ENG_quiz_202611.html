@@ -495,10 +495,55 @@ function sheetFlush() {
   q.forEach(row => fetch(SHEET_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(row)})
     .catch(() => { try { const r = JSON.parse(localStorage.getItem(SHEET_Q)) || []; r.push(row); localStorage.setItem(SHEET_Q, JSON.stringify(r)); } catch (e) {} }));
 }
+/* ---------- 틀린 문제 모으기 (2026-12-15) ----------
+   틀린 답을 낸 순간의 문제 카드를 이 기기에 모아 두었다가, Day를 끝내 시트로 보낼 때 함께 보낸다.
+   문제마다 review.html#… 링크(문제 화면을 압축해 주소에 담음)를 만든다. */
+const WRONG_KEY = "wrong-buf-v1:" + location.pathname;
+const wrongLoad = () => { try { return JSON.parse(localStorage.getItem(WRONG_KEY)) || []; } catch (e) { return []; } };
+const wrongSave = a => { try { localStorage.setItem(WRONG_KEY, JSON.stringify(a.slice(-30))); } catch (e) {} };
+const optText = k => { const b = main.querySelector(`.opt[data-k="${k}"]`); return b ? b.innerText.replace(/\s+/g, " ").trim() : ""; };
+async function packLink(o) {
+  try {
+    const bytes = new TextEncoder().encode(JSON.stringify(o));
+    const cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    const buf = new Uint8Array(await new Response(cs).arrayBuffer());
+    let s = ""; buf.forEach(b => { s += String.fromCharCode(b); });
+    return new URL("review.html", location.href).href + "#" + btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  } catch (e) { return ""; }
+}
+function snapWrong(me, ans) {
+  try {
+    const card = main.querySelector("section.card"); if (!card) return;
+    const c = card.cloneNode(true);
+    c.querySelectorAll(".btns, form, #msg, .top, audio, script, .legend, .play, .hear, button:not(.opt)").forEach(x => x.remove());
+    c.querySelectorAll("input").forEach(x => { const s = document.createElement("span"); s.className = "blank"; s.textContent = "□"; x.replaceWith(s); });
+    c.querySelectorAll("button.opt").forEach(x => { const s = document.createElement("span"); s.className = x.className; s.innerHTML = x.innerHTML; x.replaceWith(s); });
+    const sec = (c.querySelector(".sec") || {innerText: ""}).innerText.replace(/🔁 다시 풀기 · /, "").replace(/\s+/g, " ").trim();
+    const qe = c.querySelector(".q, .sentence, .ask, .word, h2, h3") || c;
+    const t = qe.innerText.replace(/\s+/g, " ").replace(/^\d+번\s*/, "").replace(/^다시\s*/, "").trim().slice(0, 90);
+    me = String(me || "").replace(/\s+/g, " ").trim().slice(0, 40); ans = String(ans || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const k = c.innerText.replace(/\s+/g, " ").trim().slice(0, 400), buf = wrongLoad(), old = buf.find(x => (x.k || x.t) === k);
+    if (old) { if (me && !old.me.split(" → ").includes(me)) old.me = (old.me ? old.me + " → " : "") + me; wrongSave(buf); return; }
+    const id = Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    buf.push({id, k, sec, t, me, a: ans, u: ""}); wrongSave(buf);
+    packLink({v: 1, s: document.title, sec, h: c.innerHTML.slice(0, 9000), a: ans, me, at: new Date().toISOString().slice(0, 10)}).then(u => {
+      const b2 = wrongLoad(), it = b2.find(x => x.id === id); if (it) { it.u = u; wrongSave(b2); }
+    });
+  } catch (e) {}
+}
+// '같이 정답 보기'를 누르면 가장 최근에 모은 문제(지금 보고 있는 문제)에 '정답 같이 봄' 표시
+function markPeek() { try { const buf = wrongLoad(); if (buf.length) { buf[buf.length - 1].pk = 1; wrongSave(buf); } } catch (e) {} }
+// 문제 수가 있는 기록(퀴즈)을 보낼 때 모아 둔 틀린 문제를 붙이고 비운다
+function withWrong(row) {
+  if (!(Number(row.total) > 0)) return row;
+  const buf = wrongLoad(); if (!buf.length) return row;
+  wrongSave([]);
+  return {...row, wrong: buf.slice(0, 20).map(({sec, t, me, a, u, pk}) => ({sec, t, me, a, u, pk: pk ? 1 : 0}))};
+}
 function sheetSend(row) {
   try {
     const q = JSON.parse(localStorage.getItem(SHEET_Q)) || [];
-    q.push({key: SHEET_KEY, ...row});
+    q.push({key: SHEET_KEY, ...withWrong(row)});
     localStorage.setItem(SHEET_Q, JSON.stringify(q.slice(-50)));
   } catch (e) {}
   sheetFlush();
@@ -642,6 +687,7 @@ function choose(q, btn) {
   const hint = $("sent")
     ? `잘 들어 봐. <span class="en">${q.key}</span>라는 말이 나와. 뜻은 '${q.mean}'${josa(q.mean, "이야", "야")}. 🔊 들려줘를 눌러 한 번 더 들어 볼까?`
     : `단어 <span class="en">${q.key}</span>의 뜻은 '${q.mean}'${josa(q.mean, "이야", "야")}. 문장을 다시 천천히 읽어 볼까?${CAN_HEAR ? " 🔊 듣기를 눌러 봐도 좋아." : ""}`;
+  snapWrong(btn.innerText, optText(q.ans));
   popup("try", oops(), hint, acts);
 }
 
@@ -663,6 +709,7 @@ function nextAction() {
 
 // 파스텔 분홍 팝업. actions = [[글자, 누르면 할 일, "soft"?], ...]
 function popup(kind, title, body, actions) {
+  if (/같이 정답을 봐요/.test(title)) markPeek(); // 2026-12-15
   closePopup();
   const bg = document.createElement("div");
   bg.className = "pop-bg"; bg.id = "pop";
