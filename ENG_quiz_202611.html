@@ -326,8 +326,61 @@ const NEW = [
   [5, "I fell off my bike, but I was okay.", "나는 자전거에서 넘어졌지만 괜찮았어요.", "나는 자전거에서 넘어져서 많이 다쳤어요.", "나는 자전거를 타고 멀리까지 갔어요.", "fell off", "~에서 떨어졌다, 넘어졌다"],
   [5, "We sang songs and danced at the party.", "우리는 파티에서 노래를 부르고 춤을 췄어요.", "우리는 파티에서 케이크를 먹고 잤어요.", "우리는 교실에서 노래를 부르고 그림을 그렸어요.", "danced", "춤을 췄다"]
 ];
-// 은행: 예전 50문장(old, 이미 풀어 본 것) + 새 50문장. 새 문장부터 낸다.
-const BANK = [...RAW.map((r, i) => ({r, old: 1, aud: `audio/eng/q${i + 1}.mp3`})), ...NEW.map((r, i) => ({r, old: 0, aud: `audio/eng2/b${i + 1}.mp3`}))]
+// 3단계 (2026-12-16): 정답률 90%가 넘어서 한 단계 어렵게. 조금 더 긴 문장, 틀린 해석은 작은 차이(시간·사람·순서·'안 ~')로
+const NEW3 = [
+  [1, "My sister is older than me, but I am taller than her.", "언니는 나보다 나이가 많지만, 키는 내가 언니보다 커요.", "언니는 나보다 나이도 많고 키도 커요.", "나는 언니보다 나이가 많지만, 키는 언니가 더 커요.", "taller than", "~보다 키가 큰"],
+  [1, "I could not find my homework this morning. It was in my dad's car.", "오늘 아침에 숙제를 못 찾았는데, 아빠 차 안에 있었어요.", "오늘 아침에 숙제를 못 찾았는데, 내 가방 안에 있었어요.", "어젯밤에 숙제를 다 못 해서 아빠 차에서 했어요.", "could not find", "찾을 수 없었다"],
+  [1, "Our teacher was sick, so another teacher read us a story.", "우리 선생님이 아프셔서 다른 선생님이 이야기책을 읽어 주셨어요.", "다른 선생님이 아프셔서 우리 선생님이 이야기책을 읽어 주셨어요.", "우리 선생님이 아프셔서 오늘은 이야기책을 못 읽었어요.", "another", "다른 (하나의)"],
+  [1, "Grandma visits us on weekends, not on weekdays.", "할머니는 평일이 아니라 주말에 우리 집에 오세요.", "할머니는 주말이 아니라 평일에 우리 집에 오세요.", "우리는 주말마다 할머니 댁에 놀러 가요.", "weekdays", "평일"],
+  [1, "I lent my eraser to Mina, and she gave it back after lunch.", "내가 미나에게 지우개를 빌려주었고, 미나는 점심을 먹고 나서 돌려주었어요.", "미나가 나에게 지우개를 빌려주었고, 나는 점심을 먹고 나서 돌려주었어요.", "내가 미나에게 지우개를 빌려주었는데, 미나가 잃어버렸어요.", "gave it back", "돌려주었다"],
+  [1, "Dad works late on Fridays, so we eat dinner without him.", "아빠가 금요일마다 늦게까지 일하셔서 우리는 아빠 없이 저녁을 먹어요.", "아빠가 금요일마다 일찍 오셔서 우리와 함께 저녁을 먹어요.", "엄마가 금요일마다 늦게까지 일하셔서 아빠가 저녁을 만들어요.", "without", "~ 없이"],
+  [1, "The school bus was late, so we waited for twenty minutes.", "학교 버스가 늦게 와서 우리는 이십 분 동안 기다렸어요.", "학교 버스가 일찍 와서 우리는 이십 분 일찍 학교에 갔어요.", "학교 버스가 늦게 와서 우리는 걸어서 학교에 갔어요.", "twenty minutes", "이십 분"],
+  [1, "My cousin is visiting from Canada. She will stay for two weeks.", "사촌이 캐나다에서 놀러 와서 2주 동안 머물 거예요.", "사촌이 캐나다로 여행을 가서 2주 동안 있을 거예요.", "사촌이 캐나다에서 놀러 와서 이틀 동안 머물 거예요.", "stay", "머무르다"],
+  [1, "Everyone in my class drew a picture, except me. I wrote a poem.", "우리 반에서 나만 빼고 모두 그림을 그렸어요. 나는 시를 썼어요.", "우리 반 모두가 그림을 그렸고, 나도 그림을 그렸어요.", "우리 반에서 나만 그림을 그렸고, 다른 친구들은 시를 썼어요.", "except", "~만 빼고"],
+  [1, "Mom said I can have a pet if I keep my room clean.", "엄마가 내가 방을 깨끗하게 하면 반려동물을 키워도 된다고 하셨어요.", "엄마가 반려동물을 키우면 방이 더러워진다고 하셨어요.", "엄마가 방을 청소하면 새 장난감을 사 주신다고 하셨어요.", "if", "만약 ~하면"],
+  [2, "The rabbit is smaller than the cat, but it can jump higher.", "토끼는 고양이보다 작지만 더 높이 뛸 수 있어요.", "토끼는 고양이보다 크고 더 높이 뛸 수 있어요.", "고양이는 토끼보다 작지만 더 높이 뛸 수 있어요.", "higher", "더 높이"],
+  [2, "Bears sleep all winter. They wake up when spring comes.", "곰은 겨울 내내 자다가 봄이 오면 깨어나요.", "곰은 봄 내내 자다가 겨울이 오면 깨어나요.", "곰은 겨울에 먹이를 찾다가 봄이 오면 잠을 자요.", "all winter", "겨울 내내"],
+  [2, "My dog barks at the mailman, but he never bites.", "우리 개는 집배원에게 짖지만 절대 물지는 않아요.", "우리 개는 집배원을 보면 꼬리를 흔들고 짖지 않아요.", "우리 개는 집배원에게 짖다가 가끔 물기도 해요.", "never", "절대 ~ 않다"],
+  [2, "A baby kangaroo lives in its mother's pocket.", "아기 캥거루는 엄마 주머니 속에서 살아요.", "엄마 캥거루는 아기 주머니 속에 먹이를 넣어요.", "아기 캥거루는 엄마 등에 업혀서 살아요.", "pocket", "주머니"],
+  [2, "The ducks swam across the lake, and the babies followed them.", "오리들이 호수를 헤엄쳐 건너고, 새끼들이 뒤따라갔어요.", "새끼 오리들이 먼저 호수를 건너고, 엄마 오리가 뒤따라갔어요.", "오리들이 호숫가에 앉아서 새끼들을 기다렸어요.", "followed", "따라갔다"],
+  [2, "Our hamster hides seeds in its cheeks to eat later.", "우리 햄스터는 나중에 먹으려고 씨앗을 볼 속에 숨겨요.", "우리 햄스터는 씨앗을 보자마자 다 먹어 버려요.", "우리 햄스터는 씨앗을 집 밑에 묻어 두어요.", "later", "나중에"],
+  [2, "The frog was green at first, but it looked brown on the rock.", "개구리는 처음에는 초록색이었지만, 바위 위에서는 갈색으로 보였어요.", "개구리는 처음에는 갈색이었지만, 풀 위에서는 초록색으로 보였어요.", "개구리는 바위 위에서도 계속 초록색으로 보였어요.", "at first", "처음에는"],
+  [2, "Elephants are very big, but they are afraid of tiny bees.", "코끼리는 아주 크지만 조그만 벌을 무서워해요.", "코끼리는 아주 커서 아무것도 무서워하지 않아요.", "코끼리는 아주 크고 조그만 생쥐를 무서워해요.", "afraid of", "~을 무서워하는"],
+  [2, "The bird built a nest, and now there are three eggs in it.", "새가 둥지를 지었고, 지금 그 안에 알이 세 개 있어요.", "새가 둥지를 지었고, 지금 그 안에 아기 새가 세 마리 있어요.", "새가 아직 둥지를 짓는 중이라 알이 없어요.", "nest", "둥지"],
+  [2, "When my cat is happy, she closes her eyes slowly.", "우리 고양이는 기분이 좋으면 눈을 천천히 감아요.", "우리 고양이는 화가 나면 눈을 천천히 감아요.", "우리 고양이는 기분이 좋으면 눈을 크게 떠요.", "when", "~할 때"],
+  [3, "I wanted pizza, but we had fried rice instead.", "나는 피자가 먹고 싶었지만, 대신 볶음밥을 먹었어요.", "나는 볶음밥이 먹고 싶었지만, 대신 피자를 먹었어요.", "나는 피자가 먹고 싶어서 피자를 먹었어요.", "instead", "대신에"],
+  [3, "Please wash the strawberries before you eat them.", "딸기를 먹기 전에 씻어 주세요.", "딸기를 먹고 나서 접시를 씻어 주세요.", "딸기는 씻지 말고 그냥 먹어도 돼요.", "before", "~하기 전에"],
+  [3, "There were ten cookies, and my brother ate half of them.", "쿠키가 열 개 있었는데, 남동생이 그중 반을 먹었어요.", "쿠키가 열 개 있었는데, 남동생이 다 먹었어요.", "쿠키가 다섯 개 있었는데, 남동생이 그중 반을 먹었어요.", "half", "반, 절반"],
+  [3, "Grandpa makes the best soup when it is cold outside.", "밖이 추울 때 할아버지는 최고로 맛있는 국을 끓여 주세요.", "밖이 더울 때 할아버지는 시원한 국수를 만들어 주세요.", "밖이 추울 때 할머니는 따뜻한 차를 끓여 주세요.", "the best", "최고의"],
+  [3, "This lemon is very sour. I need some water!", "이 레몬은 아주 셔요. 물이 필요해요!", "이 레몬은 아주 달아요. 하나 더 먹고 싶어요!", "이 사탕은 아주 셔요. 물이 필요해요!", "sour", "신, 시큼한"],
+  [3, "We ran out of milk, so Dad went to the store.", "우유가 다 떨어져서 아빠가 가게에 가셨어요.", "우유가 많이 남아서 아빠가 가게에 안 가셨어요.", "빵이 다 떨어져서 엄마가 가게에 가셨어요.", "ran out of", "~이 다 떨어졌다"],
+  [3, "I eat vegetables first and save the meat for last.", "나는 채소를 먼저 먹고 고기는 마지막에 먹어요.", "나는 고기를 먼저 먹고 채소는 마지막에 먹어요.", "나는 채소는 안 먹고 고기만 먹어요.", "for last", "마지막으로"],
+  [3, "The bread is still warm because Mom just baked it.", "엄마가 방금 구우셔서 빵이 아직 따뜻해요.", "엄마가 어제 구우셔서 빵이 차가워요.", "아빠가 방금 사 오셔서 빵이 아직 따뜻해요.", "just", "방금"],
+  [3, "My friend cannot eat peanuts, so we did not bring any.", "친구가 땅콩을 못 먹어서 우리는 땅콩을 하나도 안 가져왔어요.", "친구가 땅콩을 좋아해서 우리는 땅콩을 많이 가져왔어요.", "내가 땅콩을 못 먹어서 친구가 땅콩을 다 먹었어요.", "not any", "하나도 ~ 않다"],
+  [3, "Which do you like more, ice cream or cake?", "아이스크림과 케이크 중에서 어느 것을 더 좋아해?", "아이스크림과 케이크를 둘 다 좋아해?", "아이스크림을 케이크 위에 올려도 돼?", "more", "더"],
+  [4, "It was sunny in the morning, but it rained in the afternoon.", "오전에는 맑았지만 오후에는 비가 왔어요.", "오전에는 비가 왔지만 오후에는 맑았어요.", "하루 종일 맑아서 비가 안 왔어요.", "afternoon", "오후"],
+  [4, "The snow is too deep, so school is closed today.", "눈이 너무 많이 쌓여서 오늘은 학교가 문을 닫았어요.", "눈이 조금 와서 오늘도 학교에 가요.", "비가 너무 많이 와서 오늘은 학교가 문을 닫았어요.", "closed", "닫힌, 문을 닫은"],
+  [4, "Leaves turn yellow and red before they fall.", "나뭇잎은 떨어지기 전에 노랗고 빨갛게 변해요.", "나뭇잎은 떨어지고 나서 노랗고 빨갛게 변해요.", "나뭇잎은 봄에 노랗고 빨갛게 변해요.", "turn", "~으로 변하다"],
+  [4, "Tomorrow will be colder than today. Wear your thick coat.", "내일은 오늘보다 더 추울 거야. 두꺼운 외투를 입어.", "내일은 오늘보다 더 따뜻할 거야. 얇은 옷을 입어.", "오늘은 내일보다 더 추워. 두꺼운 외투를 입어.", "colder than", "~보다 더 추운"],
+  [4, "After the rain stopped, we saw a rainbow over the hill.", "비가 그친 뒤에 언덕 위로 무지개를 보았어요.", "비가 오는 동안 언덕 위로 무지개를 보았어요.", "비가 그친 뒤에 언덕에서 눈사람을 만들었어요.", "stopped", "멈췄다, 그쳤다"],
+  [4, "The wind blew my kite high into the sky.", "바람이 내 연을 하늘 높이 날려 보냈어요.", "바람이 안 불어서 내 연이 날지 못했어요.", "바람이 내 모자를 하늘 높이 날려 보냈어요.", "blew", "(바람이) 불었다"],
+  [4, "In summer, the days are long and the nights are short.", "여름에는 낮이 길고 밤이 짧아요.", "여름에는 낮이 짧고 밤이 길어요.", "겨울에는 낮이 길고 밤이 짧아요.", "short", "짧은"],
+  [4, "It is foggy, so I cannot see the mountain today.", "안개가 껴서 오늘은 산이 안 보여요.", "날씨가 맑아서 오늘은 산이 잘 보여요.", "안개가 껴서 오늘은 바다가 안 보여요.", "foggy", "안개가 낀"],
+  [4, "We wore shorts because the weather was warm.", "날씨가 따뜻해서 우리는 반바지를 입었어요.", "날씨가 추워서 우리는 긴 바지를 입었어요.", "날씨가 따뜻했지만 우리는 두꺼운 외투를 입었어요.", "shorts", "반바지"],
+  [4, "The puddles froze last night, so the road is slippery.", "어젯밤에 웅덩이가 얼어서 길이 미끄러워요.", "오늘 아침에 웅덩이가 녹아서 길이 젖었어요.", "어젯밤에 눈이 와서 길이 하얘요.", "slippery", "미끄러운"],
+  [5, "I brush my teeth after breakfast and before bed.", "나는 아침을 먹은 뒤와 자기 전에 이를 닦아요.", "나는 아침을 먹기 전과 자고 일어나서 이를 닦아요.", "나는 점심을 먹은 뒤에만 이를 닦아요.", "after", "~한 뒤에"],
+  [5, "We were going to play soccer, but it was too dark.", "우리는 축구를 하려고 했지만 너무 어두웠어요.", "우리는 어두워질 때까지 축구를 했어요.", "우리는 야구를 하려고 했지만 비가 왔어요.", "too dark", "너무 어두운"],
+  [5, "My friend won the race, and I came in second.", "친구가 달리기 경주에서 이겼고, 나는 2등을 했어요.", "내가 달리기 경주에서 이겼고, 친구가 2등을 했어요.", "친구와 나는 달리기 경주에서 함께 1등을 했어요.", "second", "두 번째, 2등"],
+  [5, "I go to piano lessons on Tuesdays and Thursdays.", "나는 화요일과 목요일에 피아노 수업에 가요.", "나는 월요일과 수요일에 피아노 수업에 가요.", "나는 화요일과 목요일에 수영 수업에 가요.", "lessons", "수업, 레슨"],
+  [5, "I turned off the light and went to sleep at nine.", "나는 불을 끄고 아홉 시에 잠자리에 들었어요.", "나는 불을 켜고 아홉 시까지 책을 읽었어요.", "나는 불을 끄고 열 시에 잠자리에 들었어요.", "turned off", "껐다"],
+  [5, "We took turns on the swing so everyone could ride.", "모두 탈 수 있게 우리는 그네를 차례대로 탔어요.", "우리는 그네를 서로 먼저 타려고 다투었어요.", "모두 탈 수 있게 우리는 미끄럼틀을 차례대로 탔어요.", "took turns", "차례대로 했다"],
+  [5, "My room was messy, so I cleaned it before my friends came.", "내 방이 지저분해서 친구들이 오기 전에 청소했어요.", "친구들이 와서 내 방을 같이 어지럽혔어요.", "내 방이 지저분했지만 친구들이 간 뒤에 청소했어요.", "messy", "지저분한"],
+  [5, "I lost the game, but it was still fun.", "나는 게임에서 졌지만 그래도 재미있었어요.", "나는 게임에서 이겨서 정말 재미있었어요.", "나는 게임에서 져서 하나도 재미없었어요.", "still", "그래도, 여전히"],
+  [5, "Let's finish the puzzle first, and then we can go outside.", "퍼즐을 먼저 다 맞추고 나서 밖에 나가자.", "밖에 먼저 나갔다가 와서 퍼즐을 맞추자.", "퍼즐은 그만하고 지금 밖에 나가자.", "first", "먼저"],
+  [5, "My shoes got wet, so I walked home in my socks.", "신발이 젖어서 나는 양말만 신고 집까지 걸어왔어요.", "양말이 젖어서 나는 신발만 신고 집까지 걸어왔어요.", "신발이 젖어서 엄마가 차로 데리러 오셨어요.", "wet", "젖은"]
+];
+// 은행: 예전 100문장(old, 이미 풀어 본 것) + 3단계 새 50문장. 새 문장부터 낸다.
+const BANK = [...RAW.map((r, i) => ({r, old: 1, aud: `audio/eng/q${i + 1}.mp3`})), ...NEW.map((r, i) => ({r, old: 1, aud: `audio/eng2/b${i + 1}.mp3`})), ...NEW3.map((r, i) => ({r, old: 0, aud: `audio/eng3/c${i + 1}.mp3`}))]
   .map(({r: [t, en, a, b, c, key, mean], old, aud}, id) => ({id, t, en, raw: [a, b, c], key, mean, old, aud}));
 const itemQ = (id, n, mix = true) => {
   const b = BANK[id], o = mix ? shuf([0, 1, 2]) : [0, 1, 2];
@@ -356,7 +409,7 @@ const DAYS = [0, 1, 2, 3, 4].map(d => {
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
 const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "english-quiz-days-v2"; // 2단계 문제 은행 (v1은 고정 문장 기록)
+const KEY = "english-quiz-days-v3"; // 3단계 (2026-12-16). v2(2단계 문제 은행)·v1 기록은 남김
 const fresh = () => ({days: DAYS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
 let state = load() || fresh();
 let cur = null, tries = 0;
@@ -609,7 +662,7 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${MASCOT("비행기를 타고 지호를 반기는 시나모롤", "bob")}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">영어 시간</span></h2>
-      <p class="lead">영어 2단계! 매번 새로운 문장이 나와~ 같이 읽고 들어 보자!</p>
+      <p class="lead">영어 3단계! 문장이 조금 길어졌어. 끝까지 꼼꼼히 읽고 들어 보자!</p>
     </section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}

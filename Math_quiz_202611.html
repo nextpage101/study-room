@@ -235,6 +235,28 @@ table.graph.h th:first-child { white-space: nowrap; }
 .prepbox .days { margin: 0; }
 .day.prep .s:nth-child(2) { font-weight: 700; color: #B7791F; word-break: keep-all; }
 .day[disabled] { opacity: .55; cursor: not-allowed; }
+/* 2026-12-16 6단원 규칙 찾기 */
+.pat { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: 30px; line-height: 1.25; }
+.pat > span { min-width: 1.3em; text-align: center; }
+.pat .pb { display: inline-block; border: 2px dashed var(--try); border-radius: 8px; color: var(--try); font-family: var(--display); }
+.pat.num { font-family: var(--display); font-size: 26px; gap: 8px; }
+.pat.num > span { background: var(--sun-soft); border-radius: 10px; padding: 2px 10px; }
+.pat.num > .pb { background: #FFFFFF; }
+.grps { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: stretch; }
+.grp { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; background: var(--sun-soft); border-radius: 12px; padding: 6px 8px; max-width: 47%; }
+.grp b { font-weight: 400; font-size: 24px; line-height: 1.2; text-align: center; word-break: break-all; }
+.grp small, .stks figcaption, .clks figcaption { font-family: var(--display); color: var(--muted); font-size: 15px; }
+.stks { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: flex-end; }
+.stks figure, .clks figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.stk { display: grid; gap: 2px; }
+.stk i { width: 20px; height: 20px; }
+.stk i.cb { background: #F2C14E; border: 2px solid #B7791F; border-radius: 3px; }
+.stk.q { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 2px dashed var(--try); border-radius: 8px; color: var(--try); font-family: var(--display); font-size: 26px; }
+table.optbl th { background: var(--sun-soft); } table.optbl th.op { background: var(--accent); color: var(--accent-ink); }
+table.optbl td.mk { background: #FFE08A; }
+table.seat { font-size: 17px; } table.seat td { min-width: 34px; }
+.clks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.clks svg { width: 96px; height: 96px; }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .kid .hand, .celebrate .trophy, .mascot.bob, .pop { animation: none; } }
 </style>
 </head>
@@ -249,11 +271,16 @@ const NAME = "지호";
 // 수학 공부 (2026-12-07 연구자 요청): 시계·달력(4단원) + 표와 그래프(5단원)를 하나로.
 // 문제는 '틀'만 있고, 화면에 나올 때마다 숫자·날짜·자료·이름을 새로 만든다 → 답을 외워도 소용없고,
 // 정답을 본 문제도 다시 풀기에서는 다른 숫자로 나온다. 2026-12-09: 시계·달력을 빼고 표와 그래프만 하루 15문제.
+// 2026-12-16: 6단원 '규칙 찾기' 중심으로(하루 6단원 12 + 5단원 복습 3)
 const SEC = {
-  5: ["자료와 표", "자료와 표를 꼼꼼하게 읽었어!"],
-  6: ["○ 그래프", "○ 그래프를 한눈에 읽었어!"],
-  7: ["표와 그래프로 알아보기", "표와 그래프로 척척 알아냈어!"],
-  8: ["단원평가 대비 · 도전 문제", "어려운 문제도 척척! 단원평가 준비 끝!"]
+  5: ["5단원 복습 · 자료와 표", "자료와 표를 꼼꼼하게 읽었어!"],
+  6: ["5단원 복습 · ○ 그래프", "○ 그래프를 한눈에 읽었어!"],
+  7: ["5단원 복습 · 표와 그래프", "표와 그래프로 척척 알아냈어!"],
+  8: ["단원평가 대비 · 도전 문제", "어려운 문제도 척척! 단원평가 준비 끝!"],
+  9: ["무늬에서 규칙 찾기", "무늬 속 규칙을 쏙쏙 찾았어!"],
+  10: ["쌓은 모양에서 규칙 찾기", "쌓기나무 규칙을 척척 찾았어!"],
+  11: ["덧셈표·곱셈표·수 배열", "수 속에 숨은 규칙을 찾았어!"],
+  12: ["생활 속 규칙 찾기", "생활 속 규칙 탐정 등장!"]
 };
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pk = a => a[Math.floor(Math.random() * a.length)];
@@ -332,6 +359,34 @@ function randCal() {
 const dowOf = (c, d) => (c.start + d - 1) % 7;
 const monthDays = mo => new Date(2026, mo, 0).getDate();
 const D31 = [1, 3, 5, 7, 8, 10, 12], D30 = [4, 6, 9, 11];
+
+// ---------- 6단원 규칙 찾기 그림 (2026-12-16) ----------
+const P6 = ["🔴", "🔵", "🟡", "🟢", "🟣", "🟥", "🟦", "🟨", "⭐", "❤️", "🔺", "🍎", "🍌", "🍇", "🌷", "🐟"];
+const P6U = ["AB", "AAB", "ABB", "ABC", "AABB", "ABAC", "ABCC", "AABC"];
+// 되풀이 묶음 하나: u = 묶음, used = 쓴 모양, other = 안 쓴 모양(보기용)
+function patU() { const u = pk(P6U), e = shuf(P6).slice(0, 3), uu = [...u].map(ch => e["ABC".indexOf(ch)]); return {u: uu, used: [...new Set(uu)], other: shuf(P6.filter(x => !e.includes(x)))[0]}; }
+const seqOf = (u, n) => Array.from({length: n}, (_, i) => u[i % u.length]);
+const patBox = (title, arr, cls = "") => `<div class="vis"><p class="vt">${title}</p><div class="pat ${cls}">${arr.map(x => x === null ? '<span class="pb">□</span>' : `<span>${x}</span>`).join("")}</div></div>`;
+// 쌓기나무: 앞에서 본 모양(줄마다 높이)
+const STK = [
+  {f: k => [k], up: 1},
+  {f: k => [k, ...Array(k - 1).fill(1)], up: 2},
+  {f: k => [k, k], up: 2},
+  {f: k => [k, 1, k], up: 2},
+  {f: k => [k, k, k], up: 3}
+];
+const STAIR = {f: k => Array.from({length: k}, (_, i) => i + 1)};
+const stkCnt = (t, k) => t.f(k).reduce((a, b) => a + b, 0);
+function stkFig(cols) { const h = Math.max(...cols); let o = `<div class="stk" style="grid-template-columns:repeat(${cols.length}, 20px)">`; for (let r = h; r >= 1; r--) cols.forEach(c => { o += c >= r ? '<i class="cb"></i>' : "<i></i>"; }); return o + "</div>"; }
+const stkBox = (t, n, askK) => `<div class="vis"><p class="vt">쌓기나무로 쌓은 모양</p><div class="stks">${Array.from({length: n}, (_, i) => `<figure>${stkFig(t.f(i + 1))}<figcaption>${ORD[i + 1]}</figcaption></figure>`).join("")}${askK ? `<figure><div class="stk q">?</div><figcaption>${ORD[askK]}</figcaption></figure>` : ""}</div></div>`;
+// 덧셈표·곱셈표: blanks = 지울 칸("줄,칸", 위 머리 "t,칸"), mark = 색칠할 칸
+function opTbl(op, rs, cs, blanks = [], mark = []) {
+  const f = (a, b) => op === "+" ? a + b : a * b, cell = (k, v) => blanks.includes(k) ? '<span class="blank">□</span>' : v;
+  let h = `<div class="vis"><p class="vt">${op === "+" ? "덧셈표" : "곱셈표"}</p><div class="tscroll"><table class="dtbl optbl"><tr><th class="op">${op === "+" ? "+" : "×"}</th>${cs.map((c, j) => `<th>${cell("t," + j, c)}</th>`).join("")}</tr>`;
+  rs.forEach((r, i) => { h += `<tr><th>${r}</th>${cs.map((c, j) => `<td${mark.includes(i + "," + j) ? ' class="mk"' : ""}>${cell(i + "," + j, f(r, c))}</td>`).join("")}</tr>`; });
+  return h + "</table></div></div>";
+}
+const run = (lo, hi, n = 4) => { const s = R(lo, hi); return Array.from({length: n}, (_, i) => s + i); };
 
 // [묶음, 문제 만들기]
 const TPL = [
@@ -445,7 +500,68 @@ const TPL = [
   // ===== 잘못 말한 사람 찾기 더 (2026-12-14 연구자 요청: 늘리고, 조금 덜 어렵게) =====
   [8, () => sayWrong(dat(7), tbl, "표")],
   [8, () => sayWrong(dat(7), vg, "그래프")],
-  [8, () => sayWrong(dat(7), hg, "그래프")]
+  [8, () => sayWrong(dat(7), hg, "그래프")],
+  // ===== 9 무늬에서 규칙 찾기 (8) — 2026-12-16, 6단원 =====
+  [9, () => { const p = patU(), L = p.u.length, n = L * 2 + R(0, L - 1), items = shuf([...p.used, p.other]), ans = p.u[n % L];
+    return {q: "규칙에 따라 늘어놓았어요. □에 알맞은 것을 찾아 번호를 써 보세요.", ...choose(items, items.indexOf(ans)), vis: patBox("규칙 찾기", [...seqOf(p.u, n), null]), hint: "처음부터 어떤 모양이 되풀이되는지 손가락으로 짚으면서 묶어 볼까?"}; }],
+  [9, () => { const p = patU(), L = p.u.length, n = Math.min(12, L * 3), k = R(L, n - 1), sq = seqOf(p.u, n), ans = sq[k], items = shuf([...p.used, p.other]); sq[k] = null;
+    return {q: "규칙에 따라 늘어놓았는데 하나가 지워졌어요. □에 알맞은 것을 찾아 번호를 써 보세요.", ...choose(items, items.indexOf(ans)), vis: patBox("규칙 찾기", sq), hint: "되풀이되는 묶음을 찾아서, □ 앞과 뒤를 맞춰 봐!"}; }],
+  [9, () => { const p = patU(), L = p.u.length, N = R(13, 20), ans = p.u[(N - 1) % L], items = shuf([...p.used, p.other]);
+    return {q: `규칙에 따라 계속 늘어놓으면 ${N}번째에 오는 것은 무엇일까요? 번호를 써 보세요.`, ...choose(items, items.indexOf(ans)), vis: patBox("처음 부분", seqOf(p.u, L * 2 + 1)), hint: `되풀이되는 묶음은 ${L}개씩이야. ${L}개씩 묶어 세면서 ${N}번째까지 가 볼까?`}; }],
+  [9, () => { const p = patU(), L = p.u.length, k = R(3, Math.max(3, Math.floor(16 / L))), N = L * k, X = pk(p.used), c = p.u.filter(x => x === X).length * k;
+    return {q: `규칙에 따라 ${N}개를 늘어놓으면 ${X}는 모두 몇 개일까요?`, f: one(c, "개"), vis: patBox("처음 부분", seqOf(p.u, L * 2)), hint: `되풀이되는 묶음 하나에 ${X}가 몇 개 있는지 세어 봐. ${N}개 안에 그 묶음이 몇 번 들어갈까?`}; }],
+  [9, () => { const p = patU(), L = p.u.length, n = L * 2 + 2, sq = seqOf(p.u, n), dg = shuf([1, 2, 3, 4, 5]).slice(0, p.used.length), num = sq.map(x => dg[p.used.indexOf(x)]), k = R(L, n - 1), ans = num[k], shown = num.slice(); shown[k] = null;
+    return {q: `무늬를 수로 바꾸어 나타냈어요. (${p.used.map((x, i) => `${x} → ${dg[i]}`).join(", ")}) □에 알맞은 수를 써 보세요.`, f: one(ans), vis: patBox("무늬", sq) + patBox("수로 나타내기", shown, "num"), hint: "□ 바로 위에 있는 무늬가 무엇인지 보고, 그 무늬가 어떤 수로 바뀌는지 찾아봐!"}; }],
+  [9, () => { const E = pk(P6), a = R(1, 3), st = R(1, 3), c = [0, 1, 2].map(i => a + st * i);
+    return {q: `규칙에 따라 ${E}를 늘어놓았어요. 넷째에는 ${E}를 몇 개 놓아야 할까요?`, f: one(a + st * 3, "개"), vis: `<div class="vis"><p class="vt">늘어나는 규칙</p><div class="grps">${c.map((v, i) => `<span class="grp"><b>${E.repeat(v)}</b><small>${ORD[i + 1]}</small></span>`).join("")}<span class="grp"><b><span class="blank">?</span></b><small>넷째</small></span></div></div>`, hint: "첫째에서 둘째로, 둘째에서 셋째로 갈 때 몇 개씩 늘어나는지 세어 봐!"}; }],
+  [9, () => { const A = ["⬆️", "➡️", "⬇️", "⬅️"], cw = coin(), s0 = R(0, 3), at = i => A[(((cw ? i : -i) + s0) % 4 + 4) % 4], n = R(5, 7), ans = at(n);
+    return {q: "화살표가 규칙에 따라 돌아가요. □에 알맞은 화살표를 찾아 번호를 써 보세요.", ...choose(A, A.indexOf(ans)), vis: patBox("돌아가는 규칙", [...Array.from({length: n}, (_, i) => at(i)), null]), hint: "화살표가 시계 바늘이 도는 쪽으로 도는지, 반대쪽으로 도는지 손가락으로 따라 돌려 봐!"}; }],
+  [9, () => { let p, opts; do { p = patU(); const u = p.u, sw = u.slice(); sw[R(0, u.length - 1)] = p.other; opts = [u, u.slice(0, -1), [...u, u[0]], sw].map(x => x.join(" ")); } while (new Set(opts).size < 4);
+    return {q: "무늬에서 처음부터 되풀이되는 부분을 찾아 번호를 써 보세요.", ...choose(opts, 0), vis: patBox("규칙 찾기", seqOf(p.u, Math.min(12, p.u.length * 3))), hint: "보기의 묶음을 처음부터 이어 붙여 보면 무늬와 똑같아지는지 맞춰 봐!"}; }],
+  // ===== 10 쌓은 모양에서 규칙 찾기 (6) =====
+  [10, () => { const t = pk(STK); return {q: "규칙에 따라 쌓기나무를 쌓았어요. 넷째 모양에는 쌓기나무가 몇 개 필요할까요?", f: one(stkCnt(t, 4), "개"), vis: stkBox(t, 3, 4), hint: "첫째, 둘째, 셋째 모양의 쌓기나무를 세어 보고 몇 개씩 늘어나는지 찾아봐!"}; }],
+  [10, () => { const t = pk(STK); return {q: "규칙에 따라 쌓기나무를 쌓았어요. 쌓기나무가 몇 개씩 늘어날까요?", f: one(t.up, "개씩"), vis: stkBox(t, 3, 0), hint: "모양마다 쌓기나무를 세어서, 뒤의 수에서 앞의 수를 빼 봐!"}; }],
+  [10, () => { const t = pk(STK); return {q: "규칙에 따라 쌓기나무를 쌓았어요. 다섯째 모양에는 쌓기나무가 몇 개 필요할까요?", f: one(stkCnt(t, 5), "개"), vis: stkBox(t, 3, 5), hint: "넷째 모양을 먼저 생각해 보고, 거기서 한 번 더 늘려 봐!"}; }],
+  [10, () => ({q: "쌓기나무로 계단 모양을 쌓았어요. 넷째 모양에는 쌓기나무가 몇 개 필요할까요?", f: one(10, "개"), vis: stkBox(STAIR, 3, 4), hint: "계단이 한 칸 높아질 때마다 오른쪽에 기둥이 하나 더 생겨. 셋째 모양에 몇 개를 더하면 될까?"})],
+  [10, () => { const t = pk(STK), items = ["쌓기나무가 1개씩 늘어나요.", "쌓기나무가 2개씩 늘어나요.", "쌓기나무가 3개씩 늘어나요.", "쌓기나무 수가 모두 같아요."];
+    return {q: "쌓은 모양의 규칙을 바르게 말한 것을 찾아 번호를 써 보세요.", ...choose(items, t.up - 1), vis: stkBox(t, 3, 0), hint: "모양마다 쌓기나무가 몇 개인지 세어 보고 비교해 봐!"}; }],
+  [10, () => { const t = pk(STK); return {q: "규칙에 따라 쌓을 때, 첫째부터 넷째까지 네 모양을 모두 쌓으려면 쌓기나무가 모두 몇 개 필요할까요?", f: one([1, 2, 3, 4].reduce((a, k) => a + stkCnt(t, k), 0), "개"), vis: stkBox(t, 3, 4), hint: "먼저 넷째 모양의 쌓기나무 수를 구하고, 네 모양의 수를 모두 더해 봐!"}; }],
+  // ===== 11 덧셈표·곱셈표·수 배열 (7) =====
+  [11, () => { const rs = run(1, 6), cs = run(1, 6), i = R(1, 3), j = R(1, 3);
+    return {q: "덧셈표의 □에 알맞은 수를 써 보세요.", f: one(rs[i] + cs[j]), vis: opTbl("+", rs, cs, [`${i},${j}`]), hint: "왼쪽 수와 위쪽 수를 더해 봐! 옆 칸과 비교해 봐도 좋아."}; }],
+  [11, () => { const rs = run(1, 6), cs = run(1, 6), i = R(0, 3), k4 = [0, 1, 2, 3];
+    const D = pk([["→", k4.map(j => `${i},${j}`), 0], ["↓", k4.map(r => `${r},${i}`), 0], ["↘", k4.map(k => `${k},${k}`), 1], ["↙", k4.map(k => `${k},${3 - k}`), 2]]);
+    const items = ["1씩 커져요.", "2씩 커져요.", "수가 모두 같아요.", "1씩 작아져요."];
+    return {q: `덧셈표에서 색칠한 칸의 수를 ${D[0]} 방향으로 읽으면 어떤 규칙이 있을까요? 번호를 써 보세요.`, ...choose(items, D[2]), vis: opTbl("+", rs, cs, [], D[1]), hint: `색칠한 칸의 수를 ${D[0]} 방향으로 차례로 읽어 봐!`}; }],
+  [11, () => { const rs = run(2, 6), cs = run(2, 6), i = R(1, 3), j = R(1, 3);
+    return {q: "곱셈표의 □에 알맞은 수를 써 보세요.", f: one(rs[i] * cs[j]), vis: opTbl("×", rs, cs, [`${i},${j}`]), hint: "왼쪽 수와 위쪽 수를 곱해 봐! 곱셈구구를 떠올려 볼까?"}; }],
+  [11, () => { const rs = run(2, 6), cs = run(2, 6), row = coin(), i = R(0, 3), k4 = [0, 1, 2, 3];
+    return {q: `곱셈표에서 색칠한 칸의 수는 ${row ? "오른쪽으로" : "아래로"} 갈수록 몇씩 커질까요?`, f: one(row ? rs[i] : cs[i], "씩"), vis: opTbl("×", rs, cs, [], row ? k4.map(j => `${i},${j}`) : k4.map(r => `${r},${i}`)), hint: "색칠한 칸의 수를 차례로 읽고, 옆 칸끼리 빼 봐! 무슨 단 곱셈구구일까?"}; }],
+  [11, () => { const v = run(2, 5, 5); let i, j; do { i = R(0, 4); j = R(0, 4); } while (i === j);
+    return {q: `곱셈표에서 색칠한 칸과 같은 수가 들어가는 칸이 하나 더 있어요. 그 칸은 왼쪽 수가 ${v[j]}인 줄에 있어요. 그 칸의 위쪽 수는 무엇일까요?`, f: one(v[i]), vis: opTbl("×", v, v, [], [`${i},${j}`]), hint: "색칠한 칸은 몇 × 몇일까? 곱하는 두 수의 순서를 바꾸어도 곱은 같아!"}; }],
+  [11, () => { const rs = run(1, 6), cs = run(1, 6), j = R(0, 3);
+    return {q: "덧셈표의 □에 알맞은 수를 써 보세요.", f: one(cs[j]), vis: opTbl("+", rs, cs, [`t,${j}`]), hint: "□ 아래 칸의 수에서 왼쪽 줄의 수를 빼 봐! 옆에 있는 위쪽 수와 비교해도 돼."}; }],
+  [11, () => { const d = pk([2, 3, 4, 5, 10]), down = Math.random() < .3, a = down ? R(50, 99) : R(1, 30), sq = [0, 1, 2, 3, 4].map(k => a + (down ? -d : d) * k), k = R(2, 4), ans = sq[k]; sq[k] = null;
+    return {q: "수 배열의 규칙을 찾아 □에 알맞은 수를 써 보세요.", f: one(ans), vis: patBox("수 배열", sq, "num"), hint: "옆에 있는 두 수가 몇씩 커지는지(작아지는지) 빼서 알아봐!"}; }],
+  // ===== 12 생활 속 규칙 찾기 (7) =====
+  [12, () => { const d0 = R(1, 7), w0 = R(0, 6), off = R(0, 6), d1 = d0 + 7 * R(1, Math.floor((30 - d0 - off) / 7)) + off, w1 = (w0 + off) % 7;
+    return {q: `어느 달 ${d0}일은 ${WK[w0]}요일이에요. 같은 달 ${d1}일은 무슨 요일일까요? 번호를 써 보세요.`, choices: WEEK, f: pickA(widx(w1)), hint: `7일마다 같은 요일이 돌아와! ${d0}일에서 7씩 더해 가 볼까?`}; }],
+  [12, () => { const D = pk([["↓", 7], ["↘", 8], ["↙", 6]]);
+    return {q: `달력에서 ${D[0]} 방향으로 한 칸씩 가면 날짜가 몇씩 커질까요?`, f: one(D[1], "씩"), cal: randCal(), hint: `달력에서 날짜 하나를 골라서, ${D[0]} 방향 다음 칸의 날짜와 빼 봐!`}; }],
+  [12, () => { const d = R(1, 7), w = R(0, 6), n = d + 28 <= 30 ? 5 : 4, sq = Array.from({length: n}, (_, k) => d + 7 * k), k = R(1, n - 1), ans = sq[k]; sq[k] = null;
+    return {q: `달력에서 ${WK[w]}요일 날짜만 차례로 썼어요. □에 알맞은 수를 써 보세요.`, f: one(ans, "일"), vis: patBox(`${WK[w]}요일 날짜`, sq, "num"), hint: "같은 요일은 며칠마다 돌아올까? 일주일은 7일이야!"}; }],
+  [12, () => { const h = R(7, 10), m = pk([0, 10, 20]), iv = pk([10, 15, 20, 30]), t = k => h * 60 + m + iv * k, fm = x => `${Math.floor(x / 60)}시${x % 60 ? " " + x % 60 + "분" : ""}`, n = R(4, 5), x = t(n - 1);
+    return {q: `버스가 규칙에 따라 떠나요. ${ORD[n]} 버스는 몇 시 몇 분에 떠날까요?`, f: T(Math.floor(x / 60), x % 60), vis: `<div class="vis"><p class="vt">🚌 버스 떠나는 시각</p><div class="tscroll"><table class="dtbl"><tr><th>차례</th>${[1, 2, 3].map(k => `<th>${ORD[k]}</th>`).join("")}<th>${ORD[n]}</th></tr><tr><th>시각</th>${[0, 1, 2].map(k => `<td>${fm(t(k))}</td>`).join("")}<td><span class="blank">□</span></td></tr></table></div></div>`, hint: "버스가 몇 분마다 떠나는지 먼저 찾아봐! 그다음 한 대씩 시각을 늘려 볼까?"}; }],
+  [12, () => { const n = R(6, 9), rows = ["가", "나", "다", "라"], r = R(1, 3), c = R(2, n), ans = r * n + c;
+    let h = `<div class="vis"><p class="vt">🎭 공연장 의자 번호</p><div class="tscroll"><table class="dtbl seat"><tr><th></th>${Array.from({length: n}, (_, j) => `<th>${j + 1}</th>`).join("")}</tr>`;
+    rows.forEach((w, i) => { h += `<tr><th>${w}열</th>${Array.from({length: n}, (_, j) => `<td>${i === r && j + 1 === c ? '<span class="blank">□</span>' : i === 0 || j === 0 ? i * n + j + 1 : ""}</td>`).join("")}</tr>`; });
+    return {q: `의자 번호를 규칙에 따라 붙였어요. ${rows[r]}열 ${c}번째 의자(□)의 번호는 무엇일까요?`, f: one(ans, "번"), vis: h + "</table></div></div>", hint: "한 줄에 의자가 몇 개 있는지 세어 봐. 줄이 바뀌면 번호가 어떻게 이어질까?"}; }],
+  [12, () => { const a = R(10, 30), d = pk([2, 3, 5, 10]), k = R(4, 5), act = pk([["줄넘기를", "번", "해요", "했다면", "할까요"], ["책을", "쪽", "읽어요", "읽었다면", "읽을까요"], ["훌라후프를", "번", "돌려요", "돌렸다면", "돌릴까요"]]);
+    const [A] = kids(1);
+    return {q: `${A}는 매일 ${act[0]} 전날보다 ${d}${act[1]}씩 더 ${act[2]}. 첫째 날 ${a}${act[1]} ${act[3]}, ${ORD[k]} 날에는 몇 ${act[1]} ${act[4]}?`, f: one(a + d * (k - 1), act[1]), hint: `날마다 ${d}${act[1]}씩 늘어나! 둘째 날, 셋째 날… 차례로 더해 볼까?`}; }],
+  [12, () => { const h = R(1, 9), m = pk([0, 30]), iv = pk([15, 30, 60]), t = k => h * 60 + m + iv * k, x = t(3);
+    const ck = k => { const y = t(k); return `<figure>${clockSVG(h12(Math.floor(y / 60)), y % 60, undefined, "sclk")}<figcaption>${ORD[k + 1]}</figcaption></figure>`; };
+    return {q: "시계가 가리키는 시각에 규칙이 있어요. 넷째 시계는 몇 시 몇 분을 가리킬까요?", f: T(h12(Math.floor(x / 60)), x % 60), vis: `<div class="vis"><p class="vt">⏰ 시각의 규칙</p><div class="clks">${[0, 1, 2].map(ck).join("")}</div></div>`, hint: "시계마다 시각을 읽어 보고, 몇 분씩 지나는지 찾아봐!"}; }]
 ];
 // 문장 7종 중 3개를 골라 2개는 맞게, 1개는 틀리게 말한다
 function sayWrong(d, visFn, what) {
@@ -475,22 +591,20 @@ const makeQ = t => ({...t, ...t.gen()});
 // 하루 15문제 (2026-12-09): 표와 그래프만(묶음 5 자료와 표 · 6 ○ 그래프 · 7 표와 그래프로 알아보기). 시계·달력은 뺌
 const idsOf = (...s) => QS.filter(q => s.includes(q.sec)).map(q => q.n);
 const mixIds = (a, b) => { const o = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (i < a.length) o.push(a[i]); if (i < b.length) o.push(b[i]); } return o; };
-const ALL = mixIds(mixIds(idsOf(5), idsOf(6)), idsOf(7)); // 30개
+const ALL = mixIds(mixIds(idsOf(5), idsOf(6)), idsOf(7)); // 5단원 30개
 const PER_DAY = 15;
-const DAYS = [0, 1, 2, 3, 4].map(d => Array.from({length: PER_DAY}, (_, i) => ALL[(d * 12 + i) % ALL.length]));
-// 2026-12-14: 수요일(12-16) 단원평가 대비 Day 6·7 — 도전 문제(묶음 8) 10개 + 어려운 기존 문제 5개를 번갈아
-{ const H = idsOf(8); // 31~42
-  // 12-14 고침: 잘못 말한 사람을 늘리고(Day 6 4문제·Day 7 5문제), 가장 어려운 H1(빈칸 둘 나누기)·H3(몇 배)은 뺌
-  DAYS.push([43, 10, 32, 25, 34, 44, 35, 24, 36, 45, 38, 26, 42, 30, 37]);
-  DAYS.push([44, 22, 37, 25, 39, 43, 41, 21, 34, 45, 35, 29, 36, 40, 42]); }
-const PREP = {5: ["2026-12-14", "월요일", "단원평가 대비 ①", "12월 14일"], 6: ["2026-12-15", "화요일", "단원평가 대비 ②", "12월 15일"]};
+// 2026-12-16: 6단원 '규칙 찾기' 중심 — 묶음 9·10·11·12를 번갈아 12문제 + 5단원 복습 3문제(5·10·15번째)
+const U6 = mixIds(mixIds(idsOf(9), idsOf(11)), mixIds(idsOf(10), idsOf(12)));
+const DAYS = [0, 1, 2, 3, 4].map(d => { const a = Array.from({length: 12}, (_, i) => U6[(d * 12 + i) % U6.length]), r = [0, 1, 2].map(k => ALL[(d * 3 + k * 10) % ALL.length]);
+  return [...a.slice(0, 4), r[0], ...a.slice(4, 8), r[1], ...a.slice(8), r[2]]; });
+const PREP = {}; // 단원평가 대비(Day 6·7)는 12-16 단원평가로 끝
 const todayISO = () => { const m = location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/); if (m) return m[1]; const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
 const locked = k => PREP[k] && todayISO() < PREP[k][0];
 
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
 const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "math-study-days-v2"; // 2026-12-09 표와 그래프 하루 15문제. 예전 기록 math-study-days-v1·graph-quiz-days-v1·clock-quiz-days-v2는 남김
+const KEY = "math-study-days-v3"; // 2026-12-16 6단원 규칙 찾기. 예전 v2(표와 그래프) 기록은 남김. 2026-12-09 표와 그래프 하루 15문제. 예전 기록 math-study-days-v1·graph-quiz-days-v1·clock-quiz-days-v2는 남김
 const fresh = () => ({days: DAYS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
 let state = load() || fresh();
 let cur = null, tries = 0, clockTimer = null;
@@ -717,10 +831,8 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${KID}${MINI}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
-      <p class="lead">표와 그래프! 오늘도 같이 해보자~</p>
+      <p class="lead">6단원 규칙 찾기! 오늘도 같이 해보자~</p>
     </section>
-    <section class="card prepbox"><h3>🎯 수요일 단원평가 대비 · 도전 문제</h3><p>평소보다 살짝 어려운 문제야. 천천히 읽고, 표와 그래프를 꼼꼼히 맞춰 봐!</p>
-      <div class="days" aria-label="단원평가 대비">${prepCards}</div></section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
   main.querySelectorAll(".day:not([disabled])").forEach(b => b.addEventListener("click", () => startDay(Number(b.dataset.day))));

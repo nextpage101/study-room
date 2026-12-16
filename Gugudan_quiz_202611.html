@@ -209,12 +209,13 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 <script>
 const NAME = "지호";
 // 3단계 (2026-12-07): 2단계와 같은 다섯 묶음, 숫자는 나올 때마다 새로 (2단계 2026-11-30)
+// 4단계 (2026-12-16): 정답률 90%가 넘어서 한 단계 어렵게
 const SEC = {
-  1: ["섞어서 곱셈", "여러 단이 섞여도 척척이구나!"],
-  2: ["빈칸 채우기", "앞 빈칸, 뒤 빈칸 모두 찾아냈어!"],
-  3: ["크기 비교", "어느 쪽이 더 큰지 잘 아는구나!"],
-  4: ["같은 값 찾기", "같은 값을 쏙쏙 찾아냈네!"],
-  5: ["두 단계 이야기", "두 번 생각하는 문제도 해냈어, 대단해!"]
+  1: ["곱셈과 덧셈·뺄셈", "곱하고 더하고 빼기까지 척척!"],
+  2: ["빈칸 채우기 도전", "숨은 수를 거꾸로 찾아냈어!"],
+  3: ["□ 안에 들어갈 수", "□에 들어갈 수를 꼼꼼히 찾았어!"],
+  4: ["가장 큰 곱 · 같은 곱 세기", "곱셈구구를 훤히 알고 있구나!"],
+  5: ["곱셈 두 번 이야기", "곱셈을 두 번 하는 문제도 해냈어, 대단해!"]
 };
 // c: a × b = □, b: a × □ = c, f: □ × b = c, x: 크기 비교(번호), s: 같은 값 고르기(번호), e: a × b = c × □, t: 두 단계 이야기
 const C = (a, b) => ({type: "c", a, b});
@@ -301,7 +302,41 @@ const MAKE = {
   3: rowX, 4: k => k % 2 ? rowE() : rowS(), 5: rowT
 };
 function coin2() { return Math.random() < .5; }
-const QS = [1, 2, 3, 4, 5].flatMap(s => Array.from({length: 10}, (_, k) => ({sec: s, gen: () => makeQ(s, MAKE[s](k))}))).map((q, i) => ({...q, n: i + 1}));
+// ===== 4단계 (2026-12-16) =====
+const ex = t => `<span class="expr">${t}</span>`;
+const B4 = () => pkn([3, 4, 6, 7, 8, 9, 6, 7, 8, 9]);
+const L4 = {
+  // 1 곱셈과 덧셈·뺄셈: 곱셈을 먼저!
+  1: () => { const a = B4(), b = Rn(3, 9), c = Rn(2, 9), d = Rn(3, 9), k = Rn(0, 2);
+    if (k === 0) return {q: "계산해 보세요.", f: [{p: `${a} × ${b} + ${c} × ${d} =`, a: a * b + c * d}], hint: `곱셈을 먼저 해! ${a} × ${b}${wa(b)} ${c} × ${d}${josa2(d)} 각각 구한 다음 더해 볼까?`};
+    if (k === 1) { const [x, y, u, v] = a * b >= c * d ? [a, b, c, d] : [c, d, a, b]; return {q: "계산해 보세요.", f: [{p: `${x} × ${y} − ${u} × ${v} =`, a: x * y - u * v}], hint: `곱셈을 먼저 해! ${x} × ${y}${wa(y)} ${u} × ${v}${josa2(v)} 각각 구한 다음 빼 볼까?`}; }
+    const e = Rn(11, 30), m = coin2() && a * b > e; return {q: "계산해 보세요.", f: [{p: `${a} × ${b} ${m ? "−" : "+"} ${e} =`, a: m ? a * b - e : a * b + e}], hint: `먼저 ${a} × ${b}${josa2(a * b)} 구해 봐. 그다음 ${e}${josa2(e)} ${m ? "빼" : "더해"} 볼까?`}; },
+  // 2 빈칸 채우기 도전: a × □ + c = n, a × □ − c = n, a × b = c × □
+  2: k => { const a = B4(), b = Rn(2, 9), c = Rn(1, 9), t = k % 3;
+    if (t === 0) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `+ ${c} = ${a * b + c}`}], hint: `먼저 ${a * b + c}에서 ${c}${josa2(c, "을", "를")} 빼 봐. 그 수는 ${a}단의 몇 번째일까?`};
+    if (t === 1 && a * b > c) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `− ${c} = ${a * b - c}`}], hint: `먼저 ${a * b - c}에 ${c}${josa2(c, "을", "를")} 더해 봐. 그 수는 ${a}단의 몇 번째일까?`};
+    const r = rowE(); return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${r.a} × ${r.b} = ${r.c} ×`, a: r.a * r.b / r.c}], hint: `${r.a} × ${r.b}의 값을 먼저 구해 봐. 그다음 ${r.c}단을 외우다가 그 수에서 멈추면, 몇 번 셌을까?`}; },
+  // 3 □ 안에 들어갈 수 있는 수 중 가장 큰 수 / 가장 작은 수
+  3: k => { const a = Rn(3, 9), m = Rn(2, 8);
+    if (k % 2 === 0) { const n = a * m + Rn(1, a - 1); return {q: `□ 안에 들어갈 수 있는 수 중에서 가장 큰 수를 써 보세요.<br>${ex(`${a} × □ &lt; ${n}`)}`, f: [{a: m}], hint: `${a}단을 차례로 외워 봐. ${a} × 1, ${a} × 2 … ${n}보다 작은 수는 어디까지일까?`}; }
+    const n = a * m + Rn(0, a - 1); return {q: `□ 안에 들어갈 수 있는 수 중에서 가장 작은 수를 써 보세요.<br>${ex(`${a} × □ &gt; ${n}`)}`, f: [{a: m + 1}], hint: `${a}단을 차례로 외워 봐. ${n}보다 처음으로 커지는 곳은 몇 번째일까? ${n}${josa2(n, "과", "와")} 같은 수는 안 돼!`}; },
+  // 4 곱이 가장 큰 것 고르기 / 곱이 p인 곱셈구구 세기
+  4: k => {
+    if (k % 2 === 0) { let o; do o = [0, 1, 2].map(() => [B4(), Rn(3, 9)]); while (new Set(o.map(([x, y]) => x * y)).size < 3 || Math.max(...o.map(([x, y]) => x * y)) - Math.min(...o.map(([x, y]) => x * y)) > 14);
+      const big = coin2(), vals = o.map(([x, y]) => x * y), ans = vals.indexOf(big ? Math.max(...vals) : Math.min(...vals)) + 1;
+      return {q: `곱이 가장 ${big ? "큰" : "작은"} 것을 찾아 번호를 써 보세요.`, choices: o.map(([x, y], i) => `${NUM[i]} ${x} × ${y}`), f: [{a: ans, s: "번"}], hint: "보기마다 곱을 먼저 구해서 옆에 적어 봐. 그다음 비교해 볼까?"}; }
+    const p = pkn(Object.keys(byP).map(Number).filter(v => byP[v].length >= 2 && v > 10));
+    return {q: `2단부터 9단까지의 곱셈구구 중에서 곱이 ${p}인 것은 모두 몇 개일까요? (예: 3 × 4와 4 × 3은 다른 것으로 세요)`, f: [{a: byP[p].length, s: "개"}], hint: `2단부터 9단까지 하나씩 외우면서 ${p}${josa2(p, "이", "가")} 나오는 곳을 찾아봐!`}; },
+  // 5 곱셈 두 번 이야기
+  5: () => { const a = Rn(3, 9), b = Rn(3, 9), c = Rn(3, 9), d = Rn(2, 9), t = Rn(0, 3);
+    if (t === 0) return {q: `빨간 상자에는 사탕이 ${a}개씩 ${b}상자, 파란 상자에는 ${c}개씩 ${d}상자 있어요. 사탕은 모두 몇 개일까요?`, f: [{a: a * b + c * d, s: "개"}], hint: `빨간 상자와 파란 상자를 따로 곱해 봐. 그다음 두 수를 더해 볼까?`};
+    if (t === 1) { const n = a * b + Rn(1, a - 1); return {q: `학생 ${n}명이 한 줄에 ${a}명씩 ${b}줄로 섰어요. 줄에 서지 못한 학생은 몇 명일까요?`, f: [{a: n - a * b, s: "명"}], hint: `줄에 선 학생은 ${a} × ${b}명이야. ${n}명에서 빼 볼까?`}; }
+    if (t === 2) { const have = Rn(Math.max(1, a * b - 20), a * b - 1); return {q: `친구 ${b}명에게 색종이를 ${a}장씩 나누어 주려고 해요. 색종이가 ${have}장 있다면, 몇 장이 더 있어야 할까요?`, f: [{a: a * b - have, s: "장"}], hint: `필요한 색종이는 ${a} × ${b}장이야. 지금 있는 ${have}장과 비교해 볼까?`}; }
+    return {q: `세발자전거 ${b}대와 두발자전거 ${d}대가 있어요. 바퀴는 모두 몇 개일까요?`, f: [{a: 3 * b + 2 * d, s: "개"}], hint: `세발자전거는 바퀴가 3개, 두발자전거는 2개야. 따로 곱해서 더해 볼까?`}; }
+};
+// 받침 따라 조사: 숫자 끝 소리
+function josa2(n, a = "을", b = "를") { return [0, 1, 3, 6, 7, 8].includes(n % 10) ? a : b; }
+const QS = [1, 2, 3, 4, 5].flatMap(s => Array.from({length: 10}, (_, k) => ({sec: s, gen: () => ({sec: s, ...L4[s](k)})}))).map((q, i) => ({...q, n: i + 1}));
 const genQ = t => ({...t, ...t.gen()});
 
 // 하루 10문제: 묶음마다 2문제씩, 묶음이 섞이도록 배치 (원래 문제 번호)
@@ -314,7 +349,7 @@ const DAYS = [0, 1, 2, 3, 4].map(d => {
 const CHEERS = [`딩동댕동! ${NAME} 머릿속에 전구가 반짝! 💡`, `정답! 뇌가 신나서 춤을 춰 💃`, `우와, 정답 로켓 발사! 🚀`, `맞았어! 고양이도 깜짝 놀라 야옹~ 🐱`, `척척박사 등장! 🎓`, `정답! 하이파이브 짝! 🙌`, `딩동댕! 문제가 ${NAME}한테 졌대 😆`, `맞았어! 기분이 솜사탕처럼 몽글몽글 🍭`, `정답! 박수 짝짝짝, 발도 동동 👏`, `우와, 천재 출동! 🦉`, `정답! 별사탕 하나 줄게 ⭐`, `딩동댕! ${NAME} 오늘 반짝반짝 빛나 ✨`];
 const OOPS = [`앗, 문제가 장난을 쳤나 봐!<br>다시 생각해 볼까?`, `어라라? 살짝 미끄러졌어 🍌<br>다시 생각해 볼까?`, `아깝다! 정답이 숨바꼭질 중이야 🙈<br>다시 생각해 볼까?`, `문제가 꾀를 좀 부렸네 🦊<br>다시 생각해 볼까?`, `탐정 모자를 쓰고 🕵️<br>다시 생각해 볼까?`, `거의 다 왔어! 한 걸음만 더 👣<br>다시 생각해 볼까?`, `실수는 뇌가 쑥쑥 크는 소리야 🌱<br>다시 생각해 볼까?`, `괜찮아 ${NAME}야,<br>다시 생각해 볼까?`];
 const oops = (verb = "생각해") => OOPS[Math.floor(Math.random() * OOPS.length)].replace("생각해", verb);
-const KEY = "gugudan-quiz-days-v3"; // 3단계 자동 생성 (v2·v1 기록은 남김)
+const KEY = "gugudan-quiz-days-v4"; // 4단계 (2026-12-16). v3·v2·v1 기록은 남김
 const fresh = () => ({days: DAYS.map(() => ({i: 0, res: {}, done: false})), celebrated: false});
 let state = load() || fresh();
 let cur = null, tries = 0, clockTimer = null;
@@ -528,7 +563,7 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${KID}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
-      <p class="lead">구구단 3단계! 매번 새로운 숫자가 나와~</p>
+      <p class="lead">구구단 4단계! 조금 더 어려워졌어. 천천히 생각해 봐~</p>
     </section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;

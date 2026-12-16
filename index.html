@@ -142,6 +142,48 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
 .cheer b { display: block; font-weight: 400; font-size: 60px; color: #D62E6E; text-shadow: 0 3px 0 #FFE08A; white-space: nowrap; }
 .cheer span { display: inline-block; margin-top: 10px; font-size: 26px; color: #FFFFFF; background: #F04E5E; border-radius: 99px; padding: 6px 20px; }
 
+/* 스탬프북 (2026-12-16): '오늘의 공부'를 다 끝낸 날 스탬프 하나 */
+section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .4); border-radius: 24px; padding: 16px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.st-h { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #2B3B78; }
+.st-n { font-size: 18px; color: var(--muted); white-space: nowrap; }
+.st-n b { color: #D62E6E; font-weight: 400; font-size: 1.3em; }
+/* 이번 달 모은 수 / 20개 + 막대 (2026-12-16 연구자: 스탬프 줄은 오늘의 공부 7개와 헷갈려서 뺌) */
+.st-count { margin: 0; font-family: var(--display); font-size: 22px; color: var(--ink); text-align: center; }
+.st-count b { color: #D62E6E; font-weight: 400; font-size: 1.5em; }
+.st-bar { height: 16px; border-radius: 99px; background: #FBE3EA; overflow: hidden; box-shadow: inset 0 0 0 2px #F7C6D5; }
+.st-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #F48BAE, #D62E6E); transition: width .6s; }
+.st-bar.full i { background: linear-gradient(90deg, #F5C343, #E0A100); }
+.st-gift { margin: 0; font-family: var(--display); font-size: 20px; color: #9A6E08; background: #FFF6DC; border: 2px dashed #F2D78A; border-radius: 14px; padding: 4px 12px; text-align: center; }
+.st-tip { margin: 0; font-family: var(--display); font-size: 18px; color: #C2185B; background: #FFF0F5; border-radius: 14px; padding: 4px 12px; text-align: center; }
+.st-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-btn { font-family: var(--display); font-size: 20px; border: 0; border-radius: 99px; padding: 7px 14px; background: #D62E6E; color: #FFFFFF; cursor: pointer; white-space: nowrap; }
+.st-btn.soft { background: #FFF0F5; color: #C2185B; box-shadow: inset 0 0 0 2px #F7A8C4; }
+.stamp { --c: #D62E6E; width: 56px; height: 56px; flex: none; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--c); box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 5px var(--c); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; line-height: 1; transform: rotate(-8deg); }
+.stamp.big { width: 150px; height: 150px; font-size: 80px; border-width: 6px; box-shadow: inset 0 0 0 6px #FFFFFF, inset 0 0 0 10px var(--c); margin: 6px auto; }
+.stamp.slam { animation: slam .55s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes slam { 0% { transform: scale(2.6) rotate(-30deg); opacity: 0; } 55% { transform: scale(.88) rotate(-5deg); opacity: 1; } 75% { transform: scale(1.06) rotate(-9deg); } 100% { transform: scale(1) rotate(-8deg); } }
+.st-modal { position: fixed; inset: 0; z-index: 60; background: rgba(40, 6, 12, .6); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.st-modal[hidden] { display: none; }
+.st-box { background: #FFFDF6; border: 4px solid #FFD25E; border-radius: 26px; width: min(520px, 100%); max-height: 92vh; overflow: auto; padding: 18px 14px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.st-box h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; color: #B5263A; line-height: 1.25; }
+.st-box p { margin: 0; font-size: 19px; }
+.st-box p b { font-family: var(--display); font-weight: 400; color: #D62E6E; font-size: 1.3em; }
+.st-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.st-pick button { border: 3px solid var(--line); border-radius: 18px; background: #FFFFFF; padding: 8px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--display); font-size: 16px; color: var(--ink); cursor: pointer; }
+.st-pick button.sel { border-color: #D62E6E; background: #FFF0F5; }
+.st-pick .stamp { width: 52px; height: 52px; font-size: 26px; }
+.st-mon { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 24px; color: #2B3B78; }
+.st-mon button { font-family: var(--display); font-size: 20px; border: 0; background: #FFF0F5; color: #C2185B; border-radius: 99px; width: 44px; height: 44px; cursor: pointer; }
+.st-mon button:disabled { opacity: .3; cursor: default; }
+.st-cal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; } /* 월~토 6칸(일요일은 쉬는 날이라 뺌), 칸 폭을 똑같이 */
+.st-cal > span { min-width: 0; align-self: center; }
+.st-cal .wd { font-family: var(--display); font-size: 16px; color: var(--muted); }
+.st-cal .wd.sun { color: #D62E3E; } .st-cal .wd.sat { color: #2F7DB8; }
+.st-cal .cell { aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #BFAFB5; border: 2px dashed #EFE2E5; position: relative; }
+.st-cal .cell.on { border: 0; }
+.st-cal .cell.on .stamp { width: 100%; height: 100%; min-width: 0; font-size: min(5.6vw, 26px); border-width: 2px; box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 3px var(--c); }
+.st-cal .cell.on i { position: absolute; right: -2px; bottom: -4px; font-style: normal; font-size: 11px; background: #FFFFFF; color: var(--muted); border-radius: 99px; padding: 0 4px; }
+.st-cal .cell.now { /* 오늘(.today는 오늘의 공부 칸 이름과 겹쳐서 .now) */ border-color: #F4A3BE; color: #C2185B; }
 @media (max-width: 560px), (orientation: portrait) {
   .cheer b { font-size: clamp(38px, 12vw, 96px); }
   .cheer span { font-size: clamp(20px, 5.6vw, 44px); padding: 1.5vw 5vw; }
@@ -173,8 +215,28 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
   .chip { border-radius: 4vw; padding: 2.4vw 1vw; }
   .chip .c-name { font-size: clamp(15px, 4.6vw, 36px); }
   .sticker { width: 10.5vw; height: 10.5vw; margin-top: 1vw; }
+  section.stamps { border-radius: 6vw; padding: 4vw 3.5vw 3.5vw; gap: 2.5vw; }
+  .st-h { font-size: clamp(22px, 6.6vw, 52px); }
+  .st-n { font-size: clamp(15px, 4.6vw, 36px); }
+  .st-count { font-size: clamp(18px, 5.6vw, 44px); }
+  .st-bar { height: 4vw; }
+  .st-gift { font-size: clamp(16px, 4.8vw, 38px); }
+  .st-tip { font-size: clamp(15px, 4.4vw, 34px); }
+  .st-btn { font-size: clamp(16px, 4.8vw, 38px); padding: 1.8vw 2vw; }
+  .st-box { border-radius: 7vw; padding: 5vw 3.5vw 4vw; gap: 3vw; }
+  .st-box h3 { font-size: clamp(22px, 7vw, 54px); }
+  .st-box p { font-size: clamp(16px, 4.8vw, 38px); }
+  .st-pick { gap: 2vw; }
+  .st-pick button { font-size: clamp(13px, 3.9vw, 30px); border-radius: 4.5vw; }
+  .st-pick .stamp { width: 13vw; height: 13vw; font-size: 6.6vw; }
+  .stamp.big { width: 40vw; height: 40vw; font-size: 21vw; }
+  .st-mon { font-size: clamp(20px, 6vw, 46px); }
+  .st-mon button { width: 11vw; height: 11vw; font-size: 5vw; }
+  .st-cal .wd { font-size: clamp(13px, 3.8vw, 30px); }
+  .st-cal .cell { font-size: clamp(11px, 3.4vw, 26px); }
 }
 @media (prefers-reduced-motion: reduce) { .sticker.on { animation: none; } .subject { transition: none; } .dino .bob, .dino .wave, .dino .twinkle, .dino .fly, .dino .smoke, .dino .win, .lights .bulb { animation: none; } .snow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stamp.slam { animation: none; } }
 </style>
 </head>
 <body>
@@ -317,6 +379,15 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
     <h2 class="today-h">오늘의 공부 <span class="today-n" id="todayN"></span></h2>
     <div class="chips" id="chips"></div>
   </section>
+  <!-- 스탬프북 (2026-12-16) -->
+  <section class="stamps" aria-label="스탬프북">
+    <h2 class="st-h">📒 지호의 스탬프북</h2>
+    <p class="st-count" id="stN"></p>
+    <div class="st-bar" id="stBar"><i></i></div>
+    <p class="st-gift" id="stGift"></p>
+    <div class="st-btns"><button type="button" class="st-btn" id="stOpen">모은 스탬프 보기</button><button type="button" class="st-btn soft" id="stShape">스탬프 모양 고르기</button></div>
+  </section>
+  <div class="st-modal" id="stModal" hidden><div class="st-box" role="dialog" aria-modal="true" aria-label="스탬프북" id="stBox"></div></div>
 
   <h2 class="group kor-h">국어</h2>
   <nav class="subjects" aria-label="국어 퀴즈 고르기">
@@ -592,8 +663,119 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
         if (!s.party) { s.party = true; localStorage.setItem("study-today-v1", JSON.stringify(s)); setTimeout(party, 400); }
       } catch (e) { setTimeout(party, 400); }
     }
-  })();  show("math-study-days-v2", "p-math"); // 수학 공부: 표와 그래프 하루 15문제 (2026-12-09)
-  show("gugudan-quiz-days-v3", "p-gugu"); // 구구단 3단계: 매번 새 숫자 (2026-12-07)
+  })();
+  // 스탬프북 (2026-12-16): '오늘의 공부' 과목을 다 끝낸 날 스탬프 하나. 기록은 stamp-book-v1
+  (function () {
+    const KEY = "stamp-book-v1", NAME = "지호";
+    const SUBJ_K = ["kor", "dict", "hanja", "math", "gugu", "eng", "word"]; // 위 '오늘의 공부'와 같은 7과목
+    const SH = [ // [이름표, 그림, 이름, 색]
+      ["star", "⭐", "별", "#E0A100"], ["heart", "❤️", "하트", "#E0315A"], ["ribbon", "🎀", "리본", "#E0609A"], ["unicorn", "🦄", "유니콘", "#9A6AD8"],
+      ["flower", "🌸", "꽃", "#E86FA0"], ["bunny", "🐰", "토끼", "#8A7F9E"], ["crown", "👑", "왕관", "#D9A21F"], ["berry", "🍓", "딸기", "#D62E3E"],
+      ["tree", "🎄", "트리", "#2E8B57"], ["snowman", "⛄", "눈사람", "#3D7FB8"], ["cat", "🐱", "고양이", "#E08A2E"], ["rainbow", "🌈", "무지개", "#6A8FE0"]
+    ];
+    const shOf = id => SH.find(x => x[0] === id) || SH[0];
+    const pad = n => String(n).padStart(2, "0");
+    const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const now = new Date(), today = iso(now);
+    let book = {pick: "star", got: {}};
+    try { const b = JSON.parse(localStorage.getItem(KEY)); if (b && b.got) book = b; } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(book)); } catch (e) {} };
+    // 스탬프북을 만들기 전에 7과목을 다 끝낸 날(구글 시트 '기록' 2026-11-26 ~ 12-15에서 센 13일 중 일요일 12/6을 뺀 12일): 별 스탬프로 한 번만 넣는다
+    const PAST = ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-14", "2026-12-15"];
+    if (!book.past1) { PAST.forEach(k => { if (!book.got[k]) book.got[k] = "star"; }); book.past1 = true; save(); }
+    // 2026-12-16 연구자: "스탬프 달력에 일요일은 빼줘", "한달에 20개 이상 모으면 용돈 5000원!" → 일요일은 스탬프 없음, 한 달 목표 20개
+    const GOAL = 20, GIFT = "용돈 5000원";
+    const isSun = k => new Date(k + "T12:00:00").getDay() === 0;
+    Object.keys(book.got).forEach(k => { if (isSun(k)) delete book.got[k]; });
+    const monKeys = (y, m) => Object.keys(book.got).filter(k => k.startsWith(`${y}-${pad(m + 1)}-`));
+    const stamp = (id, cls) => { const x = shOf(id); return `<span class="stamp${cls ? " " + cls : ""}" style="--c:${x[3]}" role="img" aria-label="${x[2]} 스탬프">${x[1]}</span>`; };
+
+    // 퀴즈가 남기는 오늘의 공부 기록(날짜는 2026-12-6 꼴)
+    let st = null; try { st = JSON.parse(localStorage.getItem("study-today-v1")); } catch (e) {}
+    const stDay = st && st.date ? st.date.split("-").map((v, i) => i ? pad(v) : v).join("-") : "";
+    const doneN = st && st.done ? SUBJ_K.filter(k => st.done[k] && st.done[k].length).length : 0;
+    const allDone = doneN === SUBJ_K.length;
+    // 다 끝낸 날 첫 화면을 다시 열지 못했으면, 다음에 열 때 지금 고른 모양으로 찍어 둔다
+    if (allDone && stDay && stDay < today && !isSun(stDay) && !book.got[stDay]) { book.got[stDay] = book.pick; save(); }
+    const sunToday = isSun(today);
+    const needToday = allDone && stDay === today && !sunToday && !book.got[today];
+
+    const modal = document.getElementById("stModal"), box = document.getElementById("stBox");
+    function render() {
+      const n = monKeys(now.getFullYear(), now.getMonth()).length;
+      document.getElementById("stN").innerHTML = `${now.getMonth() + 1}월 현재 <b>${n}</b>개 / ${GOAL}개`;
+      const bar = document.getElementById("stBar");
+      bar.querySelector("i").style.width = Math.min(100, n * 100 / GOAL) + "%"; bar.classList.toggle("full", n >= GOAL);
+      document.getElementById("stGift").textContent = n >= GOAL ? `🎉 이번 달 ${GOAL}개 달성! ${GIFT} 받아요!` : `🎁 한 달에 ${GOAL}개 이상 모으면 ${GIFT}!`;
+      // 2026-12-16 연구자: 안내 문구("오늘의 공부 7과목을 다 끝내면 스탬프를 찍어요! ...") 삭제
+    }
+    let lock = false; // 오늘 스탬프 고르는 중에는 바깥을 눌러도 닫히지 않게
+    const close = () => { modal.hidden = true; box.innerHTML = ""; lock = false; };
+    const open = () => { modal.hidden = false; box.scrollTop = 0; };
+    modal.addEventListener("click", e => { if (e.target.closest("[data-close]") || (e.target === modal && !lock)) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden && !lock) close(); });
+
+    // 모양 고르기: 오늘 처음 찍을 때(forToday) 또는 버튼으로 언제든
+    function openPick(forToday) {
+      const re = !forToday && book.got[today];
+      box.innerHTML = (forToday ? `<h3>${NAME}야, 오늘 공부 다 했어! 🎉</h3><p>어떤 스탬프를 찍을까? 하나 골라 봐!</p>`
+        : `<h3>스탬프 모양 고르기</h3><p>${re ? "오늘 스탬프도 이 모양으로 바뀌어요" : "다음에 찍을 스탬프 모양을 골라 봐!"}</p>`)
+        + `<div class="st-pick">${SH.map(x => `<button type="button" data-id="${x[0]}" class="${x[0] === book.pick ? "sel" : ""}">${stamp(x[0])}<span>${x[2]}</span></button>`).join("")}</div>`
+        + (forToday ? "" : '<button type="button" class="st-btn soft" data-close>닫기</button>');
+      box.querySelectorAll(".st-pick button").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.id; book.pick = id;
+        if (forToday || re) book.got[today] = id;
+        save(); render();
+        if (forToday) { lock = false; slam(id); } else close();
+      }));
+      lock = !!forToday;
+      open();
+    }
+    function slam(id) {
+      const n = monKeys(now.getFullYear(), now.getMonth()).length;
+      box.innerHTML = `<h3>스탬프 쾅! 💮</h3>${stamp(id, "big slam")}<p>이번 달 스탬프 <b>${n}</b>개 / ${GOAL}개${n >= GOAL ? ` — 🎉 ${GIFT}!` : ""}</p>`
+        + '<div class="st-btns"><button type="button" class="st-btn" data-book>스탬프북 보기</button><button type="button" class="st-btn soft" data-close>좋아!</button></div>';
+      box.querySelector("[data-book]").addEventListener("click", () => openBook());
+      open();
+    }
+    // 스탬프북: 달력 한 달씩
+    let ym = [now.getFullYear(), now.getMonth()];
+    function openBook() {
+      const [y, m] = ym, last = new Date(y, m + 1, 0).getDate();
+      const pre = `${y}-${pad(m + 1)}-`;
+      const inMon = monKeys(y, m).length;
+      const minYM = 2026 * 12 + 10; // 2026년 11월(공부방 시작)부터
+      let cells = "", started = false;
+      for (let d = 1; d <= last; d++) {
+        const wd = new Date(y, m, d).getDay();
+        if (wd === 0) continue; // 일요일 칸 없음(월~토 6칸)
+        if (!started) { for (let i = 1; i < wd; i++) cells += "<span></span>"; started = true; }
+        const k = pre + pad(d), g = book.got[k];
+        cells += g ? `<span class="cell on">${stamp(g)}<i>${d}</i></span>` : `<span class="cell${k === today ? " now" : ""}">${d}</span>`;
+      }
+      box.innerHTML = `<h3>📒 ${NAME}의 스탬프북</h3>`
+        + `<div class="st-mon"><button type="button" data-prev aria-label="지난달" ${y * 12 + m <= minYM ? "disabled" : ""}>◀</button><span>${y}년 ${m + 1}월</span><button type="button" data-next aria-label="다음 달" ${y * 12 + m >= now.getFullYear() * 12 + now.getMonth() ? "disabled" : ""}>▶</button></div>`
+        + `<div class="st-cal">${["월", "화", "수", "목", "금", "토"].map((w, i) => `<span class="wd${i === 5 ? " sat" : ""}">${w}</span>`).join("")}${cells}</div>`
+        + `<p>${m + 1}월 <b>${inMon}</b>개 / ${GOAL}개</p>`
+        + `<p class="st-gift">${inMon >= GOAL ? `🎉 ${m + 1}월 ${GOAL}개 달성! ${GIFT}!` : `🎁 한 달에 ${GOAL}개 이상 모으면 ${GIFT}!`}</p>`
+        + '<button type="button" class="st-btn soft" data-close>닫기</button>';
+      box.querySelector("[data-prev]").addEventListener("click", () => { ym = m ? [y, m - 1] : [y - 1, 11]; openBook(); });
+      box.querySelector("[data-next]").addEventListener("click", () => { ym = m === 11 ? [y + 1, 0] : [y, m + 1]; openBook(); });
+      open();
+    }
+    document.getElementById("stOpen").addEventListener("click", () => { ym = [now.getFullYear(), now.getMonth()]; openBook(); });
+    document.getElementById("stShape").addEventListener("click", () => openPick(false));
+    render();
+    // 오늘 다 끝냈고 아직 안 찍었으면: 폭죽이 끝난 뒤 모양 고르기
+    if (needToday) {
+      const wait = () => { if (document.querySelector(".party")) setTimeout(wait, 500); else openPick(true); };
+      setTimeout(wait, 900);
+    }
+  })();
+  // 퀴즈에서 '뒤로'로 돌아왔을 때 예전 화면이 남아 있으면 새로 읽기(오늘의 공부·스탬프가 바로 보이게)
+  addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+  show("math-study-days-v3", "p-math"); // 수학 공부: 6단원 규칙 찾기 하루 15문제 (2026-12-16)
+  show("gugudan-quiz-days-v4", "p-gugu"); // 구구단 4단계 (2026-12-16)
   show("hangul-quiz-days-v3", "p-kor"); // 맞춤법 3단계: 문제 은행 (2026-12-07)
   // 한자 카드: 4A(50장)·5A(49장) 중 다 본 섹션과 '알아요' 글자 수
   try {
@@ -605,7 +787,7 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
       else if (fin.length || known) document.getElementById("p-hanja").innerHTML = `${fin.length ? `<b>${fin[0]}</b> 봤어요 · ` : ""}💖${known}자`;
     }
   } catch (e) {}
-  show("english-quiz-days-v2", "p-eng"); // 읽기/듣기 2단계: 문제 은행 (2026-12-07)
+  show("english-quiz-days-v3", "p-eng"); // 읽기/듣기 3단계 (2026-12-16)
   // 받아쓰기: 9~14급, 급수마다 빈칸 채우기 + 받아쓰기
   try {
     const s = JSON.parse(localStorage.getItem("dictation-quiz-9-14-v1"));
