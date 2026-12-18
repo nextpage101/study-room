@@ -541,6 +541,9 @@ function markPeek() { try { const buf = wrongLoad(); if (buf.length) { buf[buf.l
 function withWrong(row) {
   if (!(Number(row.total) > 0)) return row;
   const buf = wrongLoad(); if (!buf.length) return row;
+  // 2026-12-18: 같은 기기의 review.html(날짜별 목록)이 읽도록 날짜·링크 코드를 남긴다(최근 400개)
+  try { const A = JSON.parse(localStorage.getItem("wrong-archive-v1")) || [], n = new Date(), d = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    buf.forEach(x => { const c = String(x.u || "").split("#")[1]; if (c) A.push({d, c}); }); localStorage.setItem("wrong-archive-v1", JSON.stringify(A.slice(-400))); } catch (e) {}
   wrongSave([]);
   return {...row, wrong: buf.slice(0, 20).map(({sec, t, me, a, u, pk}) => ({sec, t, me, a, u, pk: pk ? 1 : 0}))};
 }

@@ -529,6 +529,9 @@ function markPeek() { try { const buf = wrongLoad(); if (buf.length) { buf[buf.l
 function withWrong(row) {
   if (!(Number(row.total) > 0)) return row;
   const buf = wrongLoad(); if (!buf.length) return row;
+  // 2026-12-18: 같은 기기의 review.html(날짜별 목록)이 읽도록 날짜·링크 코드를 남긴다(최근 400개)
+  try { const A = JSON.parse(localStorage.getItem("wrong-archive-v1")) || [], n = new Date(), d = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    buf.forEach(x => { const c = String(x.u || "").split("#")[1]; if (c) A.push({d, c}); }); localStorage.setItem("wrong-archive-v1", JSON.stringify(A.slice(-400))); } catch (e) {}
   wrongSave([]);
   return {...row, wrong: buf.slice(0, 20).map(({sec, t, me, a, u, pk}) => ({sec, t, me, a, u, pk: pk ? 1 : 0}))};
 }
@@ -872,6 +875,61 @@ function confetti() {
 }
 
 renderHome();
+</script>
+<script>
+/* 2026-12-18: 틀린 문제 다시 풀기. review.html의 '🔄 바꾼 문제 풀기'가 ?practice=<13급 · ① 빈칸 채우기>&x=<정답>으로 연다.
+   받아쓰기 문제는 바꾸지 않고, 틀린 문제를 그대로 보기 순서만 바꿔 낸다. 진도·기록·시트로 보내기는 하지 않는다. */
+(() => {
+  const SP = new URLSearchParams(location.search), wants = SP.getAll("practice"), xs = SP.getAll("x"), EMB = SP.has("embed");
+  if (!wants.length) return;
+  const bare = s => String(s || "").replace(/^\s*\d+\s+/, "").replace(/\s+/g, "");
+  const items = [];
+  wants.forEach((w, i) => {
+    const g = Number((String(w).match(/(\d+)\s*급/) || [])[1]), x = bare(xs[i]);
+    const Ls = LEVELS.filter(L => L.g === g).concat(LEVELS.filter(L => L.g !== g));
+    for (const L of Ls) { const q = L.qs.find(q => bare(q.right) === x); if (q) { if (!items.some(o => o.q === q)) items.push({L, q}); break; } }
+  });
+  if (!items.length) return;
+  // 보기 순서를 처음과 다르게
+  const mix = q => { let r; for (let k = 0; k < 10; k++) { r = reshuffle(q); if (r.opts.join() !== q.opts.join()) break; } return r; };
+  const P = LEVELS.length;
+  LEVELS.push({g: "🔄", unit: "틀린 문제 다시 풀기", items: [], qs: items.map(({q}, i) => ({...mix(q), n: i + 1}))});
+  const GS = items.map(({L}) => L.g);
+  save = () => {}; snapWrong = () => {}; markPeek = () => {};
+  const tell = m => { try { parent.postMessage(Object.assign({practice: 1}, m), location.origin); } catch (e) {} };
+  const back = () => { if (EMB) { tell({close: 1}); return; } if (history.length > 1) history.back(); else location.href = "index.html"; };
+  if (EMB) {
+    const f0 = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { return f0.call(this, Object.assign({preventScroll: true}, o)); };
+    const post = () => tell({h: Math.ceil(main.getBoundingClientRect().bottom + window.scrollY + 24)});
+    new ResizeObserver(post).observe(main); window.addEventListener("load", post); setTimeout(post, 300);
+  }
+  renderHome = back; renderLevel = back;
+  const origQ = renderQ;
+  renderQ = function () {
+    origQ();
+    if (!main.querySelector(".opt")) return; // 끝 화면(finishMc)이면 그대로
+    const m = state.lv[P].mc, base = LEVELS[P].qs.map(q => q.n), id = retryList(m, base)[m.i], g = GS[(id || 1) - 1];
+    const b = $("back"); if (b) b.textContent = EMB ? "✕ 닫기" : "← 돌아가기";
+    const c = document.querySelector(".count"); if (c) c.textContent = c.textContent.replace(/^빈칸/, "🔄 다시 풀기");
+    const sc = document.querySelector(".sec"); if (sc) sc.textContent = `${g}급 · ① 빈칸 채우기 · 보기 순서를 바꿨어요`;
+  };
+  finishMc = function () {
+    const m = state.lv[P].mc, base = LEVELS[P].qs, score = base.filter(q => m.res[q.n] === true).length;
+    main.innerHTML = `<section class="card center">
+      <div class="sec">🔄 틀린 문제 다시 풀기 끝!</div>
+      <div class="big">${score} / ${base.length}</div>
+      <p class="q">${NAME}야, 끝까지 다 풀었어! 처음에 바로 맞힌 문제가 ${score}개야.${score === base.length ? " 이제 확실히 알겠지? 👏" : " 틀린 문제도 다시 풀어서 모두 맞혔어!"}</p>
+      <div class="btns"><button class="btn" id="again">한 번 더 풀기</button><button class="btn soft" id="lv">← 돌아가기</button></div></section>`;
+    $("again").addEventListener("click", start);
+    $("lv").addEventListener("click", back);
+  };
+  const start = () => {
+    closePopup();
+    LEVELS[P].qs = LEVELS[P].qs.map(q => ({...mix(q), n: q.n}));
+    state.lv[P] = freshLv(); cur = P; tries = 0; renderQ(); if (!EMB) window.scrollTo(0, 0);
+  };
+  start();
+})();
 </script>
 </body>
 </html>

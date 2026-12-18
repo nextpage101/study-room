@@ -63,6 +63,53 @@ table.graph th.corner { font-size: .7em; line-height: 1.3; color: var(--muted); 
 .me { background: var(--try-soft); border: 3px solid #F2C27D; border-radius: 16px; padding: 12px 16px; font-size: 21px; }
 .err { text-align: center; color: var(--muted); }
 a.home { color: var(--accent); font-family: var(--display); text-align: center; }
+/* 2026-12-18: 한 날짜의 문제 모두 보기 */
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.jump button { font-family: var(--display); font-size: 17px; min-width: 40px; border: 2px solid var(--line); background: var(--card); color: var(--accent); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
+.subj { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--ink); margin: 12px 0 0; padding: 6px 14px; background: var(--sun-soft); border-radius: 14px; }
+.cno { font-family: var(--display); font-size: 16px; color: var(--muted); margin: -4px 0 0; }
+.card .ans, .card .me { font-size: 19px; }
+/* 2026-12-18: 정답은 눌러야 보이고, 비슷한 문제(숫자·문장을 바꾼 것)를 풀 수 있게 */
+.redo { display: block; text-align: center; font-family: var(--display); font-size: 21px; color: #fff; background: var(--good); border-radius: 16px; padding: 12px 14px; text-decoration: none; }
+.peek > summary { cursor: pointer; font-family: var(--display); font-size: 19px; color: var(--muted); text-align: center; list-style: none; padding: 8px; border: 2px dashed var(--line); border-radius: 14px; }
+.peek > summary::-webkit-details-marker { display: none; }
+.peek[open] > summary { margin-bottom: 10px; }
+.peek > div { display: flex; flex-direction: column; gap: 10px; }
+.card:not(.open) .opt.right { border-color: var(--line); background: var(--card); }
+.card:not(.open) .opt.right::after { content: none; }
+/* 같이 볼 때: 지호가 고른 답 표시도 '정답 보기'를 눌러야 보임(남은 보기로 답을 짐작하지 않게) */
+.card:not(.open) .opt.tried { border-style: solid; border-color: var(--line); background: var(--card); color: var(--ink); }
+.card:not(.open) .opt.tried::after { content: none; }
+.top { position: fixed; right: 14px; bottom: 18px; font-family: var(--display); font-size: 18px; border: 0; background: var(--accent); color: #fff; border-radius: 99px; padding: 8px 14px; box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer; }
+/* 2026-12-18: 날짜별 목록(주소 # 없이 열 때) */
+.days { display: flex; flex-direction: column; gap: 10px; }
+.day { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 3px solid var(--line); border-radius: 18px; padding: 14px 18px; text-decoration: none; color: var(--ink); font-family: var(--display); font-size: 23px; }
+.day:hover, .day:focus-visible { border-color: var(--accent); }
+.day small { font-size: 17px; color: var(--muted); white-space: nowrap; }
+.empty { background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 18px; text-align: center; color: var(--muted); margin: 0; }
+.tolist { text-align: center; font-family: var(--display); font-size: 19px; color: var(--accent); }
+/* 2026-12-18: 날짜 페이지 위 버튼 두 개 — 원본 / 바꾼 문제(review.html 안에서 과목마다 모아서) */
+.mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0; }
+.mode button { font-family: var(--display); font-size: 18px; line-height: 1.3; word-break: keep-all; border: 3px solid var(--line); background: var(--card); color: var(--accent); border-radius: 16px; padding: 10px 4px; cursor: pointer; }
+.mode button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mode button.prac.on { background: var(--good); border-color: var(--good); }
+.view { display: flex; flex-direction: column; gap: 16px; }
+.view[hidden] { display: none; }
+.pnote { margin: 0; text-align: center; color: var(--muted); font-size: 17px; }
+.pbox { background: var(--card); border: 3px solid var(--good); border-radius: 20px; overflow: hidden; }
+.pbox iframe { display: block; width: 100%; height: 560px; border: 0; }
+.pdone { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; font-family: var(--display); font-size: 21px; color: var(--good); }
+.pdone button, .pbtn { font-family: var(--display); font-size: 19px; border: 0; background: var(--good); color: #fff; border-radius: 14px; padding: 10px 16px; cursor: pointer; }
+.nopr { background: var(--card); border: 2px dashed var(--line); border-radius: 16px; padding: 12px 16px; color: var(--muted); font-size: 18px; text-align: center; margin: 0; }
+/* 2026-12-18: 과목별 색(--sc 진한 색, --ss 옅은 색). colorize()가 과목 제목 뒤 카드·칸에 붙인다 */
+.subj[style*="--sc"] { background: var(--ss); color: var(--sc); border-left: 8px solid var(--sc); border-radius: 10px 14px 14px 10px; }
+.subj .ic { margin-right: 6px; }
+.card[style*="--sc"] { border-color: var(--sc); border-width: 3px; box-shadow: inset 0 6px 0 var(--ss); }
+.card[style*="--sc"] .cno, .card[style*="--sc"] .sec { color: var(--sc); }
+.pbox[style*="--sc"] { border-color: var(--sc); }
+.jump button[style*="--sc"] { border-color: var(--sc); color: var(--sc); background: var(--ss); }
+.nopr[style*="--sc"] { border-color: var(--sc); color: var(--sc); background: var(--ss); }
+.anshow { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -95,19 +142,189 @@ async function unpack(code) {
   const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
   return JSON.parse(await new Response(ds).text());
 }
-(async () => {
-  const code = location.hash.slice(1);
-  if (!code) { main.innerHTML = `<p class="err">보여 줄 문제가 없어요.</p><a class="home" href="index.html">← 지호의 공부방</a>`; return; }
-  let o;
-  try { o = await unpack(code); } catch (e) { main.innerHTML = `<p class="err">문제를 열 수 없어요. 링크가 잘렸을 수 있어요.</p><a class="home" href="index.html">← 지호의 공부방</a>`; return; }
+const HOME = `<a class="home" href="index.html">← 지호의 공부방</a>`;
+const bare = s => String(s || "").replace(/\s+/g, "");
+// 비슷한 문제 연습: 과목 퀴즈를 ?practice=<묶음 이름>으로 연다(받아쓰기·한자·단어는 없음)
+const PAGE = [[/수학|표와 그래프|시계/, "Math_quiz_202611.html", "숫자를 바꾼"], [/구구단/, "Gugudan_quiz_202611.html", "숫자를 바꾼"], [/맞춤법/, "Hangul_quiz_202611.html", "다른 낱말로"], [/영어 읽기/, "ENG_quiz_202611.html", "다른 문장으로"], [/받아쓰기/, "Dictation_quiz_202611.html", "보기 순서를 바꾼"]];
+// 문제 카드 하나: 문제(보기에 ✓ 정답·지호가 고른 답 표시) → 🔄 비슷한 문제 풀기 → 정답·지호 답
+function cardOf(o, no, noRedo) {
   const card = document.createElement("section"); card.className = "card";
+  if (no) card.insertAdjacentHTML("beforeend", `<p class="cno">${esc(no)}</p>`);
   card.appendChild(clean(o.h || ""));
-  // 정답 보기에 표시
-  const bare = s => String(s || "").replace(/\s+/g, "");
+  const eq = String(o.a || "").match(/^(.*\S)\s*=\s*[^=]+$/);
+  if (eq && !card.querySelector(".opt, .blank, .box, .vis, table")) {
+    const q = card.querySelector(".q");
+    const bx = document.createElement("div"); bx.className = "box";
+    bx.innerHTML = `<p class="sentence">${esc(eq[1])} = <span class="blank">?</span></p>`;
+    if (q) q.after(bx); else card.appendChild(bx);
+  }
   if (o.a) card.querySelectorAll(".opt").forEach(x => { if (bare(x.textContent) === bare(o.a)) x.classList.add("right"); });
+  const pg = PAGE.find(p => p[0].test(String(o.s || "")));
+  if (pg && !noRedo) {
+    const a = document.createElement("a"); a.className = "redo";
+    a.href = pg[1] + "?practice=" + encodeURIComponent(o.sec || "");
+    a.textContent = `🔄 ${pg[2]} 비슷한 문제 풀기`;
+    card.appendChild(a);
+  }
+  // 원본은 정답을 바로 보여 준다(보기에 ✓ 정답·지호가 고른 답, 아래에 정답 줄)
+  card.classList.add("open");
+  // 연구자: "보기가 있는 경우는 보기에 지호가 고른답과 정답이 표기되면 돼. 굳이 추가로 더 붙일 필요없어"
+  if (!card.querySelector(".opt.right")) {
+    const an = document.createElement("div"); an.className = "anshow";
+    an.innerHTML = ansHTML(o);
+    card.appendChild(an);
+  }
+  return card;
+}
+const ansHTML = o => `<div class="ans">✅ 정답: <b>${esc(o.a) || "—"}</b></div>${o.me ? `<div class="me">✏️ 지호가 쓴(고른) 답: <b>${esc(o.me)}</b></div>` : ""}`;
+const subjOf = o => String(o.s || "").replace(/\s*퀴즈.*$/, "");
+
+// 바꾼 문제: 퀴즈 페이지(연습 화면)를 과목마다 하나씩 끼워 넣는다. 틀린 문제 하나 → 같은 묶음의 바꾼 문제 하나
+function buildPractice(box, list) {
+  const groups = [], none = {};
+  list.forEach(o => {
+    const pg = PAGE.find(p => p[0].test(String(o.s || "")));
+    if (!pg) { const k = subjOf(o); none[k] = (none[k] || 0) + 1; return; }
+    let g = groups.find(x => x.pg === pg); if (!g) groups.push(g = {pg, subj: subjOf(o), secs: [], xs: []});
+    g.secs.push(o.sec || ""); g.xs.push(o.a || "");
+  });
+  box.insertAdjacentHTML("beforeend", `<p class="pnote">틀린 문제마다 ${groups.length ? "숫자나 낱말·문장을 바꾼 문제를 하나씩" : ""} 모았어요${groups.some(g => /받아쓰기/.test(g.subj)) ? " · 받아쓰기는 같은 문제를 보기 순서만 바꿔서" : ""} · 지호랑 같이 풀어요</p>`);
+  groups.forEach(g => {
+    const h = document.createElement("h2"); h.className = "subj"; h.textContent = `${g.subj} · ${g.secs.length}문제`; box.appendChild(h);
+    const pb = document.createElement("div"); pb.className = "pbox"; box.appendChild(pb);
+    const src = g.pg[1] + "?embed=1&" + g.secs.map((x, i) => "practice=" + encodeURIComponent(x) + "&x=" + encodeURIComponent(g.xs[i])).join("&");
+    const load = () => {
+      pb.innerHTML = "";
+      const fr = document.createElement("iframe"); fr.src = src; fr.title = g.subj + " 바꾼 문제"; fr.loading = "lazy";
+      pb.appendChild(fr); FR.set(fr, {pb, load});
+    };
+    load();
+  });
+  Object.keys(none).forEach(k => box.insertAdjacentHTML("beforeend", `<p class="nopr">${esc(k)} ${none[k]}문제는 바꾼 문제가 없어요. 📄 틀린 문제 원본에서 다시 봐요.</p>`));
+}
+const FR = new Map();
+window.addEventListener("message", e => {
+  if (e.origin !== location.origin || !e.data || !e.data.practice) return;
+  for (const [fr, v] of FR) {
+    if (fr.contentWindow !== e.source) continue;
+    if (e.data.h) fr.style.height = Math.max(480, Math.min(4000, e.data.h)) + "px";
+    if (e.data.close) {
+      FR.delete(fr);
+      v.pb.innerHTML = `<div class="pdone">✓ 다 풀었어요!<button type="button">한 번 더 풀기</button></div>`;
+      v.pb.querySelector("button").onclick = v.load;
+    }
+  }
+});
+
+// 과목 색: [이름 찾기, 진한 색, 옅은 색, 아이콘]
+const SCOL = [
+  [/수학/, "#C98A00", "#FFF3D6", "🔢"], [/구구단/, "#7B4FC0", "#F1EAFB", "✖️"], [/시계|표와 그래프/, "#0E8A8A", "#DFF4F3", "🕒"],
+  [/맞춤법/, "#2E8B57", "#E2F4E9", "✏️"], [/받아쓰기/, "#2A6FC4", "#E1EEFB", "📝"], [/한자/, "#B5473A", "#FBE6E3", "🈷️"],
+  [/영어 읽기|읽기\/듣기/, "#D04A7A", "#FDE6EF", "🎧"], [/단어/, "#D06A1E", "#FDEBDD", "🔤"]];
+const colOf = k => SCOL.find(c => c[0].test(String(k || "")));
+function paint(el, c) { if (c) { el.style.setProperty("--sc", c[1]); el.style.setProperty("--ss", c[2]); } }
+// 과목 제목(.subj)마다 색을 정하고, 다음 제목 전까지의 카드·칸에도 같은 색
+function colorize(root) {
+  root.querySelectorAll(".view").forEach(v => {
+    let c = null;
+    [...v.children].forEach(el => {
+      if (el.classList.contains("subj")) {
+        c = colOf(el.textContent); paint(el, c);
+        if (c && !el.querySelector(".ic")) el.insertAdjacentHTML("afterbegin", `<span class="ic" aria-hidden="true">${c[3]}</span>`);
+      } else if (el.classList.contains("card") || el.classList.contains("pbox")) paint(el, c);
+      else if (el.classList.contains("nopr")) paint(el, colOf(el.textContent));
+    });
+  });
+  root.querySelectorAll(".jump button").forEach(b => paint(b, colOf(b.textContent)));
+}
+
+async function showOne(code) {
+  let o;
+  try { o = await unpack(code); } catch (e) { main.innerHTML = `<p class="err">문제를 열 수 없어요. 링크가 잘렸을 수 있어요.</p>${HOME}`; return; }
   main.innerHTML = `<h1>틀린 문제 다시 보기</h1><p class="meta">${esc(o.s)}${o.sec ? " · " + esc(o.sec) : ""}${o.at ? " · " + esc(o.at) : ""}</p>`;
-  main.appendChild(card);
-  main.insertAdjacentHTML("beforeend", `<div class="ans">✅ 정답: <b>${esc(o.a) || "—"}</b></div>${o.me ? `<div class="me">✏️ 지호가 쓴(고른) 답: <b>${esc(o.me)}</b></div>` : ""}<a class="home" href="index.html">← 지호의 공부방</a>`);
+  const one = cardOf(o); paint(one, colOf(o.s)); main.appendChild(one);
+  main.insertAdjacentHTML("beforeend", HOME);
+}
+
+// 2026-12-18: 한 날짜의 문제 모두 — 과목별로 모아 한 페이지에
+async function showDay(date, codes) {
+  const got = await Promise.all(codes.map(c => unpack(c).catch(() => null)));
+  const list = got.filter(Boolean), bad = got.length - list.length;
+  const d = date || (list[0] && list[0].at) || "";
+  let title = "틀린 문제 모두 보기";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { const t = new Date(d + "T12:00:00"); title = `📅 ${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]}) 틀린 문제`; }
+  if (!list.length) { main.innerHTML = `<h1>${esc(title)}</h1><p class="err">문제를 열 수 없어요. 링크가 잘렸을 수 있어요.</p>${HOME}`; return; }
+  // 과목 순서는 링크에 처음 나온 순서, 과목 안에서는 링크 순서
+  const subs = [];
+  list.forEach(o => { const k = subjOf(o); if (!subs.includes(k)) subs.push(k); });
+  const sorted = [];
+  subs.forEach(k => list.forEach(o => { if (subjOf(o) === k) sorted.push(o); }));
+  main.innerHTML = `<h1>${esc(title)}</h1><p class="meta">모두 ${sorted.length}문제${bad ? ` · ${bad}문제는 열지 못했어요` : ""}</p>`;
+  // 2026-12-18: 버튼 두 개 — 📄 원본(모두 모아서) / 🔄 바꾼 문제(과목마다 모아서, 이 페이지 안에서)
+  const mode = document.createElement("div"); mode.className = "mode";
+  mode.innerHTML = `<button type="button" class="orig on">📄 틀린 문제 원본</button><button type="button" class="prac">🔄 바꾼 문제 풀기</button>`;
+  main.appendChild(mode);
+  const vO = document.createElement("div"); vO.className = "view";
+  const vP = document.createElement("div"); vP.className = "view"; vP.hidden = true;
+  main.append(vO, vP);
+  vO.insertAdjacentHTML("beforeend", `<p class="pnote">틀린 문제를 한 페이지에 모았어요 · ✓ 정답과 지호가 고른 답이 함께 보여요</p>`);
+  const jump = document.createElement("div"); jump.className = "jump";
+  subs.forEach((k, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = `${k} ${sorted.filter(o => subjOf(o) === k).length}`; b.onclick = () => document.getElementById("s" + i).scrollIntoView({behavior: "smooth"}); jump.appendChild(b); });
+  if (subs.length > 1) vO.appendChild(jump);
+  let n = 0;
+  subs.forEach((k, i) => {
+    const h = document.createElement("h2"); h.className = "subj"; h.id = "s" + i; h.textContent = k; vO.appendChild(h);
+    sorted.filter(o => subjOf(o) === k).forEach(o => {
+      n++;
+      vO.appendChild(cardOf(o, `${n} / ${sorted.length}`, true));
+    });
+  });
+  let built = false;
+  const show = p => {
+    vO.hidden = p; vP.hidden = !p;
+    mode.querySelector(".orig").classList.toggle("on", !p); mode.querySelector(".prac").classList.toggle("on", p);
+    if (p && !built) { built = true; buildPractice(vP, sorted); colorize(main); }
+    scrollTo({top: 0});
+  };
+  mode.querySelector(".orig").onclick = () => show(false);
+  mode.querySelector(".prac").onclick = () => show(true);
+  main.insertAdjacentHTML("beforeend", LIST + HOME);
+  colorize(main);
+  const top = document.createElement("button"); top.type = "button"; top.className = "top"; top.textContent = "↑ 위로"; top.onclick = () => scrollTo({top: 0, behavior: "smooth"});
+  document.body.appendChild(top);
+}
+
+// 2026-12-18: 날짜별 목록 — 이 기기에서 퀴즈가 남긴 기록(wrong-archive-v1)을 최신 날짜부터
+const LIST = `<a class="tolist" href="review.html">📚 다른 날짜 보기</a>`;
+function showList() {
+  let A = []; try { A = JSON.parse(localStorage.getItem("wrong-archive-v1")) || []; } catch (e) {}
+  const by = {};
+  A.forEach(x => { if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.c) { (by[x.d] = by[x.d] || []); if (!by[x.d].includes(x.c)) by[x.d].push(x.c); } });
+  const days = Object.keys(by).sort().reverse();
+  main.innerHTML = `<h1>📖 틀린 문제 복습</h1><p class="meta">날짜를 누르면 그날 틀린 문제가 한 페이지에 모여요</p>`;
+  if (!days.length) main.insertAdjacentHTML("beforeend", `<p class="empty">아직 모아 둔 틀린 문제가 없어요.<br>퀴즈를 끝내면 여기에 날짜별로 모여요.</p>`);
+  else {
+    const box = document.createElement("div"); box.className = "days";
+    days.forEach(d => {
+      const t = new Date(d + "T12:00:00"), a = document.createElement("a"); a.className = "day";
+      a.href = "review.html#" + d + "." + by[d].join(".");
+      a.innerHTML = `<span>📅 ${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})</span><small>${by[d].length}문제</small>`;
+      box.appendChild(a);
+    });
+    main.appendChild(box);
+  }
+  main.insertAdjacentHTML("beforeend", HOME);
+}
+window.addEventListener("hashchange", () => location.reload());
+
+(async () => {
+  const raw = location.hash.slice(1);
+  if (!raw) { showList(); return; }
+  const parts = raw.split(".").filter(Boolean);
+  let date = "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(parts[0])) date = parts.shift();
+  if (date || parts.length > 1) await showDay(date, parts);
+  else await showOne(parts[0]);
 })();
 </script>
 </body>

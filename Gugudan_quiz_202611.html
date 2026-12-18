@@ -304,34 +304,34 @@ const MAKE = {
 function coin2() { return Math.random() < .5; }
 // ===== 4단계 (2026-12-16) =====
 const ex = t => `<span class="expr">${t}</span>`;
-const B4 = () => pkn([3, 4, 6, 7, 8, 9, 6, 7, 8, 9]);
+const B4 = () => Rn(2, 9); // 2026-12-18 난이도 조금 내림: 2~9단 고르게
 const L4 = {
   // 1 곱셈과 덧셈·뺄셈: 곱셈을 먼저!
-  1: () => { const a = B4(), b = Rn(3, 9), c = Rn(2, 9), d = Rn(3, 9), k = Rn(0, 2);
-    if (k === 0) return {q: "계산해 보세요.", f: [{p: `${a} × ${b} + ${c} × ${d} =`, a: a * b + c * d}], hint: `곱셈을 먼저 해! ${a} × ${b}${wa(b)} ${c} × ${d}${josa2(d)} 각각 구한 다음 더해 볼까?`};
-    if (k === 1) { const [x, y, u, v] = a * b >= c * d ? [a, b, c, d] : [c, d, a, b]; return {q: "계산해 보세요.", f: [{p: `${x} × ${y} − ${u} × ${v} =`, a: x * y - u * v}], hint: `곱셈을 먼저 해! ${x} × ${y}${wa(y)} ${u} × ${v}${josa2(v)} 각각 구한 다음 빼 볼까?`}; }
-    const e = Rn(11, 30), m = coin2() && a * b > e; return {q: "계산해 보세요.", f: [{p: `${a} × ${b} ${m ? "−" : "+"} ${e} =`, a: m ? a * b - e : a * b + e}], hint: `먼저 ${a} × ${b}${josa2(a * b)} 구해 봐. 그다음 ${e}${josa2(e)} ${m ? "빼" : "더해"} 볼까?`}; },
+  1: () => { const a = B4(), b = Rn(2, 9);
+    const e = Rn(2, 10), m = coin2() && a * b > e; return {q: "괄호 안을 먼저 계산해 보세요.", f: [{p: `(${a} × ${b}) ${m ? "−" : "+"} ${e} =`, a: m ? a * b - e : a * b + e}], hint: `먼저 ${a} × ${b}${josa2(a * b)} 구해 봐. 그다음 ${e}${josa2(e)} ${m ? "빼" : "더해"} 볼까?`}; },
   // 2 빈칸 채우기 도전: a × □ + c = n, a × □ − c = n, a × b = c × □
-  2: k => { const a = B4(), b = Rn(2, 9), c = Rn(1, 9), t = k % 3;
-    if (t === 0) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `+ ${c} = ${a * b + c}`}], hint: `먼저 ${a * b + c}에서 ${c}${josa2(c, "을", "를")} 빼 봐. 그 수는 ${a}단의 몇 번째일까?`};
-    if (t === 1 && a * b > c) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `− ${c} = ${a * b - c}`}], hint: `먼저 ${a * b - c}에 ${c}${josa2(c, "을", "를")} 더해 봐. 그 수는 ${a}단의 몇 번째일까?`};
+  2: k => { const a = B4(), b = Rn(2, 9), c = Rn(1, 5), t = k % 3;
+    if (t === 0) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `(${a} ×`, a: b, s: `) + ${c} = ${a * b + c}`}], hint: `먼저 ${a * b + c}에서 ${c}${josa2(c, "을", "를")} 빼 봐. 그 수는 ${a}단의 몇 번째일까?`};
+    if (t === 1) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `= ${a * b}`}], hint: `${a}단을 외워 봐. ${a * b}${josa2(a * b, "이", "가")} 나오는 곳은 몇 번째일까?`};
     const r = rowE(); return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${r.a} × ${r.b} = ${r.c} ×`, a: r.a * r.b / r.c}], hint: `${r.a} × ${r.b}의 값을 먼저 구해 봐. 그다음 ${r.c}단을 외우다가 그 수에서 멈추면, 몇 번 셌을까?`}; },
   // 3 □ 안에 들어갈 수 있는 수 중 가장 큰 수 / 가장 작은 수
-  3: k => { const a = Rn(3, 9), m = Rn(2, 8);
+  3: k => { const a = Rn(2, 6), m = Rn(2, 6);
     if (k % 2 === 0) { const n = a * m + Rn(1, a - 1); return {q: `□ 안에 들어갈 수 있는 수 중에서 가장 큰 수를 써 보세요.<br>${ex(`${a} × □ &lt; ${n}`)}`, f: [{a: m}], hint: `${a}단을 차례로 외워 봐. ${a} × 1, ${a} × 2 … ${n}보다 작은 수는 어디까지일까?`}; }
     const n = a * m + Rn(0, a - 1); return {q: `□ 안에 들어갈 수 있는 수 중에서 가장 작은 수를 써 보세요.<br>${ex(`${a} × □ &gt; ${n}`)}`, f: [{a: m + 1}], hint: `${a}단을 차례로 외워 봐. ${n}보다 처음으로 커지는 곳은 몇 번째일까? ${n}${josa2(n, "과", "와")} 같은 수는 안 돼!`}; },
   // 4 곱이 가장 큰 것 고르기 / 곱이 p인 곱셈구구 세기
   4: k => {
-    if (k % 2 === 0) { let o; do o = [0, 1, 2].map(() => [B4(), Rn(3, 9)]); while (new Set(o.map(([x, y]) => x * y)).size < 3 || Math.max(...o.map(([x, y]) => x * y)) - Math.min(...o.map(([x, y]) => x * y)) > 14);
+    if (k % 2 === 0) { let o; do o = [0, 1, 2].map(() => [B4(), Rn(3, 9)]); while (new Set(o.map(([x, y]) => x * y)).size < 3 || Math.max(...o.map(([x, y]) => x * y)) - Math.min(...o.map(([x, y]) => x * y)) < 6);
       const big = coin2(), vals = o.map(([x, y]) => x * y), ans = vals.indexOf(big ? Math.max(...vals) : Math.min(...vals)) + 1;
       return {q: `곱이 가장 ${big ? "큰" : "작은"} 것을 찾아 번호를 써 보세요.`, choices: o.map(([x, y], i) => `${NUM[i]} ${x} × ${y}`), f: [{a: ans, s: "번"}], hint: "보기마다 곱을 먼저 구해서 옆에 적어 봐. 그다음 비교해 볼까?"}; }
-    const p = pkn(Object.keys(byP).map(Number).filter(v => byP[v].length >= 2 && v > 10));
-    return {q: `2단부터 9단까지의 곱셈구구 중에서 곱이 ${p}인 것은 모두 몇 개일까요? (예: 3 × 4와 4 × 3은 다른 것으로 세요)`, f: [{a: byP[p].length, s: "개"}], hint: `2단부터 9단까지 하나씩 외우면서 ${p}${josa2(p, "이", "가")} 나오는 곳을 찾아봐!`}; },
+    const [x0, y0] = [B4(), Rn(2, 9)], p = x0 * y0, o = [[x0, y0]];
+    while (o.length < 3) { const r = [B4(), Rn(2, 9)], q = r[0] * r[1]; if (q !== p && !o.some(([u, v]) => u * v === q)) o.push(r); }
+    const sh = shuf(o), ans = sh.findIndex(([u, v]) => u * v === p) + 1;
+    return {q: `곱이 ${p}인 것을 찾아 번호를 써 보세요.`, choices: sh.map(([u, v], i) => `${NUM[i]} ${u} × ${v}`), f: [{a: ans, s: "번"}], hint: `보기마다 곱을 구해 봐. ${p}${josa2(p, "이", "가")} 나오는 건 몇 번일까?`}; },
   // 5 곱셈 두 번 이야기
-  5: () => { const a = Rn(3, 9), b = Rn(3, 9), c = Rn(3, 9), d = Rn(2, 9), t = Rn(0, 3);
+  5: () => { const a = Rn(2, 9), b = Rn(2, 9), c = Rn(2, 5), d = Rn(2, 5), t = Rn(0, 3);
     if (t === 0) return {q: `빨간 상자에는 사탕이 ${a}개씩 ${b}상자, 파란 상자에는 ${c}개씩 ${d}상자 있어요. 사탕은 모두 몇 개일까요?`, f: [{a: a * b + c * d, s: "개"}], hint: `빨간 상자와 파란 상자를 따로 곱해 봐. 그다음 두 수를 더해 볼까?`};
     if (t === 1) { const n = a * b + Rn(1, a - 1); return {q: `학생 ${n}명이 한 줄에 ${a}명씩 ${b}줄로 섰어요. 줄에 서지 못한 학생은 몇 명일까요?`, f: [{a: n - a * b, s: "명"}], hint: `줄에 선 학생은 ${a} × ${b}명이야. ${n}명에서 빼 볼까?`}; }
-    if (t === 2) { const have = Rn(Math.max(1, a * b - 20), a * b - 1); return {q: `친구 ${b}명에게 색종이를 ${a}장씩 나누어 주려고 해요. 색종이가 ${have}장 있다면, 몇 장이 더 있어야 할까요?`, f: [{a: a * b - have, s: "장"}], hint: `필요한 색종이는 ${a} × ${b}장이야. 지금 있는 ${have}장과 비교해 볼까?`}; }
+    if (t === 2) return {q: `친구 ${b}명에게 색종이를 ${a}장씩 나누어 주었어요. 나누어 준 색종이는 모두 몇 장일까요?`, f: [{a: a * b, s: "장"}], hint: `${a}장씩 ${b}명이니까 ${a} × ${b}${josa2(b, "을", "를")} 구해 볼까?`};
     return {q: `세발자전거 ${b}대와 두발자전거 ${d}대가 있어요. 바퀴는 모두 몇 개일까요?`, f: [{a: 3 * b + 2 * d, s: "개"}], hint: `세발자전거는 바퀴가 3개, 두발자전거는 2개야. 따로 곱해서 더해 볼까?`}; }
 };
 // 받침 따라 조사: 숫자 끝 소리
@@ -491,6 +491,9 @@ function markPeek() { try { const buf = wrongLoad(); if (buf.length) { buf[buf.l
 function withWrong(row) {
   if (!(Number(row.total) > 0)) return row;
   const buf = wrongLoad(); if (!buf.length) return row;
+  // 2026-12-18: 같은 기기의 review.html(날짜별 목록)이 읽도록 날짜·링크 코드를 남긴다(최근 400개)
+  try { const A = JSON.parse(localStorage.getItem("wrong-archive-v1")) || [], n = new Date(), d = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    buf.forEach(x => { const c = String(x.u || "").split("#")[1]; if (c) A.push({d, c}); }); localStorage.setItem("wrong-archive-v1", JSON.stringify(A.slice(-400))); } catch (e) {}
   wrongSave([]);
   return {...row, wrong: buf.slice(0, 20).map(({sec, t, me, a, u, pk}) => ({sec, t, me, a, u, pk: pk ? 1 : 0}))};
 }
@@ -563,7 +566,7 @@ function renderHome() {
     <section class="card hero">
       <div class="art">${KID}</div>
       <h2><span class="nw">오늘은</span> <span class="nw">수학 시간</span></h2>
-      <p class="lead">구구단 4단계! 조금 더 어려워졌어. 천천히 생각해 봐~</p>
+      <p class="lead">구구단 4단계! 천천히 생각하면 다 풀 수 있어~</p>
     </section>
     <section class="days" aria-label="날짜별 문제">${cards}</section>
     ${allDone ? `<div class="btns"><button class="btn soft" id="party">축하 다시 보기</button></div>` : ""}`;
@@ -794,5 +797,109 @@ function confetti() {
 renderHome();
 </script>
 
+<script>
+/* 2026-12-18: 비슷한 문제 연습. review.html의 '🔄 비슷한 문제 풀기'가 ?practice=<묶음 이름>으로 연다.
+   같은 묶음에서 3문제(숫자는 새로, 문장은 같은 묶음의 다른 문장). 진도·기록·시트로 보내기는 하지 않는다. */
+(() => {
+  const SP = new URLSearchParams(location.search), wants = SP.getAll("practice"), EMB = SP.has("embed");
+  if (!wants.length) return;
+  const P = 99, N = 3;
+  const norm = s => String(s || "").replace(/🔁\s*다시 풀기\s*·/g, "").replace(/\s+/g, "");
+  const keyOf = q => q.sec !== undefined ? q.sec : q.t;
+  const labelOf = k => (typeof SEC !== "undefined" && SEC[k]) ? SEC[k][0] : ((typeof THEME !== "undefined" && THEME[k]) || "");
+  // 2026-12-18: practice가 여러 개면(review.html의 '바꾼 문제로 풀기') 묶음마다 1문제씩
+  const poolOf = want => {
+    const w = norm(want);
+    const hit = [...new Set(QS.map(keyOf))].filter(k => { const l = norm(labelOf(k)); return l && w && (w.includes(l) || l.includes(w)); })
+      .sort((a, b) => norm(labelOf(b)).length - norm(labelOf(a)).length)[0];
+    return QS.filter(q => hit === undefined || keyOf(q) === hit).map(q => q.n);
+  };
+  const pickSet = () => {
+    if (wants.length === 1 && !EMB) return shuf(poolOf(wants[0])).slice(0, N);
+    // x = 그 틀린 문제의 정답 글자: 같은 낱말·문장이 또 나오지 않게 뺀다(숫자만인 답은 빼지 않음 — 수학·구구단은 숫자를 새로 만듦)
+    const xs = SP.getAll("x"), out = [];
+    const same = (n, x) => { x = norm(String(x || "").replace(/^\s*\d+\s+/, "")); if (x.length < 2 || /^[\d.,:/+\-×÷=]+$/.test(x)) return false; const q = QS.find(q => q.n === n); return !!q && norm(JSON.stringify(q)).includes(x); };
+    wants.forEach((s, i) => { const all = shuf(poolOf(s)), p = all.filter(n => !same(n, xs[i])); const c = (p.length ? p : all).find(n => !out.includes(n)); out.push(c !== undefined ? c : (p.length ? p : all)[0]); });
+    return out.filter(n => n !== undefined);
+  };
+  // 연습 동안은 이 기기 기록·틀린 문제 모으기·시트 보내기를 멈춘다
+  save = () => {}; snapWrong = () => {}; markPeek = () => {};
+  // 맞춤법·영어: 문장은 그릴 때 고르므로(drawQ) 틀린 문제와 같은 낱말·문장(x)이 나오면 다시 고른다
+  if (typeof drawQ === "function" && typeof BANK !== "undefined") {
+    const xn = SP.getAll("x").map(x => norm(String(x || "").replace(/^\s*\d+\s+/, ""))).filter(x => x.length >= 2 && !/^[\d.,:/+\-×÷=]+$/.test(x));
+    const d0 = drawQ;
+    if (xn.length) drawQ = function (slot) { let q; for (let k = 0; k < 15; k++) { q = d0(slot); if (!xn.some(x => norm(JSON.stringify(q)).includes(x))) return q; } return q; };
+  }
+  // review.html 안에 끼워 넣었을 때(embed): 돌아가기 = 닫기, 화면 높이를 알려 줌
+  const tell = m => { try { parent.postMessage(Object.assign({practice: 1}, m), location.origin); } catch (e) {} };
+  const back = () => { if (EMB) { tell({close: 1}); return; } if (history.length > 1) history.back(); else location.href = "index.html"; };
+  if (EMB) {
+    document.documentElement.classList.add("embed");
+    // 입력 칸에 커서가 갈 때 review.html 화면이 그쪽으로 튀지 않게
+    const f0 = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { return f0.call(this, Object.assign({preventScroll: true}, o)); };
+    const post = () => tell({h: Math.ceil(main.getBoundingClientRect().bottom + window.scrollY + 24)});
+    new ResizeObserver(post).observe(main); window.addEventListener("load", post); setTimeout(post, 300);
+  }
+  renderHome = back;
+  const fix = s => String(s).replace(/Day 100 끝내기/g, "연습 끝내기").replace(/Day 100/g, "비슷한 문제");
+  const origPop = popup;
+  popup = function (kind, title, body, actions) { return origPop(kind, fix(title), fix(body), (actions || []).map(([l, f, s]) => [fix(l), f, s])); };
+  const origQ = renderQ;
+  renderQ = function () {
+    origQ();
+    const c = document.querySelector(".count"); if (c) c.textContent = c.textContent.replace(/^Day 100/, "🔄 비슷한 문제");
+    if (EMB) { const h = $("home"); if (h) h.textContent = "✕ 닫기"; }
+    main.querySelectorAll(".btn").forEach(b => { b.textContent = fix(b.textContent); });
+  };
+  const start = () => {
+    closePopup();
+    DAYS[P] = pickSet();
+    state.days[P] = {i: 0, res: {}, done: false};
+    cur = P; tries = 0; renderQ(); if (!EMB) window.scrollTo(0, 0);
+  };
+  finishDay = function () {
+    const d = state.days[P], base = DAYS[P], score = base.filter(n => d.res[n] === true).length;
+    main.innerHTML = `<section class="card center">
+      <div class="sec">🔄 비슷한 문제 연습 끝!</div>
+      <div class="big">${score} / ${base.length}</div>
+      <p class="q">${NAME}야, 비슷한 문제를 끝까지 풀었어! 처음에 바로 맞힌 문제가 ${score}개야.${score === base.length ? " 이제 확실히 알겠지? 👏" : " 틀린 문제도 다시 풀어서 모두 맞혔어!"}</p>
+      <div class="btns"><button class="btn" id="again">한 번 더 연습</button><button class="btn soft" id="back">← 돌아가기</button></div></section>`;
+    $("again").addEventListener("click", start);
+    $("back").addEventListener("click", back);
+  };
+  start();
+})();
+</script>
+<script>
+/* 2026-12-18: 첫 화면에 Day를 모두 보여 주지 않고 차례인 Day 하나만 보여 준다.
+   아직 안 끝낸 Day 중 첫 번째. 다 끝냈으면 마지막으로 시작한 Day의 다음 Day(끝 다음은 처음). */
+(() => {
+  if (new URLSearchParams(location.search).has("practice")) return;
+  const SEQ = "day-seq-v1:" + location.pathname;
+  const st = document.createElement("style");
+  st.textContent = ".day.only { width: min(100%, 280px); padding: 22px 10px; border-width: 4px; } .day.only .d { font-size: 34px; } .day.only .s { font-size: 17px; }";
+  document.head.appendChild(st);
+  const sd = startDay;
+  startDay = function (k) { try { localStorage.setItem(SEQ, String(k)); } catch (e) {} return sd(k); };
+  const rh = renderHome;
+  renderHome = function () {
+    rh();
+    const box = main.querySelector(".days"); if (!box) return;
+    const bs = [...box.querySelectorAll(".day")], open = bs.filter(b => !b.disabled);
+    if (bs.length < 2 || !open.length) return;
+    let pick = box.querySelector(".day.next:not([disabled])") || open.find(b => !b.classList.contains("done")), again = false;
+    if (!pick) {
+      let last = NaN; try { last = Number(localStorage.getItem(SEQ)); } catch (e) {}
+      const i = open.findIndex(b => Number(b.dataset.day) === last);
+      pick = open[(i + 1) % open.length]; again = true;
+    }
+    bs.forEach(b => { if (b !== pick) b.remove(); });
+    pick.classList.add("next", "only");
+    if (again) { pick.classList.remove("done"); const s = pick.querySelectorAll(".s"); if (s.length) s[s.length - 1].textContent = "한 번 더 해 보자!"; }
+    box.insertAdjacentHTML("beforebegin", `<p class="lead" style="text-align:center;margin:4px 0 8px">오늘 할 차례는 바로 이거야!</p>`);
+  };
+  renderHome();
+})();
+</script>
 </body>
 </html>

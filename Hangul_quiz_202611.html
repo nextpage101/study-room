@@ -450,6 +450,9 @@ function markPeek() { try { const buf = wrongLoad(); if (buf.length) { buf[buf.l
 function withWrong(row) {
   if (!(Number(row.total) > 0)) return row;
   const buf = wrongLoad(); if (!buf.length) return row;
+  // 2026-12-18: 같은 기기의 review.html(날짜별 목록)이 읽도록 날짜·링크 코드를 남긴다(최근 400개)
+  try { const A = JSON.parse(localStorage.getItem("wrong-archive-v1")) || [], n = new Date(), d = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    buf.forEach(x => { const c = String(x.u || "").split("#")[1]; if (c) A.push({d, c}); }); localStorage.setItem("wrong-archive-v1", JSON.stringify(A.slice(-400))); } catch (e) {}
   wrongSave([]);
   return {...row, wrong: buf.slice(0, 20).map(({sec, t, me, a, u, pk}) => ({sec, t, me, a, u, pk: pk ? 1 : 0}))};
 }
@@ -695,6 +698,110 @@ function confetti() {
 }
 
 renderHome();
+</script>
+<script>
+/* 2026-12-18: 비슷한 문제 연습. review.html의 '🔄 비슷한 문제 풀기'가 ?practice=<묶음 이름>으로 연다.
+   같은 묶음에서 3문제(숫자는 새로, 문장은 같은 묶음의 다른 문장). 진도·기록·시트로 보내기는 하지 않는다. */
+(() => {
+  const SP = new URLSearchParams(location.search), wants = SP.getAll("practice"), EMB = SP.has("embed");
+  if (!wants.length) return;
+  const P = 99, N = 3;
+  const norm = s => String(s || "").replace(/🔁\s*다시 풀기\s*·/g, "").replace(/\s+/g, "");
+  const keyOf = q => q.sec !== undefined ? q.sec : q.t;
+  const labelOf = k => (typeof SEC !== "undefined" && SEC[k]) ? SEC[k][0] : ((typeof THEME !== "undefined" && THEME[k]) || "");
+  // 2026-12-18: practice가 여러 개면(review.html의 '바꾼 문제로 풀기') 묶음마다 1문제씩
+  const poolOf = want => {
+    const w = norm(want);
+    const hit = [...new Set(QS.map(keyOf))].filter(k => { const l = norm(labelOf(k)); return l && w && (w.includes(l) || l.includes(w)); })
+      .sort((a, b) => norm(labelOf(b)).length - norm(labelOf(a)).length)[0];
+    return QS.filter(q => hit === undefined || keyOf(q) === hit).map(q => q.n);
+  };
+  const pickSet = () => {
+    if (wants.length === 1 && !EMB) return shuf(poolOf(wants[0])).slice(0, N);
+    // x = 그 틀린 문제의 정답 글자: 같은 낱말·문장이 또 나오지 않게 뺀다(숫자만인 답은 빼지 않음 — 수학·구구단은 숫자를 새로 만듦)
+    const xs = SP.getAll("x"), out = [];
+    const same = (n, x) => { x = norm(String(x || "").replace(/^\s*\d+\s+/, "")); if (x.length < 2 || /^[\d.,:/+\-×÷=]+$/.test(x)) return false; const q = QS.find(q => q.n === n); return !!q && norm(JSON.stringify(q)).includes(x); };
+    wants.forEach((s, i) => { const all = shuf(poolOf(s)), p = all.filter(n => !same(n, xs[i])); const c = (p.length ? p : all).find(n => !out.includes(n)); out.push(c !== undefined ? c : (p.length ? p : all)[0]); });
+    return out.filter(n => n !== undefined);
+  };
+  // 연습 동안은 이 기기 기록·틀린 문제 모으기·시트 보내기를 멈춘다
+  save = () => {}; snapWrong = () => {}; markPeek = () => {};
+  // 맞춤법·영어: 문장은 그릴 때 고르므로(drawQ) 틀린 문제와 같은 낱말·문장(x)이 나오면 다시 고른다
+  if (typeof drawQ === "function" && typeof BANK !== "undefined") {
+    const xn = SP.getAll("x").map(x => norm(String(x || "").replace(/^\s*\d+\s+/, ""))).filter(x => x.length >= 2 && !/^[\d.,:/+\-×÷=]+$/.test(x));
+    const d0 = drawQ;
+    if (xn.length) drawQ = function (slot) { let q; for (let k = 0; k < 15; k++) { q = d0(slot); if (!xn.some(x => norm(JSON.stringify(q)).includes(x))) return q; } return q; };
+  }
+  // review.html 안에 끼워 넣었을 때(embed): 돌아가기 = 닫기, 화면 높이를 알려 줌
+  const tell = m => { try { parent.postMessage(Object.assign({practice: 1}, m), location.origin); } catch (e) {} };
+  const back = () => { if (EMB) { tell({close: 1}); return; } if (history.length > 1) history.back(); else location.href = "index.html"; };
+  if (EMB) {
+    document.documentElement.classList.add("embed");
+    // 입력 칸에 커서가 갈 때 review.html 화면이 그쪽으로 튀지 않게
+    const f0 = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { return f0.call(this, Object.assign({preventScroll: true}, o)); };
+    const post = () => tell({h: Math.ceil(main.getBoundingClientRect().bottom + window.scrollY + 24)});
+    new ResizeObserver(post).observe(main); window.addEventListener("load", post); setTimeout(post, 300);
+  }
+  renderHome = back;
+  const fix = s => String(s).replace(/Day 100 끝내기/g, "연습 끝내기").replace(/Day 100/g, "비슷한 문제");
+  const origPop = popup;
+  popup = function (kind, title, body, actions) { return origPop(kind, fix(title), fix(body), (actions || []).map(([l, f, s]) => [fix(l), f, s])); };
+  const origQ = renderQ;
+  renderQ = function () {
+    origQ();
+    const c = document.querySelector(".count"); if (c) c.textContent = c.textContent.replace(/^Day 100/, "🔄 비슷한 문제");
+    if (EMB) { const h = $("home"); if (h) h.textContent = "✕ 닫기"; }
+    main.querySelectorAll(".btn").forEach(b => { b.textContent = fix(b.textContent); });
+  };
+  const start = () => {
+    closePopup();
+    DAYS[P] = pickSet();
+    state.days[P] = {i: 0, res: {}, done: false};
+    cur = P; tries = 0; renderQ(); if (!EMB) window.scrollTo(0, 0);
+  };
+  finishDay = function () {
+    const d = state.days[P], base = DAYS[P], score = base.filter(n => d.res[n] === true).length;
+    main.innerHTML = `<section class="card center">
+      <div class="sec">🔄 비슷한 문제 연습 끝!</div>
+      <div class="big">${score} / ${base.length}</div>
+      <p class="q">${NAME}야, 비슷한 문제를 끝까지 풀었어! 처음에 바로 맞힌 문제가 ${score}개야.${score === base.length ? " 이제 확실히 알겠지? 👏" : " 틀린 문제도 다시 풀어서 모두 맞혔어!"}</p>
+      <div class="btns"><button class="btn" id="again">한 번 더 연습</button><button class="btn soft" id="back">← 돌아가기</button></div></section>`;
+    $("again").addEventListener("click", start);
+    $("back").addEventListener("click", back);
+  };
+  start();
+})();
+</script>
+<script>
+/* 2026-12-18: 첫 화면에 Day를 모두 보여 주지 않고 차례인 Day 하나만 보여 준다.
+   아직 안 끝낸 Day 중 첫 번째. 다 끝냈으면 마지막으로 시작한 Day의 다음 Day(끝 다음은 처음). */
+(() => {
+  if (new URLSearchParams(location.search).has("practice")) return;
+  const SEQ = "day-seq-v1:" + location.pathname;
+  const st = document.createElement("style");
+  st.textContent = ".day.only { width: min(100%, 280px); padding: 22px 10px; border-width: 4px; } .day.only .d { font-size: 34px; } .day.only .s { font-size: 17px; }";
+  document.head.appendChild(st);
+  const sd = startDay;
+  startDay = function (k) { try { localStorage.setItem(SEQ, String(k)); } catch (e) {} return sd(k); };
+  const rh = renderHome;
+  renderHome = function () {
+    rh();
+    const box = main.querySelector(".days"); if (!box) return;
+    const bs = [...box.querySelectorAll(".day")], open = bs.filter(b => !b.disabled);
+    if (bs.length < 2 || !open.length) return;
+    let pick = box.querySelector(".day.next:not([disabled])") || open.find(b => !b.classList.contains("done")), again = false;
+    if (!pick) {
+      let last = NaN; try { last = Number(localStorage.getItem(SEQ)); } catch (e) {}
+      const i = open.findIndex(b => Number(b.dataset.day) === last);
+      pick = open[(i + 1) % open.length]; again = true;
+    }
+    bs.forEach(b => { if (b !== pick) b.remove(); });
+    pick.classList.add("next", "only");
+    if (again) { pick.classList.remove("done"); const s = pick.querySelectorAll(".s"); if (s.length) s[s.length - 1].textContent = "한 번 더 해 보자!"; }
+    box.insertAdjacentHTML("beforebegin", `<p class="lead" style="text-align:center;margin:4px 0 8px">오늘 할 차례는 바로 이거야!</p>`);
+  };
+  renderHome();
+})();
 </script>
 </body>
 </html>
