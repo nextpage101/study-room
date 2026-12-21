@@ -86,6 +86,8 @@ a.home { color: var(--accent); font-family: var(--display); text-align: center; 
 .day { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 3px solid var(--line); border-radius: 18px; padding: 14px 18px; text-decoration: none; color: var(--ink); font-family: var(--display); font-size: 23px; }
 .day:hover, .day:focus-visible { border-color: var(--accent); }
 .day small { font-size: 17px; color: var(--muted); white-space: nowrap; }
+.day.last { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 25px; padding: 18px 20px; } /* 2026-12-21: 지난번 공부한 날 */
+.day.last small { color: #fff; }
 .empty { background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 18px; text-align: center; color: var(--muted); margin: 0; }
 .tolist { text-align: center; font-family: var(--display); font-size: 19px; color: var(--accent); }
 /* 2026-12-18: 날짜 페이지 위 버튼 두 개 — 원본 / 바꾼 문제(review.html 안에서 과목마다 모아서) */
@@ -296,22 +298,44 @@ async function showDay(date, codes) {
 
 // 2026-12-18: 날짜별 목록 — 이 기기에서 퀴즈가 남긴 기록(wrong-archive-v1)을 최신 날짜부터
 const LIST = `<a class="tolist" href="review.html">📚 다른 날짜 보기</a>`;
-function showList() {
+// 2026-12-21 연구자: "퀴즈는 일요일에는 안할거야. 토요일까지 하는 플랜", "마지막 세션에서 했던 틀린문제 기록은 한데 있게 해줘. 월요일에는 일요일학습분이 없어서 아무것도 안보여"
+// → 이 기기 기록 + 구글 시트 '틀린 문제' 탭(어느 기기에서 풀었든)을 합치고, 가장 최근에 공부한 날을 맨 위에 크게
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyNrz-5pALJx00it3LzFE39aT3N-ybech0PHhkLrE7Em4sy8oUSMISfSwSHzuGqRCub8w/exec";
+async function sheetDays() {
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 10000);
+    const r = await fetch(SHEET_URL + "?key=jiho-study-2026&w=1", {signal: ctl.signal}); clearTimeout(tm);
+    const o = await r.json();
+    return o && typeof o === "object" ? o : {};
+  } catch (e) { return null; }
+}
+async function showList() {
+  main.innerHTML = `<h1>📖 틀린 문제 복습</h1><p class="meta">틀린 문제를 모으는 중이에요…</p>`;
   let A = []; try { A = JSON.parse(localStorage.getItem("wrong-archive-v1")) || []; } catch (e) {}
-  const by = {};
-  A.forEach(x => { if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.c) { (by[x.d] = by[x.d] || []); if (!by[x.d].includes(x.c)) by[x.d].push(x.c); } });
+  const by = {}, put = (d, c) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && /^[A-Za-z0-9_-]+$/.test(String(c || ""))) { (by[d] = by[d] || []); if (!by[d].includes(c)) by[d].push(c); } };
+  const S = await sheetDays();
+  if (S) Object.keys(S).forEach(d => (Array.isArray(S[d]) ? S[d] : []).forEach(c => put(d, c)));
+  A.forEach(x => x && put(x.d, x.c));
   const days = Object.keys(by).sort().reverse();
-  main.innerHTML = `<h1>📖 틀린 문제 복습</h1><p class="meta">날짜를 누르면 그날 틀린 문제가 한 페이지에 모여요</p>`;
+  const label = d => { const t = new Date(d + "T12:00:00"); return `${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})`; };
+  const link = d => "review.html#" + d + "." + by[d].join(".");
+  main.innerHTML = `<h1>📖 틀린 문제 복습</h1><p class="meta">날짜를 누르면 그날 틀린 문제가 한 페이지에 모여요${S ? "" : " · 시트에 연결하지 못해서 이 기기 기록만 보여요"}</p>`;
   if (!days.length) main.insertAdjacentHTML("beforeend", `<p class="empty">아직 모아 둔 틀린 문제가 없어요.<br>퀴즈를 끝내면 여기에 날짜별로 모여요.</p>`);
   else {
-    const box = document.createElement("div"); box.className = "days";
-    days.forEach(d => {
-      const t = new Date(d + "T12:00:00"), a = document.createElement("a"); a.className = "day";
-      a.href = "review.html#" + d + "." + by[d].join(".");
-      a.innerHTML = `<span>📅 ${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})</span><small>${by[d].length}문제</small>`;
-      box.appendChild(a);
-    });
-    main.appendChild(box);
+    // 가장 최근에 공부한 날(월요일이면 지난 토요일)
+    const d0 = days[0], top = document.createElement("a"); top.className = "day last"; top.href = link(d0);
+    top.innerHTML = `<span>⭐ 지난번 공부 · ${label(d0)}</span><small>${by[d0].length}문제</small>`;
+    main.appendChild(top);
+    if (days.length > 1) {
+      main.insertAdjacentHTML("beforeend", `<p class="meta">다른 날짜</p>`);
+      const box = document.createElement("div"); box.className = "days";
+      days.slice(1).forEach(d => {
+        const a = document.createElement("a"); a.className = "day"; a.href = link(d);
+        a.innerHTML = `<span>📅 ${label(d)}</span><small>${by[d].length}문제</small>`;
+        box.appendChild(a);
+      });
+      main.appendChild(box);
+    }
   }
   main.insertAdjacentHTML("beforeend", HOME);
 }
