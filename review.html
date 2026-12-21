@@ -88,6 +88,16 @@ a.home { color: var(--accent); font-family: var(--display); text-align: center; 
 .day small { font-size: 17px; color: var(--muted); white-space: nowrap; }
 .day.last { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 25px; padding: 18px 20px; } /* 2026-12-21: 지난번 공부한 날 */
 .day.last small { color: #fff; }
+/* 2026-12-21: 맞춤법·영어 단어는 틀린 문제 그대로 다시 풀기 */
+.play .opt.pick { cursor: pointer; }
+.play .opt.pick:hover { border-color: var(--accent); }
+.play .opt.miss { border-style: dashed; border-color: var(--tried); background: var(--tried-soft); color: var(--muted); }
+.play .opt.miss::after { content: " ✗"; color: #C0504D; margin-left: auto; }
+.pmsg { margin: 0; text-align: center; font-family: var(--display); font-size: 22px; color: var(--try); }
+.pmsg.good { color: var(--good); }
+.pin { display: flex; gap: 8px; }
+.pin input { flex: 1; min-width: 0; font-family: var(--en); font-size: 24px; border: 3px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+.pin button { font-family: var(--display); font-size: 20px; border: 0; background: var(--accent); color: #fff; border-radius: 14px; padding: 8px 16px; cursor: pointer; }
 .empty { background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 18px; text-align: center; color: var(--muted); margin: 0; }
 .tolist { text-align: center; font-family: var(--display); font-size: 19px; color: var(--accent); }
 /* 2026-12-18: 날짜 페이지 위 버튼 두 개 — 원본 / 바꾼 문제(review.html 안에서 과목마다 모아서) */
@@ -182,16 +192,68 @@ const ansHTML = o => `<div class="ans">✅ 정답: <b>${esc(o.a) || "—"}</b></
 const subjOf = o => String(o.s || "").replace(/\s*퀴즈.*$/, "");
 
 // 바꾼 문제: 퀴즈 페이지(연습 화면)를 과목마다 하나씩 끼워 넣는다. 틀린 문제 하나 → 같은 묶음의 바꾼 문제 하나
+// 2026-12-21 연구자: "맞춤법 퀴즈도 "바꾼 문제 풀기"에서 바꾸지 말고 원본을 그대로 보여줘", "영어단어 문제 틀린거 바꾼 문제 풀기에 그대로 넣어줘"
+// → 맞춤법·영어 단어는 틀린 문제 카드를 그대로 이 페이지에서 다시 푼다(보기를 누르거나 답을 써서)
+const SAME = /맞춤법|단어/;
+const plain = s => String(s || "").replace(/^\s*\d+\s+/, "").replace(/\s+/g, "").toLowerCase();
+function playCard(o, no) {
+  const card = document.createElement("section"); card.className = "card play";
+  if (no) card.insertAdjacentHTML("beforeend", `<p class="cno">${esc(no)}</p>`);
+  card.appendChild(clean(o.h || ""));
+  card.querySelectorAll(".tried").forEach(x => x.classList.remove("tried"));
+  const sc = card.querySelector(".sec"); if (sc) sc.textContent = sc.textContent.replace(/🔁\s*다시 풀기\s*·\s*/, "");
+  const qn = card.querySelector(".qnum"); if (qn) qn.textContent = "다시";
+  const msg = document.createElement("p"); msg.className = "pmsg"; msg.hidden = true;
+  const ok = () => { card.classList.add("open", "solved"); msg.hidden = false; msg.className = "pmsg good"; msg.textContent = "맞았어! 정말 잘했어 👏"; };
+  const no2 = () => { msg.hidden = false; msg.className = "pmsg"; msg.textContent = "음, 다시 한번 생각해 볼까? 🤔"; };
+  const opts = [...card.querySelectorAll(".opt")];
+  if (opts.length) {
+    const n = Number((String(o.a || "").match(/^\s*(\d+)\s/) || [])[1]);
+    const right = opts[n - 1] && plain(opts[n - 1].textContent).endsWith(plain(o.a)) ? opts[n - 1] : opts.find(x => plain(x.textContent) === String(n || "") + plain(o.a) || plain(x.textContent).endsWith(plain(o.a)));
+    opts.forEach(x => {
+      x.classList.add("pick"); x.setAttribute("role", "button"); x.tabIndex = 0;
+      const go = () => {
+        if (card.classList.contains("solved") || x.classList.contains("miss")) return;
+        if (x === right) { x.classList.add("right"); ok(); } else { x.classList.add("miss"); no2(); }
+      };
+      x.addEventListener("click", go); x.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  } else {
+    // 답을 쓰는 문제: 칸에 써서 확인
+    const f = document.createElement("div"); f.className = "pin";
+    f.innerHTML = `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 쓰기"><button type="button">확인</button>`;
+    const inp = f.querySelector("input"), b = f.querySelector("button");
+    const go = () => { if (card.classList.contains("solved") || !inp.value.trim()) return; const sp = s => String(s || "").replace(/^\s*\d+\s+/, "").trim().replace(/\s+/g, " ").toLowerCase(); if (sp(inp.value) === sp(o.a)) { inp.disabled = true; ok(); } else no2(); };
+    b.onclick = go; inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    card.appendChild(f);
+  }
+  card.appendChild(msg);
+  // 같이 볼 때만: 정답 보기(눌러야 보임)
+  const pk = document.createElement("details"); pk.className = "peek";
+  pk.innerHTML = `<summary>👀 같이 정답 보기</summary><div>${ansHTML(o)}</div>`;
+  card.appendChild(pk);
+  return card;
+}
 function buildPractice(box, list) {
-  const groups = [], none = {};
+  const groups = [], none = {}, same = [];
   list.forEach(o => {
+    if (SAME.test(subjOf(o))) { let g = same.find(x => x.subj === subjOf(o)); if (!g) same.push(g = {subj: subjOf(o), xs: []}); g.xs.push(o); return; }
     const pg = PAGE.find(p => p[0].test(String(o.s || "")));
     if (!pg) { const k = subjOf(o); none[k] = (none[k] || 0) + 1; return; }
     let g = groups.find(x => x.pg === pg); if (!g) groups.push(g = {pg, subj: subjOf(o), secs: [], xs: []});
     g.secs.push(o.sec || ""); g.xs.push(o.a || "");
   });
-  box.insertAdjacentHTML("beforeend", `<p class="pnote">틀린 문제마다 ${groups.length ? "숫자나 낱말·문장을 바꾼 문제를 하나씩" : ""} 모았어요${groups.some(g => /받아쓰기/.test(g.subj)) ? " · 받아쓰기는 같은 문제를 보기 순서만 바꿔서" : ""} · 지호랑 같이 풀어요</p>`);
-  groups.forEach(g => {
+  const sameNames = same.map(g => g.subj.replace(/ 퀴즈$/, "")).join("·");
+  box.insertAdjacentHTML("beforeend", `<p class="pnote">틀린 문제마다 ${groups.some(g => !/받아쓰기/.test(g.subj)) ? "숫자나 문장을 바꾼 문제를 하나씩" : "다시 풀 문제를"} 모았어요${groups.some(g => /받아쓰기/.test(g.subj)) ? " · 받아쓰기는 같은 문제를 보기 순서만 바꿔서" : ""}${same.length ? ` · ${esc(sameNames)}는 틀린 문제 그대로` : ""} · 지호랑 같이 풀어요</p>`);
+  // 과목 순서는 원본 목록 순서대로
+  const order = [...new Set(list.map(subjOf))];
+  const all = [...same.map(g => ({k: g.subj, same: g})), ...groups.map(g => ({k: g.subj, g}))].sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k));
+  all.forEach(({same: sg, g}) => {
+    if (sg) {
+      const h = document.createElement("h2"); h.className = "subj"; h.textContent = `${sg.subj} · ${sg.xs.length}문제`; box.appendChild(h);
+      sg.xs.forEach((o, i) => box.appendChild(playCard(o, `${i + 1} / ${sg.xs.length}`)));
+      return;
+    }
     const h = document.createElement("h2"); h.className = "subj"; h.textContent = `${g.subj} · ${g.secs.length}문제`; box.appendChild(h);
     const pb = document.createElement("div"); pb.className = "pbox"; box.appendChild(pb);
     const src = g.pg[1] + "?embed=1&" + g.secs.map((x, i) => "practice=" + encodeURIComponent(x) + "&x=" + encodeURIComponent(g.xs[i])).join("&");
