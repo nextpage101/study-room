@@ -687,6 +687,8 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
     // 스탬프북을 만들기 전에 7과목을 다 끝낸 날(구글 시트 '기록' 2026-11-26 ~ 12-15에서 센 13일 중 일요일 12/6을 뺀 12일): 별 스탬프로 한 번만 넣는다
     const PAST = ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-14", "2026-12-15"];
     if (!book.past1) { PAST.forEach(k => { if (!book.got[k]) book.got[k] = "star"; }); book.past1 = true; save(); }
+    // 2026-12-23 연구자: "지난 월, 화 도 반영해주고" → 월요일(12/21)은 시트에 수학 기록이 없어 여기서 한 번만 넣는다. 화요일(12/22)은 시트 기록으로 채워진다
+    if (!book.past2) { if (!book.got["2026-12-21"]) book.got["2026-12-21"] = book.pick; book.past2 = true; save(); }
     // 2026-12-16 연구자: "스탬프 달력에 일요일은 빼줘", "한달에 20개 이상 모으면 용돈 5000원!" → 일요일은 스탬프 없음, 한 달 목표 20개
     const GOAL = 20, GIFT = "용돈 5000원";
     const isSun = k => new Date(k + "T12:00:00").getDay() === 0;
@@ -775,6 +777,44 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
       const wait = () => { if (document.querySelector(".party")) setTimeout(wait, 500); else openPick(true); };
       setTimeout(wait, 900);
     }
+  })();
+  // 2026-12-23 연구자: "어디서든 퀴즈를 완료하면 스탬프가 쌓이도록 해줄래?"
+  // 구글 시트 '기록'에서 날짜별로 끝낸 과목을 받아(어느 기기에서 풀었든) 오늘의 공부와 스탬프를 채운다. 바뀐 것이 있으면 화면을 한 번 새로 읽는다
+  (async function () {
+    const URL_ = "https://script.google.com/macros/s/AKfycbyNrz-5pALJx00it3LzFE39aT3N-ybech0PHhkLrE7Em4sy8oUSMISfSwSHzuGqRCub8w/exec?key=jiho-study-2026&d=1";
+    const KEY_OF = {"맞춤법": "kor", "받아쓰기": "dict", "한자": "hanja", "수학 공부": "math", "구구단": "gugu", "영어 읽기/듣기": "eng", "영어 단어": "word"};
+    const ALL = Object.values(KEY_OF), pad = n => String(n).padStart(2, "0");
+    let busy = false, last = 0;
+    async function sync() {
+      if (busy || Date.now() - last < 15000) return;
+      busy = true; last = Date.now();
+      try {
+        const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+        const S = await (await fetch(URL_, {signal: ctl.signal})).json(); clearTimeout(tm);
+        const n = new Date(), today = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate()), day = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
+        const keys = d => (Array.isArray(S[d]) ? S[d] : []).map(x => KEY_OF[x]).filter(Boolean);
+        let changed = false;
+        // 오늘: 다른 기기에서 끝낸 과목도 하트로. 7과목이 되면 위의 스탬프 고르기가 이어진다
+        let t = JSON.parse(localStorage.getItem("study-today-v1")) || {};
+        const add = keys(today).filter(k => !(t.date === day && t.done && t.done[k] && t.done[k].length));
+        if (add.length) {
+          if (t.date !== day || !t.done) t = {date: day, done: {}};
+          add.forEach(k => { t.done[k] = ["다른 기기"]; });
+          localStorage.setItem("study-today-v1", JSON.stringify(t)); changed = true;
+        }
+        // 지난날: 7과목을 다 끝냈는데 스탬프가 없는 날(일요일 빼고)
+        const book = JSON.parse(localStorage.getItem("stamp-book-v1"));
+        if (book && book.got) {
+          const miss = Object.keys(S).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < today && !book.got[d] && new Date(d + "T12:00:00").getDay() !== 0 && ALL.every(k => keys(d).includes(k)));
+          if (miss.length) { miss.forEach(d => { book.got[d] = book.pick || "star"; }); localStorage.setItem("stamp-book-v1", JSON.stringify(book)); changed = true; }
+        }
+        // 폭죽이나 스탬프 창이 떠 있으면 끝난 뒤에
+        if (changed) (function again() { if (document.querySelector(".party") || !document.getElementById("stModal").hidden) setTimeout(again, 800); else location.reload(); })();
+      } catch (e) {} // 인터넷이 안 되면 이 기기 기록만 보여 준다
+      busy = false;
+    }
+    sync();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
   })();
   // 퀴즈에서 '뒤로'로 돌아왔을 때 예전 화면이 남아 있으면 새로 읽기(오늘의 공부·스탬프가 바로 보이게)
   addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
