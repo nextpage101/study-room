@@ -122,6 +122,8 @@ a.home { color: var(--accent); font-family: var(--display); text-align: center; 
 .jump button[style*="--sc"] { border-color: var(--sc); color: var(--sc); background: var(--ss); }
 .nopr[style*="--sc"] { border-color: var(--sc); color: var(--sc); background: var(--ss); }
 .anshow { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+/* 2026-12-24: 영어 문제 듣기 버튼 */
+.listen { display: block; margin: 10px auto 0; font-family: var(--display); font-size: 21px; border: 0; background: var(--accent); color: #fff; border-radius: 99px; padding: 10px 22px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -158,6 +160,55 @@ const HOME = `<a class="home" href="index.html">← 지호의 공부방</a>`;
 const bare = s => String(s || "").replace(/\s+/g, "");
 // 비슷한 문제 연습: 과목 퀴즈를 ?practice=<묶음 이름>으로 연다(받아쓰기·한자·단어는 없음)
 const PAGE = [[/수학|표와 그래프|시계/, "Math_quiz_202611.html", "숫자를 바꾼"], [/구구단/, "Gugudan_quiz_202611.html", "숫자를 바꾼"], [/맞춤법/, "Hangul_quiz_202611.html", "다른 낱말로"], [/영어 읽기/, "ENG_quiz_202611.html", "다른 문장으로"], [/받아쓰기/, "Dictation_quiz_202611.html", "보기 순서를 바꾼"]];
+// 2026-12-24 연구자: "틀린 문제 다시 보는 화면에서 영어 듣고 고르는 문제는 음성지원이 안되네?"
+// 저장된 카드에는 버튼과 영어 문장이 없다 → 정답 해석으로 영어 퀴즈의 문장 목록에서 문장·음성 파일을 찾고, 영어 단어는 단어로 음성 파일을 찾는다
+const strip = s => bare(String(s || "").replace(/^\s*\d+\s+/, ""));
+let engBank = null;
+const loadEng = () => engBank || (engBank = fetch("ENG_quiz_202611.html").then(r => r.text()).then(t => {
+  const out = [];
+  [["RAW", "audio/eng/q"], ["NEW", "audio/eng2/b"], ["NEW3", "audio/eng3/c"]].forEach(([name, path]) => {
+    const m = t.match(new RegExp("const " + name + " = (\\[[\\s\\S]*?\\n\\]);"));
+    if (m) JSON.parse(m[1].replace(/,\s*\]$/, "]")).forEach((r, i) => out.push({en: r[1], ko: bare(r[2]), aud: path + (i + 1) + ".mp3"}));
+  });
+  return out;
+}).catch(() => { engBank = null; return []; }));
+let player = null, playNo = 0;
+function playSound(aud, en, rate) {
+  const run = ++playNo, can = "speechSynthesis" in window;
+  let pref = {}; try { pref = JSON.parse(localStorage.getItem("english-voice-v1")) || {}; } catch (e) {}
+  if (player) player.pause();
+  if (can) speechSynthesis.cancel();
+  let fell = false;
+  const device = () => {
+    if (run !== playNo || !can || fell) return;
+    fell = true;
+    const u = new SpeechSynthesisUtterance(en); u.lang = "en-US"; u.rate = 0.75 * (pref.rate || 1);
+    const v = speechSynthesis.getVoices().find(x => x.voiceURI === pref.uri); if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  };
+  player = new Audio(aud); player.playbackRate = rate * (pref.rate || 1); player.onerror = device;
+  const p = player.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== "NotAllowedError" && e.name !== "AbortError") device(); });
+}
+async function addListen(card, o) {
+  const subj = String(o.s || ""), shown = card.querySelector('.en, .big-en');
+  let snd = null, big = false;
+  if (/영어 읽기/.test(subj)) {
+    big = /듣고/.test(o.sec || "");
+    const a = strip(o.a), en = shown && !shown.closest(".opt") ? bare(shown.textContent) : "";
+    const list = await loadEng();
+    const b = (en && list.find(x => bare(x.en) === en)) || (a && list.find(x => x.ko === a || (a.length > 20 && x.ko.startsWith(a))));
+    if (b) snd = [b.aud, b.en, big ? 0.95 : 1];
+  } else if (/단어/.test(subj)) {
+    big = /듣고/.test(o.sec || "");
+    const be = card.querySelector(".big-en"), w = big ? strip(o.a) && String(o.a).trim() : be ? be.textContent.trim() : "";
+    if (/^[a-z][a-z' -]*$/i.test(w)) snd = ["audio/word/" + w.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") + ".mp3", w, 1];
+  }
+  if (!snd) return;
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "listen"; btn.textContent = big ? "🔊 들려줘" : "🔊 듣기";
+  btn.onclick = () => playSound(...snd);
+  const at = card.querySelector("div.sentence, .box"), q = card.querySelector(".q");
+  if (at) at.appendChild(btn); else if (q) q.after(btn); else card.prepend(btn);
+}
 // 문제 카드 하나: 문제(보기에 ✓ 정답·지호가 고른 답 표시) → 🔄 비슷한 문제 풀기 → 정답·지호 답
 function cardOf(o, no, noRedo) {
   const card = document.createElement("section"); card.className = "card";
@@ -170,6 +221,7 @@ function cardOf(o, no, noRedo) {
     bx.innerHTML = `<p class="sentence">${esc(eq[1])} = <span class="blank">?</span></p>`;
     if (q) q.after(bx); else card.appendChild(bx);
   }
+  addListen(card, o);
   if (o.a) card.querySelectorAll(".opt").forEach(x => { if (bare(x.textContent) === bare(o.a)) x.classList.add("right"); });
   const pg = PAGE.find(p => p[0].test(String(o.s || "")));
   if (pg && !noRedo) {
@@ -203,6 +255,7 @@ function playCard(o, no) {
   card.querySelectorAll(".tried").forEach(x => x.classList.remove("tried"));
   const sc = card.querySelector(".sec"); if (sc) sc.textContent = sc.textContent.replace(/🔁\s*다시 풀기\s*·\s*/, "");
   const qn = card.querySelector(".qnum"); if (qn) qn.textContent = "다시";
+  addListen(card, o);
   const msg = document.createElement("p"); msg.className = "pmsg"; msg.hidden = true;
   const ok = () => { card.classList.add("open", "solved"); msg.hidden = false; msg.className = "pmsg good"; msg.textContent = "맞았어! 정말 잘했어 👏"; };
   const no2 = () => { msg.hidden = false; msg.className = "pmsg"; msg.textContent = "음, 다시 한번 생각해 볼까? 🤔"; };
