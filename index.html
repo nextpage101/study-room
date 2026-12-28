@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8C1A2A">
+<meta name="theme-color" content="#FF8FA3">
 <title>지호의 공부방</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: 호두까기 인형 무대 (2026-12-07) — 금별 가랜드·빨간 커튼 무대 위 클라라·사탕 요정·생쥐 왕(2026-12-14)·트리·선물 인사 카드 → 오늘의 공부 → 과목 카드.
-   빨간 벨벳 극장 커튼 바탕(세로 주름 + #7A1424 → #A3202F) + 금색 반짝이, 흰 카드, 금색·남색 포인트. 바로 전 초록 크리스마스 판은 scratchpad before_nutcracker/index.html */
+/* Layout: 해피뉴이어 (2026-12-28) — 별 가랜드·해돋이 언덕 위 2027 풍선·폭죽·한복 입은 아이·흰 아기 양(2027년 붉은 양띠 해) 인사 카드 → 오늘의 공부 → 과목 카드.
+   분홍→살구→노랑 해돋이 바탕(햇살 + 흰 점), 흰 카드, 금색 테두리. 바로 전 호두까기 인형 판은 빌드_스크립트_2026-12-28_새해/before/index.html */
 :root {
-  --bg: #8C1A2A; --blush: #FDE4E4; --card: #FFFFFF; --ink: #3F3440; --muted: #7A6B76; --line: #E9DCD6;
+  --bg: #FFB98A; --blush: #FDE4E4; --card: #FFFFFF; --ink: #3F3440; --muted: #7A6B76; --line: #E9DCD6;
   --pink: #D24D5A; --pink-soft: #FDECEC; --pink-line: #EFB3B5;
   --xgreen: #3E9461; --xgreen-soft: #E6F4EA; --xgreen-line: #B9DEC5; --gold: #E8B84A;
   --mint: #8FD6C4; --lav: #C7B6F2; --lav-soft: #F1ECFD; --sky: #6FB4E6; --sky-soft: #E6F3FC; --butter: #FFE08A;
@@ -24,8 +24,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.6;
   background-color: var(--bg);
-  /* 빨간 벨벳 커튼 주름 + 금색 반짝이 */
-  background-image: radial-gradient(circle, rgba(255,226,140,.8) 1.8px, transparent 2.4px), repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 14px, rgba(255,255,255,.05) 22px, rgba(0,0,0,.14) 36px), linear-gradient(180deg, #7A1424 0%, #A3202F 55%, #8C1A2A 100%);
+  /* 해돋이: 흰 점 + 햇살 + 분홍→살구→노랑 */
+  background-image: radial-gradient(circle, rgba(255,255,255,.75) 1.8px, transparent 2.4px), repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,.17) 0deg 7deg, transparent 7deg 15deg), linear-gradient(180deg, #FF8FA3 0%, #FFB07C 50%, #FFD98A 100%);
   background-attachment: scroll, fixed, fixed;
   background-size: 64px 58px, 100% 100%, 100% 100%; background-position: 0 0, 0 0, 0 0;
   padding: calc(20px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
@@ -50,7 +50,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .dino .twinkle { animation: twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .dino .twinkle.t2 { animation-delay: .6s; } .dino .twinkle.t3 { animation-delay: 1.2s; }
 @keyframes twinkle { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.6); opacity: .5; } }
-h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: #B5263A; margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: #D8375A; margin: 0; line-height: 1.3; text-wrap: balance; }
 .date { font-family: var(--display); font-size: 22px; margin: 0; }
 .lead { margin: 0; font-size: 20px; color: var(--muted); }
 .subjects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -86,7 +86,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: #B52
 .kor-h { color: #2E7D4F; } .kor-h::after { background: var(--xgreen-line); }
 .subject.kor { border-color: var(--xgreen-line); background: linear-gradient(180deg, var(--xgreen-soft), var(--card) 60%); }
 .kor .go { background: var(--xgreen); }
-/* 크리스마스 꾸미기 */
+/* 새해 꾸미기 */
 .hero { position: relative; overflow: hidden; padding-top: 34px; border-color: var(--pink-line); background: linear-gradient(180deg, #FFF3D6 0%, #FFF9EC 45%, var(--card) 80%); }
 .dino .wave { animation: wave 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 10% 95%; }
 @keyframes wave { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
@@ -101,14 +101,14 @@ h1 { font-family: var(--display); font-weight: 400; font-size: 36px; color: #B52
 .snow i { position: absolute; top: -20px; color: #FFFFFF; font-style: normal; text-shadow: 0 0 3px rgba(120, 160, 200, .6); animation: fall linear infinite; }
 @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(18px, 52vh) rotate(180deg); } 100% { transform: translate(-6px, 106vh) rotate(360deg); } }
 .wrap { position: relative; z-index: 1; }
-/* 빨간 커튼 바탕 위: 과목 제목은 흰색, 카드 테두리는 금색 */
-.group, .math-h, .eng-h, .kor-h { color: #FFFFFF; text-shadow: 0 2px 0 rgba(60, 8, 16, .5); }
-.group::after, .math-h::after, .eng-h::after, .kor-h::after { background: linear-gradient(90deg, #F5D27A, rgba(255, 255, 255, .25)); }
-.group::before { opacity: .9; }
-.note { color: #FFF4D6; }
-.hero { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .4); }
-section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .4); }
-.subject { box-shadow: 0 5px 0 rgba(60, 8, 16, .4); }
+/* 해돋이 바탕 위: 과목 제목은 진한 자주색, 카드 테두리는 금색 */
+.group, .math-h, .eng-h, .kor-h { color: #7A1F3D; text-shadow: 0 2px 0 rgba(255, 255, 255, .45); }
+.group::after, .math-h::after, .eng-h::after, .kor-h::after { background: linear-gradient(90deg, #FFFFFF, rgba(255, 255, 255, .25)); }
+.group::before { opacity: 1; color: #E0425F; }
+.note { color: #7A1F3D; }
+.hero { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(176, 72, 60, .35); }
+section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(176, 72, 60, .35); }
+.subject { box-shadow: 0 5px 0 rgba(176, 72, 60, .35); }
 .subject.math { border-color: #F2D78A; background: linear-gradient(180deg, #FFF6DC, var(--card) 60%); }
 .math .go { background: #D9A21F; }
 .math .tag { background: #FFF6DC; color: #9A6E08; }
@@ -141,12 +141,12 @@ section.today { border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .
 .party .rainbow { position: absolute; left: 50%; top: 40%; z-index: 1; width: min(560px, 96vw); height: auto; filter: none; }
 .party .crown { position: absolute; left: 50%; z-index: 3; font-size: 54px; line-height: 1; }
 .cheer { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 2; width: max-content; max-width: 92vw; text-align: center; font-family: var(--display); line-height: 1.15;
-  background: rgba(255, 255, 255, .94); border: 4px solid #FFD25E; border-radius: 30px; padding: 14px 28px 18px; box-shadow: 0 8px 0 rgba(60, 8, 16, .35), 0 0 0 8px rgba(255, 255, 255, .45); }
+  background: rgba(255, 255, 255, .94); border: 4px solid #FFD25E; border-radius: 30px; padding: 14px 28px 18px; box-shadow: 0 8px 0 rgba(176, 72, 60, .35), 0 0 0 8px rgba(255, 255, 255, .45); }
 .cheer b { display: block; font-weight: 400; font-size: 60px; color: #D62E6E; text-shadow: 0 3px 0 #FFE08A; white-space: nowrap; }
 .cheer span { display: inline-block; margin-top: 10px; font-size: 26px; color: #FFFFFF; background: #F04E5E; border-radius: 99px; padding: 6px 20px; }
 
 /* 스탬프북 (2026-12-16): '오늘의 공부'를 다 끝낸 날 스탬프 하나 */
-section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(60, 8, 16, .4); border-radius: 24px; padding: 16px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow: 0 6px 0 rgba(176, 72, 60, .35); border-radius: 24px; padding: 16px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
 .st-h { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #2B3B78; }
 .st-n { font-size: 18px; color: var(--muted); white-space: nowrap; }
 .st-n b { color: #D62E6E; font-weight: 400; font-size: 1.3em; }
@@ -165,7 +165,7 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
 .stamp.big { width: 150px; height: 150px; font-size: 80px; border-width: 6px; box-shadow: inset 0 0 0 6px #FFFFFF, inset 0 0 0 10px var(--c); margin: 6px auto; }
 .stamp.slam { animation: slam .55s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes slam { 0% { transform: scale(2.6) rotate(-30deg); opacity: 0; } 55% { transform: scale(.88) rotate(-5deg); opacity: 1; } 75% { transform: scale(1.06) rotate(-9deg); } 100% { transform: scale(1) rotate(-8deg); } }
-.st-modal { position: fixed; inset: 0; z-index: 60; background: rgba(40, 6, 12, .6); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.st-modal { position: fixed; inset: 0; z-index: 60; background: rgba(92, 32, 44, .55); display: flex; align-items: center; justify-content: center; padding: 14px; }
 .st-modal[hidden] { display: none; }
 .st-box { background: #FFFDF6; border: 4px solid #FFD25E; border-radius: 26px; width: min(520px, 100%); max-height: 92vh; overflow: auto; padding: 18px 14px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
 .st-box h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; color: #B5263A; line-height: 1.25; }
@@ -262,116 +262,79 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
         <path class="bulb b2" d="M362 9 l2.6 5.4 5.9 0.9 -4.3 4.1 1.1 5.9 -5.3 -2.8 -5.3 2.8 1.1 -5.9 -4.3 -4.1 5.9 -0.9z" fill="#FFFFFF"/>
       </g>
     </svg>
-    <!-- 호두까기 인형 무대: 빨간 커튼 아래 반짝이는 트리, 선물, 손 흔드는 클라라·사탕 요정·생쥐 왕 (새로 그린 그림, 2026-12-14 병정에서 바꿈) -->
-    <svg class="dino" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="빨간 커튼이 드리운 무대 위에서 클라라가 손을 흔들고, 사탕 요정이 요술봉을 들고 날고, 금관을 쓴 생쥐 왕이 웃고 있으며, 옆에는 반짝이는 크리스마스트리와 선물 상자가 있는 그림">
+    <!-- 해피뉴이어: 해돋이 언덕 위 한복 입은 아이와 아기 양, 2027 풍선, 폭죽 (새로 그린 그림, 2026-12-28) -->
+    <svg class="dino" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="떠오르는 해 앞에서 머리를 양갈래로 묶고 한복을 입은 여자아이가 손을 흔들고, 빨간 복주머니를 멘 하얀 아기 양이 웃고 있으며, 하늘에는 2027 풍선과 폭죽이 있는 그림">
       <defs>
-        <linearGradient id="stageBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3F86"/><stop offset=".7" stop-color="#6D5BB8"/><stop offset="1" stop-color="#C9A6E6"/></linearGradient>
-        <radialGradient id="spot" cx=".5" cy=".9" r=".6"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
-        <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9E1B2E"/><stop offset=".5" stop-color="#D2394B"/><stop offset="1" stop-color="#9E1B2E"/></linearGradient>
+        <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7BE0"/><stop offset=".4" stop-color="#F58FB5"/><stop offset=".75" stop-color="#FFC27A"/><stop offset="1" stop-color="#FFE7A3"/></linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#FFF6C4"/><stop offset=".7" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFB53D"/></radialGradient>
+        <clipPath id="frame"><rect x="4" y="4" width="232" height="212" rx="26"/></clipPath>
       </defs>
-      <rect x="4" y="4" width="232" height="212" rx="26" fill="url(#stageBg)"/>
-      <!-- 창밖 눈송이·별 -->
-      <g fill="#FFFFFF">
-        <path class="twinkle" d="M70 40 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
-        <path class="twinkle t2" d="M176 46 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/>
-        <path class="twinkle t3" d="M150 30 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z"/>
-        <circle cx="96" cy="34" r="1.5"/><circle cx="198" cy="70" r="1.3"/><circle cx="56" cy="74" r="1.4"/><circle cx="186" cy="100" r="1.2"/>
-      </g>
-      <!-- 무대 조명 -->
-      <ellipse cx="120" cy="150" rx="78" ry="80" fill="url(#spot)"/>
-      <!-- 나무 무대 바닥 -->
-      <path d="M4 178 H236 V190 Q236 216 210 216 H30 Q4 216 4 190z" fill="#E2AE78"/>
-      <path d="M4 178 H236" stroke="#F5C343" stroke-width="3"/>
-      <path d="M60 180 L40 216 M120 180 V216 M180 180 L200 216" stroke="#C98D57" stroke-width="1.6"/>
-      <!-- 크리스마스트리 -->
-      <g>
-        <rect x="38" y="162" width="10" height="16" fill="#8A5A38"/>
-        <path d="M43 70 L20 108 h12 L14 138 h13 L8 168 h70 L59 138 h13 L54 108 h12z" fill="#2F8A57"/>
-        <g fill="#F04C5A"><circle cx="34" cy="120" r="3.2"/><circle cx="58" cy="150" r="3.2"/><circle cx="26" cy="156" r="3"/></g>
-        <g fill="#F5C343"><circle cx="50" cy="100" r="3"/><circle cx="40" cy="140" r="3.2"/><circle cx="66" cy="160" r="2.6"/></g>
-        <g fill="#9FD0F5"><circle cx="54" cy="124" r="2.8"/><circle cx="28" cy="140" r="2.4"/></g>
-        <path d="M24 112 q20 10 38 -4 M18 146 q26 12 52 -6" fill="none" stroke="#FFF3B8" stroke-width="1.6" stroke-dasharray="1 3" stroke-linecap="round"/>
-        <path class="twinkle" d="M43 56 l3.5 7.2 8 1.2 -5.8 5.6 1.4 8 -7.1 -3.8 -7.1 3.8 1.4 -8 -5.8 -5.6 8 -1.2z" fill="#F5C343"/>
-      </g>
-      <!-- 선물 상자 -->
-      <g>
-        <rect x="168" y="152" width="28" height="26" rx="3" fill="#7A5BC0"/><rect x="179" y="152" width="6" height="26" fill="#F5C343"/>
-        <path d="M182 152 q-10 -10 -12 -2 q4 4 12 2 q10 -10 12 -2 q-4 4 -12 2z" fill="#F5C343"/>
-        <rect x="198" y="160" width="24" height="18" rx="3" fill="#F04C5A"/><rect x="207" y="160" width="5" height="18" fill="#FFFFFF"/>
-        <path d="M209.5 160 q-8 -8 -10 -1 q3 3 10 1 q8 -8 10 -1 q-3 3 -10 1z" fill="#FFFFFF"/>
-      </g>
-      <!-- 생쥐 왕: 금관을 쓴 친근한 생쥐 -->
-      <g transform="translate(156 0)">
-        <ellipse cx="0" cy="196" rx="12" ry="3" fill="#9C6B3E" opacity=".45"/>
-        <path d="M8 188 q14 2 10 -10 q-2 -6 4 -8" fill="none" stroke="#F2A1B3" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M-10 166 q-6 16 -2 28 h24 q4 -12 -2 -28z" fill="#C8323F"/>
-        <ellipse cx="0" cy="178" rx="9.5" ry="14" fill="#A9A9BA"/>
-        <ellipse cx="0" cy="182" rx="5.5" ry="8" fill="#DCDCE6"/>
-        <ellipse cx="-5" cy="193" rx="4" ry="2.4" fill="#F2A1B3"/><ellipse cx="5" cy="193" rx="4" ry="2.4" fill="#F2A1B3"/>
-        <circle cx="-9" cy="147" r="6.5" fill="#A9A9BA"/><circle cx="9" cy="147" r="6.5" fill="#A9A9BA"/>
-        <circle cx="-9" cy="147" r="3.8" fill="#F7B8C6"/><circle cx="9" cy="147" r="3.8" fill="#F7B8C6"/>
-        <circle cx="0" cy="157" r="10" fill="#A9A9BA"/>
-        <path d="M-7 147 l2 -8 3 5 2 -7 2 7 3 -5 2 8z" fill="#F5C343" stroke="#E2A93A" stroke-width=".8"/>
-        <circle cx="-3.6" cy="155" r="1.7" fill="#2B2430"/><circle cx="3.6" cy="155" r="1.7" fill="#2B2430"/>
-        <circle cx="0" cy="160" r="1.9" fill="#F28AA0"/>
-        <path d="M-2.5 162.5 q2.5 2.5 5 0" fill="none" stroke="#2B2430" stroke-width="1" stroke-linecap="round"/>
-        <path d="M-3 160 h-8 M-3 161.5 l-7 2.5 M3 160 h8 M3 161.5 l7 2.5" stroke="#6E6E80" stroke-width=".7" stroke-linecap="round"/>
-      </g>
-      <!-- 사탕 요정: 날개와 요술봉, 둥실둥실 -->
-      <g transform="translate(184 90)">
+      <g clip-path="url(#frame)">
+        <rect x="4" y="4" width="232" height="212" fill="url(#dawn)"/>
+        <!-- 떠오르는 해와 햇살 -->
+        <g class="win" stroke="#FFF3B8" stroke-width="6" stroke-linecap="round" opacity=".8">
+          <path d="M120 76 V62 M75 92 L64 82 M165 92 L176 82 M54 128 L38 124 M186 128 L202 124"/>
+        </g>
+        <circle cx="120" cy="146" r="60" fill="url(#sunG)"/>
+        <!-- 구름 -->
+        <g fill="#FFFFFF" opacity=".85"><path d="M12 132 q2 -10 12 -8 q6 -10 16 -3 q12 -2 11 11z"/><path d="M190 142 q2 -9 11 -7 q6 -9 15 -3 q11 -1 10 10z"/></g>
+        <!-- 언덕 -->
+        <path d="M0 176 Q60 146 124 170 T240 160 V220 H0z" fill="#8FD19A"/>
+        <path d="M0 190 Q70 168 140 184 T240 178 V220 H0z" fill="#6DBE84"/>
+        <g fill="#FFFFFF"><circle cx="24" cy="184" r="2.4"/><circle cx="58" cy="178" r="2"/><circle cx="222" cy="176" r="2.4"/><circle cx="148" cy="178" r="1.8"/></g>
+        <g fill="#FFD54F"><circle cx="24" cy="184" r="1"/><circle cx="222" cy="176" r="1"/></g>
+        <!-- 폭죽 -->
+        <g class="twinkle" stroke-width="2.6" stroke-linecap="round"><path d="M34 62 v-11 M34 74 v11 M28 68 h-11 M40 68 h11" stroke="#FFF3B8"/><path d="M29.500 63.500 l-7 -7 M38.500 63.500 l7 -7 M29.500 72.500 l-7 7 M38.500 72.500 l7 7" stroke="#FF6F91"/></g>
+        <g class="twinkle t2" stroke-width="2.6" stroke-linecap="round"><path d="M206 66 v-11 M206 78 v11 M200 72 h-11 M212 72 h11" stroke="#FFFFFF"/><path d="M201.500 67.500 l-7 -7 M210.500 67.500 l7 -7 M201.500 76.500 l-7 7 M210.500 76.500 l7 7" stroke="#6C5CE0"/></g>
+        <g class="twinkle t3" fill="#FFFFFF"><path d="M60 100 l1.800 4.400 4.400 1.800 -4.400 1.800 -1.800 4.400 -1.800 -4.400 -4.400 -1.800 4.400 -1.800z"/><path d="M182 104 l1.600 4 4 1.600 -4 1.600 -1.600 4 -1.600 -4 -4 -1.600 4 -1.600z"/></g>
+        <!-- 2027 풍선 -->
         <g class="fly">
-          <ellipse cx="-12" cy="-4" rx="9" ry="16" transform="rotate(-28 -12 -4)" fill="#E3F3FF" opacity=".9" stroke="#9FD0F5" stroke-width="1.2"/>
-          <ellipse cx="12" cy="-4" rx="9" ry="16" transform="rotate(28 12 -4)" fill="#E3F3FF" opacity=".9" stroke="#9FD0F5" stroke-width="1.2"/>
-          <path d="M-3 14 L-6 38 M3 14 L8 36" stroke="#FFE1CF" stroke-width="3.2" stroke-linecap="round"/>
-          <ellipse cx="-6.5" cy="39.5" rx="3.2" ry="2" fill="#E58BC8"/><ellipse cx="8.5" cy="37.5" rx="3.2" ry="2" fill="#E58BC8"/>
-          <ellipse cx="0" cy="13" rx="20" ry="6.5" fill="#F7B6D9"/>
-          <ellipse cx="0" cy="10" rx="15" ry="5" fill="#E58BC8"/>
-          <path d="M-6 -8 h12 l2.5 18 h-17z" fill="#C66BC0"/>
-          <g fill="#FFFFFF"><circle cx="-2" cy="-2" r="1"/><circle cx="2.5" cy="3" r="1"/><circle cx="-1" cy="7" r="1"/></g>
-          <path d="M-6 -5 L-15 -19 M6 -5 L16 3" stroke="#FFE1CF" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-15 -19 L-23 -34" stroke="#F5C343" stroke-width="2" stroke-linecap="round"/>
-          <path class="twinkle" d="M-24 -44 l2.4 4.9 5.4 .8 -3.9 3.8 .9 5.4 -4.8 -2.5 -4.8 2.5 .9 -5.4 -3.9 -3.8 5.4 -.8z" fill="#F5C343"/>
-          <circle cx="0" cy="-27" r="4.5" fill="#7A4A2E"/>
-          <circle cx="0" cy="-17" r="8.5" fill="#FFE1CF"/>
-          <path d="M-8.5 -18 q1 -9 8.5 -9 q7.5 0 8.5 9 q-4 -4 -8.5 -4 q-4.5 0 -8.5 4z" fill="#7A4A2E"/>
-          <path d="M-5 -25 l2 -4 3 3 3 -3 2 4z" fill="#F5C343"/>
-          <circle cx="-3" cy="-16" r="1.4" fill="#2B2430"/><circle cx="3" cy="-16" r="1.4" fill="#2B2430"/>
-          <ellipse cx="-5.5" cy="-12.5" rx="2" ry="1.3" fill="#F7A8B4"/><ellipse cx="5.5" cy="-12.5" rx="2" ry="1.3" fill="#F7A8B4"/>
-          <path d="M-2.5 -12 q2.5 2.5 5 0" fill="none" stroke="#B3404A" stroke-width="1.2" stroke-linecap="round"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="1.200" opacity=".9"><path d="M66 48 Q70 60 66 68 M102 42 Q99 50 102 57 M138 42 Q141 50 138 57 M174 48 Q170 60 174 68"/></g>
+          <ellipse cx="66" cy="32" rx="16.500" ry="18" fill="#FF5C7F"/><ellipse cx="102" cy="26" rx="16.500" ry="18" fill="#FFB52E"/><ellipse cx="138" cy="26" rx="16.500" ry="18" fill="#3FB68B"/><ellipse cx="174" cy="32" rx="16.500" ry="18" fill="#5B8DEF"/>
+          <g fill="#FFFFFF" opacity=".45"><ellipse cx="59.500" cy="23" rx="3" ry="5" transform="rotate(28 59.500 23)"/><ellipse cx="95.500" cy="17" rx="3" ry="5" transform="rotate(28 95.500 17)"/><ellipse cx="131.500" cy="17" rx="3" ry="5" transform="rotate(28 131.500 17)"/><ellipse cx="167.500" cy="23" rx="3" ry="5" transform="rotate(28 167.500 23)"/></g>
+          <g font-family="Jua, sans-serif" font-size="24" fill="#FFFFFF" text-anchor="middle"><text x="66" y="41">2</text><text x="102" y="35">0</text><text x="138" y="35">2</text><text x="174" y="41">7</text></g>
         </g>
-      </g>
-      <!-- 클라라: 리본을 단 여자아이, 손을 흔들며 인사 -->
-      <g class="bob">
-        <ellipse cx="115" cy="197" rx="24" ry="4" fill="#9C6B3E" opacity=".45"/>
-        <path d="M97 88 q0 -24 18 -24 q18 0 18 24 l4 30 q-6 6 -12 2 l-2 -14 h-16 l-2 14 q-6 4 -12 -2z" fill="#7A4A2E"/>
-        <rect x="107" y="176" width="5" height="15" rx="2" fill="#FFE1CF"/><rect x="118" y="176" width="5" height="15" rx="2" fill="#FFE1CF"/>
-        <ellipse cx="109" cy="192" rx="5.5" ry="3.2" fill="#F06B8B"/><ellipse cx="121" cy="192" rx="5.5" ry="3.2" fill="#F06B8B"/>
-        <rect x="111" y="102" width="8" height="12" fill="#FFE1CF"/>
-        <path d="M101 112 Q115 106 129 112 L144 178 Q137 184 130 178 Q122 184 115 178 Q108 184 100 178 Q93 184 86 178 Z" fill="#FFFFFF" stroke="#F3C6D3" stroke-width="1.5"/>
-        <g fill="#F7B6CC"><circle cx="105" cy="150" r="1.8"/><circle cx="118" cy="160" r="1.8"/><circle cx="131" cy="148" r="1.8"/><circle cx="96" cy="168" r="1.8"/><circle cx="136" cy="168" r="1.8"/><circle cx="114" cy="140" r="1.8"/></g>
-        <rect x="102" y="122" width="26" height="6" rx="2" fill="#F06B8B"/>
-        <path d="M115 125 l-8 -5 v10z M115 125 l8 -5 v10z" fill="#F06B8B"/><circle cx="115" cy="125" r="2.6" fill="#D2394B"/>
-        <path d="M102 116 L92 141" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><path d="M102 116 L92 141" stroke="#F3C6D3" stroke-width="9" stroke-linecap="round" opacity=".35"/>
-        <circle cx="91" cy="145" r="4.5" fill="#FFE1CF"/>
-        <g class="wave">
-          <path d="M128 116 L146 96" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="148" cy="93" r="4.8" fill="#FFE1CF"/>
+        <!-- 아기 양: 빨간 복주머니를 멘 흰 양(2027년 붉은 양띠 해. 붉은 양은 무서워 보인다고 해서 흰 양으로, 2026-12-28 연구자) -->
+        <g transform="translate(174 154)">
+          <ellipse cx="0" cy="34" rx="22" ry="3.500" fill="#3E8F5C" opacity=".4"/>
+          <g stroke="#6B5160" stroke-width="5" stroke-linecap="round"><path d="M-9 22 V32 M9 22 V32"/></g>
+          <g fill="#FFFFFF" stroke="#EBD9E2" stroke-width="1.200"><circle cx="-14" cy="10" r="9"/><circle cx="14" cy="10" r="9"/><circle cx="-9" cy="20" r="9"/><circle cx="9" cy="20" r="9"/><circle cx="0" cy="4" r="11"/></g>
+          <ellipse cx="0" cy="13" rx="15" ry="12" fill="#FFFFFF"/>
+          <ellipse cx="-15" cy="-11" rx="7" ry="3.800" transform="rotate(-18 -15 -11)" fill="#F6CDB9"/><ellipse cx="15" cy="-11" rx="7" ry="3.800" transform="rotate(18 15 -11)" fill="#F6CDB9"/>
+          <ellipse cx="0" cy="-9" rx="12" ry="12.500" fill="#FFE7DA"/>
+          <g fill="#FFFFFF" stroke="#EBD9E2" stroke-width="1"><circle cx="-8" cy="-19" r="5.500"/><circle cx="8" cy="-19" r="5.500"/><circle cx="0" cy="-22" r="6.500"/></g>
+          <circle cx="-4.500" cy="-9" r="1.900" fill="#2B2430"/><circle cx="4.500" cy="-9" r="1.900" fill="#2B2430"/><circle cx="-3.900" cy="-9.700" r=".7" fill="#FFFFFF"/><circle cx="5.100" cy="-9.700" r=".7" fill="#FFFFFF"/>
+          <ellipse cx="-8" cy="-4.500" rx="2.500" ry="1.600" fill="#F7A8B4"/><ellipse cx="8" cy="-4.500" rx="2.500" ry="1.600" fill="#F7A8B4"/>
+          <path d="M-3 -4 q3 3.200 6 0" fill="none" stroke="#B3404A" stroke-width="1.400" stroke-linecap="round"/>
+          <path d="M-11 2 Q0 10 11 2" fill="none" stroke="#F5C343" stroke-width="2"/>
+          <path d="M-5 9 h10 q6 8 2 13 q-7 4 -14 0 q-4 -5 2 -13z" fill="#E0425F"/><path d="M-6 9 q6 3 12 0" fill="none" stroke="#F5C343" stroke-width="2.200" stroke-linecap="round"/><circle cx="0" cy="16.500" r="2.600" fill="#F5C343"/>
         </g>
-        <circle cx="115" cy="90" r="16" fill="#FFE1CF"/>
-        <path d="M99 87 q4 -17 16 -17 q12 0 16 17 q-8 -7 -16 -7 q-8 0 -16 7z" fill="#7A4A2E"/>
-        <path d="M100 72 l-9 -6 v12z M100 72 l9 -6 v12z" fill="#F06B8B"/><circle cx="100" cy="72" r="3" fill="#D2394B"/>
-        <circle cx="109.5" cy="91" r="2.5" fill="#2B2430"/><circle cx="120.5" cy="91" r="2.5" fill="#2B2430"/>
-        <circle cx="110.4" cy="90" r=".9" fill="#FFFFFF"/><circle cx="121.4" cy="90" r=".9" fill="#FFFFFF"/>
-        <ellipse cx="104" cy="97" rx="3.6" ry="2.3" fill="#F7A8B4"/><ellipse cx="126" cy="97" rx="3.6" ry="2.3" fill="#F7A8B4"/>
-        <path d="M110 98 q5 5 10 0" fill="none" stroke="#B3404A" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 한복 입은 여자아이: 손을 흔들며 인사 -->
+        <g transform="translate(-13 -3)"><g class="bob">
+          <ellipse cx="115" cy="193" rx="30" ry="4" fill="#3E8F5C" opacity=".4"/>
+          <ellipse cx="107" cy="190" rx="6" ry="3.400" fill="#FFFFFF" stroke="#E0425F" stroke-width="1.200"/><ellipse cx="123" cy="190" rx="6" ry="3.400" fill="#FFFFFF" stroke="#E0425F" stroke-width="1.200"/>
+          <g fill="#5A3626"><path d="M99 82 Q82 78 80 96 Q79 110 86 119 Q88 108 94 103 Q101 96 101 86z"/><path d="M131 82 Q148 78 150 96 Q151 110 144 119 Q142 108 136 103 Q129 96 129 86z"/></g>
+          <path d="M101 126 Q115 120 129 126 Q146 156 148 184 Q115 195 82 184 Q84 156 101 126z" fill="#8468DB"/>
+          <path d="M104 134 Q96 160 95 186 M115 132 V189 M126 134 Q134 160 135 186" fill="none" stroke="#6A4FC2" stroke-width="1.400"/>
+          <path d="M83 178 Q115 189 147 178 L148 184 Q115 195 82 184z" fill="#FFD54F"/>
+          <path d="M100 112 Q115 103 130 112 L131 131 Q115 137 99 131z" fill="#FFF0A8" stroke="#F2D26B" stroke-width="1"/>
+          <path d="M108 105 L117 121 M122 105 L113 121" stroke="#FFFFFF" stroke-width="3.600" stroke-linecap="round"/>
+          <path d="M115 121 q-9 -3 -9 4 q5 2 9 -4 q8 -3 8 3 q-5 2 -8 -3 l-3 20 M115 121 l4 17" fill="#E0425F" stroke="#E0425F" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M103 116 L90 138" stroke="#FFF0A8" stroke-width="10" stroke-linecap="round"/><path d="M93 133 L89 140" stroke="#3FB68B" stroke-width="10"/><circle cx="87" cy="144" r="4.500" fill="#FFE1CF"/>
+          <g class="wave"><path d="M127 116 L150 101" stroke="#FFF0A8" stroke-width="10" stroke-linecap="round"/><path d="M147 103 L153 99" stroke="#3FB68B" stroke-width="10"/><circle cx="157" cy="95.500" r="4.800" fill="#FFE1CF"/></g>
+          <circle cx="115" cy="89" r="17" fill="#FFE1CF"/>
+          <path d="M97.500 91 q-1 -22 17.500 -22 q18.500 0 17.500 22 q-3 -12 -17.500 -15 q-14.500 3 -17.500 15z" fill="#5A3626"/><path d="M115 69 V77" stroke="#FFE1CF" stroke-width="1"/>
+          <g fill="#F0567A"><path d="M98 81 l-9 -7 q-2 7 0 12z M98 81 l5 -9 q5 5 5 9z"/><path d="M132 81 l9 -7 q2 7 0 12z M132 81 l-5 -9 q-5 5 -5 9z"/></g><circle cx="98" cy="81" r="2.800" fill="#FFD54F"/><circle cx="132" cy="81" r="2.800" fill="#FFD54F"/>
+          <circle cx="109" cy="90" r="2.500" fill="#2B2430"/><circle cx="121" cy="90" r="2.500" fill="#2B2430"/><circle cx="109.900" cy="89" r=".9" fill="#FFFFFF"/><circle cx="121.900" cy="89" r=".9" fill="#FFFFFF"/>
+          <ellipse cx="104" cy="96" rx="3.600" ry="2.300" fill="#F7A8B4"/><ellipse cx="126" cy="96" rx="3.600" ry="2.300" fill="#F7A8B4"/>
+          <path d="M110 97 q5 5 10 0" fill="none" stroke="#B3404A" stroke-width="1.800" stroke-linecap="round"/>
+        </g></g>
+        <!-- 리본 띠 -->
+        <path d="M22 194 L10 199 L22 206z M218 194 L230 199 L218 206z" fill="#B92F4C"/>
+        <path d="M20 192 Q120 204 220 192 V209 Q120 221 20 209z" fill="#E0425F"/>
+        <path id="nyArc" d="M24 206 Q120 217.500 216 206" fill="none"/>
+        <text font-family="Jua, sans-serif" font-size="14.500" fill="#FFFFFF" letter-spacing="1.500"><textPath href="#nyArc" startOffset="50%" text-anchor="middle">HAPPY NEW YEAR</textPath></text>
       </g>
-      <!-- 빨간 커튼 -->
-      <path d="M4 30 Q4 4 30 4 H210 Q236 4 236 30 V34 Q206 50 180 30 Q150 50 120 30 Q90 50 60 30 Q34 50 4 34z" fill="url(#curtain)"/>
-      <path d="M4 34 Q34 50 60 30 Q90 50 120 30 Q150 50 180 30 Q206 50 236 34" fill="none" stroke="#F5C343" stroke-width="3"/>
-      <g fill="#F5C343"><circle cx="60" cy="31" r="3"/><circle cx="120" cy="31" r="3"/><circle cx="180" cy="31" r="3"/></g>
-      <path d="M4 30 V190 Q16 120 30 40 Q22 36 4 30z" fill="#B5263A"/>
-      <path d="M236 30 V190 Q224 120 210 40 Q218 36 236 30z" fill="#B5263A"/>
-      <path d="M12 44 Q14 110 8 170 M228 44 Q226 110 232 170" fill="none" stroke="#8E1A2B" stroke-width="2"/>
     </svg>
     <h1><span class="nw">안녕, 지호야!</span> <span class="nw">반가워!</span></h1>
     <p class="date" id="today"></p>
@@ -503,22 +466,22 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
   document.getElementById("today").innerHTML =
     `오늘은 <span class="nw">${d.getFullYear()}년</span> <span class="nw">${d.getMonth() + 1}월 ${d.getDate()}일</span> <span class="nw">${w}요일</span>`;
 
-  // 크리스마스: 12월 25일까지 남은 날 (12월 26일부터는 숨김)
+  // 새해: 12월에는 새해까지 남은 날, 1월에는 새해 인사 (2월부터 숨김)
   (function () {
-    const x = document.getElementById("xmas"), m = d.getMonth() + 1, day = d.getDate();
-    const left = Math.round((new Date(d.getFullYear(), 11, 25) - new Date(d.getFullYear(), d.getMonth(), day)) / 864e5);
-    if (left === 0) x.innerHTML = "🎄 메리 크리스마스, 지호야! ⭐";
-    else if (left > 0 && left <= 40) x.innerHTML = `🎄 크리스마스까지 <b>${left}</b>일!`;
+    const x = document.getElementById("xmas"), m = d.getMonth() + 1, y = d.getFullYear();
+    const left = Math.round((new Date(y + 1, 0, 1) - new Date(y, m - 1, d.getDate())) / 864e5);
+    if (m === 1) x.innerHTML = `🎉 <span class="nw">Happy New Year!</span> <span class="nw">${y === 2027 ? "붉은 양의 해" : y + "년도 신나게"}!</span>`;
+    else if (m === 12) x.innerHTML = `🎉 ${y === 2026 ? "붉은 양의 해" : "새해"}까지 <b>${left}</b>일!`;
     else return;
     x.hidden = false;
   })();
-  // 내리는 눈 (움직임 줄이기 설정이면 CSS에서 숨김)
+  // 흩날리는 색종이 (움직임 줄이기 설정이면 CSS에서 숨김)
   (function () {
-    const box = document.getElementById("snow"), F = ["❄", "❅", "•", "❆"];
+    const box = document.getElementById("snow"), F = ["●", "■", "★", "▲"], C = ["#FFFFFF", "#FFF08A", "#FF6F91", "#7CD6B4", "#A99BF5", "#7FB8FF"];
     let h = "";
     for (let k = 0; k < 22; k++) {
-      const size = 10 + Math.random() * 14, dur = 9 + Math.random() * 9;
-      h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${size.toFixed(0)}px;opacity:${(.5 + Math.random() * .5).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s">${F[k % F.length]}</i>`;
+      const size = 9 + Math.random() * 10, dur = 10 + Math.random() * 9;
+      h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;color:${C[k % C.length]};font-size:${size.toFixed(0)}px;opacity:${(.6 + Math.random() * .4).toFixed(2)};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s">${F[k % F.length]}</i>`;
     }
     box.innerHTML = h;
   })();
@@ -564,7 +527,7 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
       const party = () => {
         const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
         const layer = document.createElement("div"); layer.className = "party"; document.body.appendChild(layer);
-        const COLORS = ["#E0313F", "#2E8B57", "#F2C14E", "#FFFFFF", "#F48BAE", "#3FA66B"]; // 크리스마스 빨강·초록·금색·흰색
+        const COLORS = ["#FF6F91", "#FFB52E", "#FFF08A", "#FFFFFF", "#7CD6B4", "#A99BF5"]; // 새해 색종이
         const HEART_P = "M20 35 C8 26 3 19 3 12.5 C3 7.5 7 4 11.5 4 C15 4 18 6 20 9 C22 6 25 4 28.5 4 C33 4 37 7.5 37 12.5 C37 19 32 26 20 35z";
         const STAR_P = "M20 2 L25 14 L38 15 L28 24 L31 37 L20 30 L9 37 L12 24 L2 15 L15 14z";
         // 칭찬 멘트 (폭죽과 함께 화면 가운데)
@@ -603,14 +566,14 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
         // 1) 터지는 폭죽: 고른 한 종류 (2026-12-07부터 축하할 때마다 종류가 바뀜)
         const BOW_P = "M20 20 C14 12 4 8 3 14 C2 20 4 28 9 27 C13 26 17 23 20 20z M20 20 C26 12 36 8 37 14 C38 20 36 28 31 27 C27 26 23 23 20 20z M17 18 h6 v5 h-6z M18 23 L13 36 L17 34 L20 37 L19 23z M22 23 L27 36 L23 34 L20 37 L21 23z";
         const SHAPES = [HEART_P, STAR_P, BOW_P];
-        const EMO = ["🎄", "🎁", "⛄", "🔔", "❄️", "⭐", "🦌", "🧦", "🎅", "🍪", "🤶", "🎀", "✨", "🕯️"];
-        const HAT_SVG = '<path d="M6 30 Q9 6 31 5 Q25 16 34 30z" fill="#D62F3F"/><rect x="3" y="28" width="34" height="8" rx="4" fill="#FFFFFF" stroke="#E7D7DA" stroke-width="1.5"/><circle cx="32" cy="6" r="5" fill="#FFFFFF" stroke="#E7D7DA" stroke-width="1.5"/>', CANE_SVG = '<path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="rgba(150,30,45,.35)" stroke-width="9" stroke-linecap="round"/><path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M25 37 V14 A8 8 0 0 0 9 14 V18" fill="none" stroke="#E0313F" stroke-width="7" stroke-dasharray="4 5"/>';
-        const KINDS = ["hat", "cane", "🎄", "🎁", "⛄", "⭐", "❄️", "🦌", "🔔", "🍪", "🧦", "🎅"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
-        let ki = 0; try { ki = (Number(localStorage.getItem("xmas-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("xmas-fall-kind-v1", ki); } catch (e) {}
+        const POUCH_SVG = '<path d="M13 13 Q4 24 8 33 Q20 39 32 33 Q36 24 27 13z" fill="#E0425F"/><path d="M12 12 L9 4 Q14 8 20 4 Q26 8 31 4 L28 12z" fill="#F0708A"/><path d="M11 13 Q20 17 29 13" fill="none" stroke="#F5C343" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="25" r="5" fill="#F5C343"/>'; // 복주머니
+        const LAMB_SVG = '<g stroke="#6B5160" stroke-width="3" stroke-linecap="round"><path d="M14 32 V37 M26 32 V37"/></g><g fill="#FFFFFF" stroke="#E3BFD0" stroke-width="1.500"><circle cx="11" cy="26" r="7"/><circle cx="29" cy="26" r="7"/><circle cx="20" cy="27" r="9"/><circle cx="13" cy="9" r="5"/><circle cx="27" cy="9" r="5"/><circle cx="20" cy="7" r="6"/></g><ellipse cx="20" cy="25" rx="13" ry="7" fill="#FFFFFF"/><ellipse cx="8" cy="15" rx="4.5" ry="2.600" fill="#F6CDB9"/><ellipse cx="32" cy="15" rx="4.5" ry="2.600" fill="#F6CDB9"/><ellipse cx="20" cy="17" rx="8.500" ry="8.500" fill="#FFE7DA"/><circle cx="16.800" cy="16.500" r="1.500" fill="#2B2430"/><circle cx="23.200" cy="16.500" r="1.500" fill="#2B2430"/><path d="M18 20.500 q2 2 4 0" fill="none" stroke="#B3404A" stroke-width="1.200" stroke-linecap="round"/>'; // 아기 양
+        const KINDS = ["lamb", "🎉", "pouch", "🎈", "⭐", "🌅", "🎊", "🍀", "🎁", "🔔", "🌟", "🍊"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
+        let ki = 0; try { ki = (Number(localStorage.getItem("newyear-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("newyear-fall-kind-v1", ki); } catch (e) {}
         const KIND = KINDS[ki];
         const mk = size => { // 고른 종류 하나 만들기
           let el;
-          if (KIND === "hat" || KIND === "cane") { el = document.createElementNS(SVGNS, "svg"); el.setAttribute("viewBox", "0 0 40 40"); el.setAttribute("width", size); el.setAttribute("height", size); el.innerHTML = KIND === "hat" ? HAT_SVG : CANE_SVG; }
+          if (KIND === "pouch" || KIND === "lamb") { el = document.createElementNS(SVGNS, "svg"); el.setAttribute("viewBox", "0 0 40 40"); el.setAttribute("width", size); el.setAttribute("height", size); el.innerHTML = KIND === "lamb" ? LAMB_SVG : POUCH_SVG; }
           else { el = document.createElement("span"); el.className = "emo"; el.textContent = KIND; el.style.fontSize = size * .85 + "px"; }
           return el;
         };
@@ -818,7 +781,7 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
   })();
   // 퀴즈에서 '뒤로'로 돌아왔을 때 예전 화면이 남아 있으면 새로 읽기(오늘의 공부·스탬프가 바로 보이게)
   addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-  show("math-study-days-v3", "p-math"); // 수학 공부: 6단원 규칙 찾기 하루 15문제 (2026-12-16)
+  show("math-study-days-v4", "p-math"); // 수학 공부: 3-1 1단원 덧셈과 뺄셈 하루 15문제 (2026-12-28)
   show("gugudan-quiz-days-v4", "p-gugu"); // 구구단 4단계 (2026-12-16)
   show("hangul-quiz-days-v3", "p-kor"); // 맞춤법 3단계: 문제 은행 (2026-12-07)
   // 한자 카드: 4A(50장)·5A(49장) 중 다 본 섹션과 '알아요' 글자 수

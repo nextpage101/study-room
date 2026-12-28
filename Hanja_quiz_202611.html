@@ -565,27 +565,27 @@ window.addEventListener("online", sheetFlush);
 setTimeout(sheetFlush, 1500);
 
 function confetti() {
-  // 크리스마스 축하: 산타 모자·지팡이 사탕·크리스마스 그림 중 한 종류가 흔들흔들 떨어진다 (2026-12-04, 2026-12-07 한 종류씩 돌아가며)
+  // 새해 축하: 아기 양·복주머니·새해 그림 중 한 종류가 흔들흔들 떨어진다 (2026-12-28 크리스마스 그림에서 바꿈)
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("confetti"), ctx = cv.getContext("2d"); cv.hidden = false;
   const W = cv.width = innerWidth, H = cv.height = innerHeight;
-  const KINDS = ["hat", "cane", "🎄", "🎁", "⛄", "⭐", "❄️", "🦌", "🔔", "🍪", "🧦", "🎅"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
-  let ki = 0; try { ki = (Number(localStorage.getItem("xmas-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("xmas-fall-kind-v1", ki); } catch (e) {}
+  const KINDS = ["lamb", "🎉", "pouch", "🎈", "⭐", "🌅", "🎊", "🍀", "🎁", "🔔", "🌟", "🍊"]; // 한 번에 한 종류만, 축하할 때마다 다음 종류로
+  let ki = 0; try { ki = (Number(localStorage.getItem("newyear-fall-kind-v1") || -1) + 1) % KINDS.length; if (isNaN(ki)) ki = 0; localStorage.setItem("newyear-fall-kind-v1", ki); } catch (e) {}
   const KIND = KINDS[ki];
   const ps = Array.from({length: 66}, (_, i) => ({x: Math.random() * W, y: -40 - Math.random() * H * .5, vx: (Math.random() - .5) * 1.2, vy: 2.2 + Math.random() * 2.6,
-    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: KIND === "hat" ? 0 : KIND === "cane" ? 1 : 2, e: KIND, s: 28 + Math.random() * 20}));
-  const hat = () => {
-    ctx.fillStyle = "#D62F3F"; ctx.beginPath(); ctx.moveTo(-14, 9); ctx.quadraticCurveTo(-11, -14, 11, -15); ctx.quadraticCurveTo(5, -4, 14, 9); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#E7D7DA"; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(-17, 7); ctx.lineTo(17, 7); ctx.arcTo(19, 7, 19, 11, 4); ctx.arcTo(19, 15, 15, 15, 4); ctx.lineTo(-15, 15); ctx.arcTo(-19, 15, -19, 11, 4); ctx.arcTo(-19, 7, -15, 7, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(12, -15, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    a: (Math.random() - .5) * 1.2, va: (Math.random() - .5) * .05, sw: Math.random() * 6.3, k: KIND === "lamb" ? 0 : KIND === "pouch" ? 1 : 2, e: KIND, s: 28 + Math.random() * 20}));
+  const pouch = () => {
+    ctx.fillStyle = "#E0425F"; ctx.beginPath(); ctx.moveTo(-7, -7); ctx.quadraticCurveTo(-16, 4, -12, 13); ctx.quadraticCurveTo(0, 19, 12, 13); ctx.quadraticCurveTo(16, 4, 7, -7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#F0708A"; ctx.beginPath(); ctx.moveTo(-8, -8); ctx.lineTo(-11, -16); ctx.quadraticCurveTo(-6, -12, 0, -16); ctx.quadraticCurveTo(6, -12, 11, -16); ctx.lineTo(8, -8); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#F5C343"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-9, -7); ctx.quadraticCurveTo(0, -3, 9, -7); ctx.stroke();
+    ctx.fillStyle = "#F5C343"; ctx.beginPath(); ctx.arc(0, 5, 5, 0, Math.PI * 2); ctx.fill();
   };
-  const cane = () => {
-    const path = () => { ctx.beginPath(); ctx.moveTo(5, 17); ctx.lineTo(5, -6); ctx.arc(-3, -6, 8, 0, Math.PI, true); ctx.lineTo(-11, -1); };
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    path(); ctx.strokeStyle = "rgba(150, 30, 45, .35)"; ctx.lineWidth = 9; ctx.stroke();
-    path(); ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 7; ctx.stroke();
-    path(); ctx.setLineDash([4, 5]); ctx.strokeStyle = "#E0313F"; ctx.stroke(); ctx.setLineDash([]);
+  const lamb = () => { // 아기 양
+    const o = (x, y, rx, ry, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); };
+    ctx.strokeStyle = "#6B5160"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-6, 12); ctx.lineTo(-6, 17); ctx.moveTo(6, 12); ctx.lineTo(6, 17); ctx.stroke();
+    const W5 = [[-9, 6, 7], [9, 6, 7], [0, 7, 9], [-7, -11, 5], [7, -11, 5], [0, -13, 6]]; W5.forEach(([x, y, r]) => o(x, y, r + 1.5, r + 1.5, "#E3BFD0")); W5.forEach(([x, y, r]) => o(x, y, r, r, "#FFFFFF"));
+    o(-12, -5, 4.5, 2.6, "#F6CDB9"); o(12, -5, 4.5, 2.6, "#F6CDB9"); o(0, -3, 8.5, 8.5, "#FFE7DA"); o(-3.2, -3.5, 1.5, 1.5, "#2B2430"); o(3.2, -3.5, 1.5, 1.5, "#2B2430");
+    ctx.strokeStyle = "#B3404A"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, -.5, 2, .3, Math.PI - .3); ctx.stroke();
   };
   const start = performance.now();
   (function frame(t) {
@@ -594,7 +594,7 @@ function confetti() {
       p.sw += .03; p.x += p.vx + Math.sin(p.sw) * .7; p.y += p.vy; p.a += p.va;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
       if (p.k === 2) { ctx.font = `${p.s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.e, 0, 0); }
-      else { ctx.scale(p.s / 36, p.s / 36); p.k === 0 ? hat() : cane(); }
+      else { ctx.scale(p.s / 36, p.s / 36); p.k === 0 ? lamb() : pouch(); }
       ctx.restore();
     });
     if (t - start < 5500) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.hidden = true; }
