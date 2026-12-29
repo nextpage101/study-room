@@ -203,12 +203,55 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 .pop { word-break: keep-all; overflow-wrap: anywhere; }
 /* 한 번만 고르기 (2026-12-29) */
 .held { display: none !important; }
-.holdbox { background: var(--sun-soft); border-radius: 16px; padding: 18px 16px; text-align: center; font-family: var(--display); font-size: 22px; color: var(--accent); word-break: keep-all; }
-.holdbox .hb { height: 10px; background: #FFFFFF; border-radius: 99px; overflow: hidden; margin-top: 12px; }
-.holdbox .hb i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .12s linear; }
+.holdbox { padding: 14px 8px; text-align: center; font-size: 17px; color: var(--muted); word-break: keep-all; } /* 2026-12-29 연구자: 차오르는 막대에 시선이 팔려서 뺌. 움직이는 것 없이 글 한 줄만 */
 .hintbox { background: #FFF7DC; border: 3px solid #F3DC9A; border-radius: 16px; padding: 12px 16px; font-size: 20px; line-height: 1.55; word-break: keep-all; }
 .opt.sel { border-color: var(--accent); background: var(--sun-soft); box-shadow: 0 0 0 3px var(--accent); }
+/* 시작 경고판: 분홍 칭찬 창과 일부러 다르게 */
+.onebg { position: fixed; inset: 0; z-index: 60; background: rgba(20, 20, 20, .88); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.onewarn { width: 100%; max-width: 620px; border-radius: 14px; padding: 16px; background: repeating-linear-gradient(-45deg, #1E1E1E 0 18px, #FFC400 18px 36px); }
+.onewarn > div { background: #FFD84A; border-radius: 6px; padding: 22px 16px 18px; text-align: center; color: #1E1E1E; word-break: keep-all; font-family: var(--display); }
+.onewarn .hand { font-size: 60px; line-height: 1; }
+.onewarn strong { display: block; font-weight: 400; font-size: clamp(38px, 11.5vw, 72px); line-height: 1.2; margin: 8px 0 12px; }
+.onewarn strong em { font-style: normal; color: #C81E1E; }
+.onewarn p { margin: 0 0 18px; font-size: clamp(21px, 6vw, 38px); line-height: 1.5; }
+.onewarn button { width: 100%; min-height: 60px; border: 0; border-radius: 10px; background: #1E1E1E; color: #FFFFFF; font-family: var(--display); font-size: clamp(22px, 6.2vw, 38px); cursor: pointer; }
+.onewarn button:disabled { background: #B79A33; color: #1E1E1E; cursor: default; }
 #decide:disabled { opacity: .4; cursor: default; }
+/* 정답 풀이 그림 (2026-12-29) */
+.sv { font-family: var(--display); font-size: clamp(19px, 5.4vw, 38px); line-height: 1.3; color: var(--ink); background: #FFFFFF; border-radius: .8em; padding: .6em .5em; margin: 0 0 .6em; display: flex; flex-direction: column; align-items: center; gap: .6em; }
+.sv .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4em .5em; }
+.sv table.svc { width: auto; margin: 0; line-height: 1.25; border-collapse: separate; border-spacing: .12em 0; font-size: 1.2em; }
+.sv .svc td, .sv .svc th { border: 0; line-height: 1.25; width: 1.3em; min-width: 0; padding: .08em 0; text-align: center; vertical-align: middle; font-weight: 400; }
+.sv .svc td.op { width: 1em; }
+.sv .svc th { font-size: .55em; border-radius: .5em .5em 0 0; }
+.sv .p0 { background: #DCEAFB; } .sv .p1 { background: #DDF3E2; } .sv .p2 { background: #FFF0C2; }
+.sv .svc .up td { font-size: .62em; color: #D6336C; height: 1.4em; }
+.sv .svc .sum td { border-top: 3px solid var(--ink); color: var(--good); }
+.sv .svc s { color: #9A9A9A; text-decoration: line-through #D6336C 3px; }
+.sv .hl { display: inline-block; min-width: 1.2em; border-radius: .3em; box-shadow: 0 0 0 3px var(--good); background: #FFFFFF; color: var(--good); }
+.sv .stp { display: flex; flex-direction: column; gap: .25em; }
+.sv .stp div { border-radius: .5em; padding: .1em .45em; font-size: .9em; white-space: nowrap; }
+.sv .stp small { font-size: .75em; margin-right: .3em; }
+.sv b { font-weight: 400; color: var(--good); }
+.sv .bars { width: 100%; display: flex; flex-direction: column; gap: .25em; }
+.sv .svb { display: flex; text-align: center; white-space: nowrap; }
+.sv .svb span { box-sizing: border-box; padding: .15em 0; border-radius: .3em; min-width: 2.2em; }
+.sv .svb .gap { background: none; border: 2px dashed #9A9A9A; }
+.sv .ans { background: #FFFFFF !important; border: 3px solid var(--good) !important; color: var(--good); }
+.sv .line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3em; }
+.sv .chip { background: #EEF1F6; border-radius: .5em; padding: .15em .5em; text-align: center; }
+.sv .chip small { display: block; font-size: .6em; color: var(--muted); }
+.sv .chip.off { opacity: .4; } .sv .chip.ans { padding: .05em .5em; }
+.sv .dots { display: grid; gap: .16em; } .sv .dots i { width: .62em; height: .62em; border-radius: 50%; background: #5B8DEF; }
+.sv .dots.c2 i { background: #F08BB0; } .sv .dots i.x { background: #D9DCE3; } .sv .dots.ex i { background: #F2B632; }
+.sv .dw { display: flex; flex-direction: column; align-items: center; gap: .25em; }
+.sv .coin { display: inline-block; box-sizing: border-box; width: 2.5em; height: 2.5em; line-height: 2.5em; border-radius: 50%; text-align: center; font-size: .6em; } .sv .coin.ans { line-height: 2em; }
+.pop p.svend { margin-bottom: 14px; }
+.pop.hasv .pop-img { width: 84px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sv .s0, .sv .s1, .sv .s2 { animation: svin .4s both; } .sv .s0 { animation-delay: .5s; } .sv .s1 { animation-delay: 1.5s; } .sv .s2 { animation-delay: 2.5s; }
+  @keyframes svin { from { opacity: 0; } to { opacity: 1; } }
+}
 </style>
 </head>
 <body>
@@ -318,31 +361,31 @@ const B4 = () => Rn(2, 9); // 2026-12-18 난이도 조금 내림: 2~9단 고르�
 const L4 = {
   // 1 곱셈과 덧셈·뺄셈: 곱셈을 먼저!
   1: () => { const a = B4(), b = Rn(2, 9);
-    const e = Rn(2, 10), m = coin2() && a * b > e; return {q: "괄호 안을 먼저 계산해 보세요.", f: [{p: `(${a} × ${b}) ${m ? "−" : "+"} ${e} =`, a: m ? a * b - e : a * b + e}], hint: `먼저 ${a} × ${b}${josa2(a * b)} 구해 봐. 그다음 ${e}${josa2(e)} ${m ? "빼" : "더해"} 볼까?`}; },
+    const e = Rn(2, 10), m = coin2() && a * b > e; return {sol: {t: "dots", l: [[a, b, m ? {off: e} : {ex: e}]], cap: `${a * b} ${m ? "−" : "+"} ${e} = <b>${m ? a * b - e : a * b + e}</b>`}, q: "괄호 안을 먼저 계산해 보세요.", f: [{p: `(${a} × ${b}) ${m ? "−" : "+"} ${e} =`, a: m ? a * b - e : a * b + e}], hint: `먼저 ${a} × ${b}${josa2(a * b)} 구해 봐. 그다음 ${e}${josa2(e)} ${m ? "빼" : "더해"} 볼까?`}; },
   // 2 빈칸 채우기 도전: a × □ + c = n, a × □ − c = n, a × b = c × □
   2: k => { const a = B4(), b = Rn(2, 9), c = Rn(1, 5), t = k % 3;
-    if (t === 0) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `(${a} ×`, a: b, s: `) + ${c} = ${a * b + c}`}], hint: `먼저 ${a * b + c}에서 ${c}${josa2(c, "을", "를")} 빼 봐. 그 수는 ${a}단의 몇 번째일까?`};
-    if (t === 1) return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `= ${a * b}`}], hint: `${a}단을 외워 봐. ${a * b}${josa2(a * b, "이", "가")} 나오는 곳은 몇 번째일까?`};
-    const r = rowE(); return {q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${r.a} × ${r.b} = ${r.c} ×`, a: r.a * r.b / r.c}], hint: `${r.a} × ${r.b}의 값을 먼저 구해 봐. 그다음 ${r.c}단을 외우다가 그 수에서 멈추면, 몇 번 셌을까?`}; },
+    if (t === 0) return {sol: {t: "skip", a, n: 9, at: b, cap: `${a * b + c} − ${c} = ${a * b}`}, q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `(${a} ×`, a: b, s: `) + ${c} = ${a * b + c}`}], hint: `먼저 ${a * b + c}에서 ${c}${josa2(c, "을", "를")} 빼 봐. 그 수는 ${a}단의 몇 번째일까?`};
+    if (t === 1) return {sol: {t: "skip", a, n: 9, at: b, cap: `${a} × <b>${b}</b> = ${a * b}`}, q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${a} ×`, a: b, s: `= ${a * b}`}], hint: `${a}단을 외워 봐. ${a * b}${josa2(a * b, "이", "가")} 나오는 곳은 몇 번째일까?`};
+    const r = rowE(); return {sol: {t: "dots", eq: true, l: [[r.a, r.b], [r.c, r.a * r.b / r.c, {c: "c2", t: `${r.c} × <b>${r.a * r.b / r.c}</b> = ${r.a * r.b}`}]]}, q: "빈칸에 알맞은 수를 써 보세요.", f: [{p: `${r.a} × ${r.b} = ${r.c} ×`, a: r.a * r.b / r.c}], hint: `${r.a} × ${r.b}의 값을 먼저 구해 봐. 그다음 ${r.c}단을 외우다가 그 수에서 멈추면, 몇 번 셌을까?`}; },
   // 3 □ 안에 들어갈 수 있는 수 중 가장 큰 수 / 가장 작은 수
   3: k => { const a = Rn(2, 6), m = Rn(2, 6);
-    if (k % 2 === 0) { const n = a * m + Rn(1, a - 1); return {q: `□ 안에 들어갈 수 있는 수 중에서 가장 큰 수를 써 보세요.<br>${ex(`${a} × □ &lt; ${n}`)}`, f: [{a: m}], hint: `${a}단을 차례로 외워 봐. ${a} × 1, ${a} × 2 … ${n}보다 작은 수는 어디까지일까?`}; }
-    const n = a * m + Rn(0, a - 1); return {q: `□ 안에 들어갈 수 있는 수 중에서 가장 작은 수를 써 보세요.<br>${ex(`${a} × □ &gt; ${n}`)}`, f: [{a: m + 1}], hint: `${a}단을 차례로 외워 봐. ${n}보다 처음으로 커지는 곳은 몇 번째일까? ${n}${josa2(n, "과", "와")} 같은 수는 안 돼!`}; },
+    if (k % 2 === 0) { const n = a * m + Rn(1, a - 1); return {sol: {t: "skip", a, n: m + 2, at: m, lim: n, cap: `${a * m} &lt; ${n}, ${a * (m + 1)} &gt; ${n}`}, q: `□ 안에 들어갈 수 있는 수 중에서 가장 큰 수를 써 보세요.<br>${ex(`${a} × □ &lt; ${n}`)}`, f: [{a: m}], hint: `${a}단을 차례로 외워 봐. ${a} × 1, ${a} × 2 … ${n}보다 작은 수는 어디까지일까?`}; }
+    const n = a * m + Rn(0, a - 1); return {sol: {t: "skip", a, n: m + 2, at: m + 1, lim: n, up: true, cap: `${a * m} ${a * m === n ? "=" : "&lt;"} ${n}, ${a * (m + 1)} &gt; ${n}`}, q: `□ 안에 들어갈 수 있는 수 중에서 가장 작은 수를 써 보세요.<br>${ex(`${a} × □ &gt; ${n}`)}`, f: [{a: m + 1}], hint: `${a}단을 차례로 외워 봐. ${n}보다 처음으로 커지는 곳은 몇 번째일까? ${n}${josa2(n, "과", "와")} 같은 수는 안 돼!`}; },
   // 4 곱이 가장 큰 것 고르기 / 곱이 p인 곱셈구구 세기
   4: k => {
     if (k % 2 === 0) { let o; do o = [0, 1, 2].map(() => [B4(), Rn(3, 9)]); while (new Set(o.map(([x, y]) => x * y)).size < 3 || Math.max(...o.map(([x, y]) => x * y)) - Math.min(...o.map(([x, y]) => x * y)) < 6);
       const big = coin2(), vals = o.map(([x, y]) => x * y), ans = vals.indexOf(big ? Math.max(...vals) : Math.min(...vals)) + 1;
-      return {q: `곱이 가장 ${big ? "큰" : "작은"} 것을 찾아 번호를 써 보세요.`, choices: o.map(([x, y], i) => `${NUM[i]} ${x} × ${y}`), f: [{a: ans, s: "번"}], hint: "보기마다 곱을 먼저 구해서 옆에 적어 봐. 그다음 비교해 볼까?"}; }
+      return {sol: {t: "prods", l: o, at: ans}, q: `곱이 가장 ${big ? "큰" : "작은"} 것을 찾아 번호를 써 보세요.`, choices: o.map(([x, y], i) => `${NUM[i]} ${x} × ${y}`), f: [{a: ans, s: "번"}], hint: "보기마다 곱을 먼저 구해서 옆에 적어 봐. 그다음 비교해 볼까?"}; }
     const [x0, y0] = [B4(), Rn(2, 9)], p = x0 * y0, o = [[x0, y0]];
     while (o.length < 3) { const r = [B4(), Rn(2, 9)], q = r[0] * r[1]; if (q !== p && !o.some(([u, v]) => u * v === q)) o.push(r); }
     const sh = shuf(o), ans = sh.findIndex(([u, v]) => u * v === p) + 1;
-    return {q: `곱이 ${p}인 것을 찾아 번호를 써 보세요.`, choices: sh.map(([u, v], i) => `${NUM[i]} ${u} × ${v}`), f: [{a: ans, s: "번"}], hint: `보기마다 곱을 구해 봐. ${p}${josa2(p, "이", "가")} 나오는 건 몇 번일까?`}; },
+    return {sol: {t: "prods", l: sh, at: ans}, q: `곱이 ${p}인 것을 찾아 번호를 써 보세요.`, choices: sh.map(([u, v], i) => `${NUM[i]} ${u} × ${v}`), f: [{a: ans, s: "번"}], hint: `보기마다 곱을 구해 봐. ${p}${josa2(p, "이", "가")} 나오는 건 몇 번일까?`}; },
   // 5 곱셈 두 번 이야기
   5: () => { const a = Rn(2, 9), b = Rn(2, 9), c = Rn(2, 5), d = Rn(2, 5), t = Rn(0, 3);
-    if (t === 0) return {q: `빨간 상자에는 사탕이 ${a}개씩 ${b}상자, 파란 상자에는 ${c}개씩 ${d}상자 있어요. 사탕은 모두 몇 개일까요?`, f: [{a: a * b + c * d, s: "개"}], hint: `빨간 상자와 파란 상자를 따로 곱해 봐. 그다음 두 수를 더해 볼까?`};
-    if (t === 1) { const n = a * b + Rn(1, a - 1); return {q: `학생 ${n}명이 한 줄에 ${a}명씩 ${b}줄로 섰어요. 줄에 서지 못한 학생은 몇 명일까요?`, f: [{a: n - a * b, s: "명"}], hint: `줄에 선 학생은 ${a} × ${b}명이야. ${n}명에서 빼 볼까?`}; }
-    if (t === 2) return {q: `친구 ${b}명에게 색종이를 ${a}장씩 나누어 주었어요. 나누어 준 색종이는 모두 몇 장일까요?`, f: [{a: a * b, s: "장"}], hint: `${a}장씩 ${b}명이니까 ${a} × ${b}${josa2(b, "을", "를")} 구해 볼까?`};
-    return {q: `세발자전거 ${b}대와 두발자전거 ${d}대가 있어요. 바퀴는 모두 몇 개일까요?`, f: [{a: 3 * b + 2 * d, s: "개"}], hint: `세발자전거는 바퀴가 3개, 두발자전거는 2개야. 따로 곱해서 더해 볼까?`}; }
+    if (t === 0) return {sol: {t: "dots", l: [[a, b, {c: "c2"}], [c, d]], cap: `${a * b} + ${c * d} = <b>${a * b + c * d}</b>`}, q: `빨간 상자에는 사탕이 ${a}개씩 ${b}상자, 파란 상자에는 ${c}개씩 ${d}상자 있어요. 사탕은 모두 몇 개일까요?`, f: [{a: a * b + c * d, s: "개"}], hint: `빨간 상자와 파란 상자를 따로 곱해 봐. 그다음 두 수를 더해 볼까?`};
+    if (t === 1) { const n = a * b + Rn(1, a - 1); return {sol: {t: "dots", l: [[a, b, {ex: n - a * b}]], cap: `${n} − ${a * b} = <b>${n - a * b}</b>`}, q: `학생 ${n}명이 한 줄에 ${a}명씩 ${b}줄로 섰어요. 줄에 서지 못한 학생은 몇 명일까요?`, f: [{a: n - a * b, s: "명"}], hint: `줄에 선 학생은 ${a} × ${b}명이야. ${n}명에서 빼 볼까?`}; }
+    if (t === 2) return {sol: {t: "dots", l: [[a, b]]}, q: `친구 ${b}명에게 색종이를 ${a}장씩 나누어 주었어요. 나누어 준 색종이는 모두 몇 장일까요?`, f: [{a: a * b, s: "장"}], hint: `${a}장씩 ${b}명이니까 ${a} × ${b}${josa2(b, "을", "를")} 구해 볼까?`};
+    return {sol: {t: "dots", l: [[3, b], [2, d, {c: "c2"}]], cap: `${3 * b} + ${2 * d} = <b>${3 * b + 2 * d}</b>`}, q: `세발자전거 ${b}대와 두발자전거 ${d}대가 있어요. 바퀴는 모두 몇 개일까요?`, f: [{a: 3 * b + 2 * d, s: "개"}], hint: `세발자전거는 바퀴가 3개, 두발자전거는 2개야. 따로 곱해서 더해 볼까?`}; }
 };
 // 받침 따라 조사: 숫자 끝 소리
 function josa2(n, a = "을", b = "를") { return [0, 1, 3, 6, 7, 8].includes(n % 10) ? a : b; }
@@ -560,7 +603,12 @@ function oneNotice() {
   if (!ONE_NOTICE || oneSeen || new URLSearchParams(location.search).has("practice")) return;
   oneSeen = true;
   if ($("pop") || $("hpop")) return;
-  popup("try", "이제 한 번만 고를 수 있으니까<br>천천히 골라 보자! 🐢", "문제를 먼저 읽고, 답을 생각한 다음에 골라 봐.", [["좋아, 천천히 할게!", () => {}]]);
+  // 2026-12-29 연구자: "너무 친절해, 다른 피드백이랑 디자인이 똑같아서 경각심이 안 들어" → 단호한 말 + 노란 경고판, 4초 뒤에 버튼이 눌림
+  const w = document.createElement("div"); w.className = "onebg"; w.id = "pop";
+  w.innerHTML = `<div class="onewarn" role="alertdialog" aria-modal="true" aria-labelledby="one-t" aria-describedby="one-b"><div><div class="hand" aria-hidden="true">✋</div><strong id="one-t">기회는<br><em>딱 한 번!</em></strong><p id="one-b">답을 정하면 바꿀 수 없어.<br>문제를 끝까지 읽고 골라.</p><button type="button" disabled></button></div></div>`;
+  document.body.append(w); const go = w.querySelector("button"); let s = 4;
+  const tick = () => { if (!w.isConnected) return; if (s) { go.textContent = `${s--}초 뒤에 시작`; return setTimeout(tick, 1000); } go.disabled = false; go.textContent = "끝까지 읽고 고를게"; go.focus(); };
+  go.addEventListener("click", () => w.remove()); tick();
 }
 function onePick(go) {
   const box = main.querySelector(".opts"), row = document.createElement("div");
@@ -577,7 +625,7 @@ function holdOpts(early, hint) {
   if (hint) { const h = document.createElement("div"); h.className = "hintbox"; h.innerHTML = `<b>💡 힌트</b><br>${hint}`; els[0].before(h); }
   const len = [...card.querySelectorAll(".q, .box, div.sentence, .qbox, .hintbox")].reduce((s, e) => s + e.textContent.replace(/\s+/g, "").length, 0);
   const total = Math.max(Math.min(6000, Math.max(3000, 1800 + len * 55)), readyAt - Date.now()); let left = total;
-  const w = document.createElement("div"); w.className = "holdbox"; w.innerHTML = `🐢 문제를 소리 내어 읽어 보자!<br>보기는 조금 뒤에 나와.<div class="hb"><i></i></div>`;
+  const w = document.createElement("div"); w.className = "holdbox"; w.innerHTML = "보기는 조금 뒤에 나와.";
   els[0].before(w); els.forEach(e => e.classList.add("held")); readyAt = Infinity;
   if (early) w.addEventListener("click", early);
   clearInterval(oneT); let last = Date.now();
@@ -585,7 +633,7 @@ function holdOpts(early, hint) {
     if (!w.isConnected) return clearInterval(oneT);
     const now = Date.now(), dt = Math.min(now - last, 400); last = now;
     if ($("pop") || $("hpop")) return; // 안내 창을 읽는 동안은 재지 않음
-    left -= dt; w.querySelector("i").style.width = Math.min(100, 100 - left * 100 / total) + "%";
+    left -= dt;
     if (left > 0) return;
     clearInterval(oneT); w.remove(); els.forEach(e => e.classList.remove("held")); readyAt = Date.now() + 400;
   }, 100);
@@ -749,6 +797,49 @@ function answerText(q) {
   return s;
 }
 
+/* ---------- 정답 풀이 그림 (2026-12-29 연구자) ---------- q.sol = 그림 하나 또는 여러 개 */
+const svD = n => [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10];
+// 세로셈: 받아올림한 1, 받아내림한 10을 빨간 작은 숫자로. 일 → 십 → 백 차례로 나타난다
+function svCol(s, steps = true) {
+  const A = svD(s.a), B = svD(s.b), add = s.op === "+", c = add ? s.a + s.b : s.a - s.b, C = svD(c), up = ["", "", ""], upS = [0, 0, 0], top = A.map(String), st = [];
+  let k = 0;
+  for (let i = 2; i >= 0; i--) {
+    let ex;
+    if (add) { const v = A[i] + B[i] + k; ex = `${k ? "<b style='color:#D6336C'>1</b> + " : ""}${A[i]} + ${B[i]} = ${v}`; k = v > 9 ? 1 : 0; if (k && i) { up[i - 1] = "1"; upS[i - 1] = 2 - i; } }
+    else { const have = A[i] - k; if (k) { top[i] = `<s>${A[i]}</s>`; up[i] = String(have); } const br = have < B[i]; if (br) { up[i] = k ? `${have + 10}` : "10"; if (!k) upS[i] = 2 - i; } if (k) upS[i] = 1 - i < 0 ? 0 : 1 - i; ex = `${have + (br ? 10 : 0)} − ${B[i]} = ${have + (br ? 10 : 0) - B[i]}`; k = br ? 1 : 0; }
+    st.push(`<div class="p${i} s${2 - i}"><small>${["백", "십", "일"][i]}</small>${ex}</div>`);
+  }
+  const hl = (r, i, h) => s.hl && s.hl[0] === r && s.hl[1] === i + 1 ? `<span class="hl">${h}</span>` : h;
+  const tr = (cls, op, f) => `<tr class="${cls}"><td class="op">${op}</td>${[0, 1, 2].map(f).join("")}</tr>`;
+  const t = `<table class="svc" data-c="${s.a}${s.op}${s.b}=${c}"><tr><td class="op"></td>${["백", "십", "일"].map((x, i) => `<th class="p${i}">${x}</th>`).join("")}</tr>` +
+    (up.join("") ? tr("up", "", i => `<td class="p${i}"><span class="s${upS[i]}">${up[i]}</span></td>`) : "") +
+    tr("", "", i => `<td class="p${i}">${hl(0, i, top[i])}</td>`) + tr("", add ? "+" : "−", i => `<td class="p${i}">${hl(1, i, B[i])}</td>`) +
+    tr("sum", "", i => `<td class="p${i}"><span class="s${2 - i}">${hl(2, i, c < 100 && i === 0 ? "" : C[i])}</span></td>`) + `</table>`;
+  return `<div class="row">${s.no ? `<span>${s.no}</span>` : ""}${t}${steps ? `<div class="stp">${st.join("")}</div>` : ""}</div>`;
+}
+// 막대: join 이어 붙이기, take 덜어 내기, cmp 두 막대 견주기
+function svBar(s) {
+  const sp = (v, cls, lab = v) => `<span class="${cls}" style="flex:${v} 1 0">${lab}</span>`, w = (...x) => `<div class="svb">${x.join("")}</div>`;
+  if (s.bar === "join") return `<div class="bars">${w(sp(s.a, "p0"), sp(s.b, "p2"))}${w(sp(1, "ans", s.a + s.b))}</div>`;
+  if (s.bar === "take") return `<div class="bars">${w(sp(1, "p0", s.a))}${w(sp(s.b, "gap"), sp(s.a - s.b, "ans"))}</div>`;
+  const c = s.a - s.b; return `<div class="bars">${w(sp(1, "p0", s.a))}${s.bar === "less" ? w(sp(c, "ans"), sp(s.b, "gap", "−" + s.b)) : w(sp(s.b, "p2"), sp(c, "ans"))}</div>`;
+}
+// 점 그림: 한 줄에 a개씩 b줄. off = 지운 점, ex = 더 있는 점
+const svDots = (a, b, o = {}) => `<div class="dw"><div class="dots ${o.c || ""}" style="grid-template-columns:repeat(${a},.62em)">${Array.from({length: a * b}, (_, i) => `<i${i >= a * b - (o.off || 0) ? ' class="x"' : ""}></i>`).join("")}</div>${o.ex ? `<div class="dots ex" style="grid-template-columns:repeat(${Math.min(o.ex, 10)},.62em)">${"<i></i>".repeat(o.ex)}</div>` : ""}<span>${o.t || `${a} × ${b} = ${a * b}`}</span></div>`;
+const chip = (x, cls = "", sm = "") => `<span class="chip ${cls}">${sm ? `<small>${sm}</small>` : ""}${x}</span>`;
+const SV = {
+  col: s => (s.bar ? svBar(s) : "") + svCol(s) + (s.cmp ? (c => `<div class="line">${chip(c)}<b>${c > s.cmp ? "&gt;" : c < s.cmp ? "&lt;" : "="}</b>${chip(s.cmp)}</div>`)(s.op === "+" ? s.a + s.b : s.a - s.b) : ""),
+  two: s => `<div class="row">${s.l.map((x, i) => svCol({...x, no: "①②"[i]}, false)).join("")}</div>`,
+  split: s => { const A = svD(s.a), B = svD(s.b), m = s.op === "+" ? 1 : -1, o = m > 0 ? "+" : "−"; return `<div class="stp">${[100, 10, 1].map((u, i) => `<div class="p${i} s${i}">${"①②③"[i]} ${A[i] * u} ${o} ${B[i] * u} = ${(A[i] + m * B[i]) * u}</div>`).join("")}<div class="ans">④ ${[100, 10, 1].map((u, i) => (A[i] + m * B[i]) * u).join(" + ")} = ${s.a + m * s.b}</div></div>`; },
+  about: s => { const r = n => Math.round(n / 100) * 100, m = s.op === "+" ? 1 : -1; return `<div class="stp">${[s.a, s.b].map((n, i) => `<div class="p${i * 2}">${n} → 약 ${r(n)}</div>`).join("")}<div class="ans">${r(s.a)} ${m > 0 ? "+" : "−"} ${r(s.b)} = ${r(s.a) + m * r(s.b)}</div></div>`; },
+  flow: s => { let v = s.a; return `<div class="line">${chip(v)}${s.d.map((d, i) => { v += d; return `<span>${d < 0 ? "−" + -d : "+" + d} →</span>${chip(v, i === s.d.length - 1 ? "ans" : "")}`; }).join("")}</div>`; },
+  coins: s => { const c = (n, cls) => `<span class="coin ${cls}">100</span>`.repeat(n), a = s.a / 100, b = s.b / 100; return `<div class="line">${c(a, "p0")}${c(b, "p2")}${c(10 - a - b, "ans")}</div><div class="stp"><div class="p0">① ${s.a} + ${s.b} = ${s.a + s.b}</div><div class="ans">② 1000 − ${s.a + s.b} = ${1000 - s.a - s.b}</div></div>`; },
+  dots: s => `<div class="row">${s.l.map(([a, b, o]) => svDots(a, b, o)).join(s.eq ? "<span>=</span>" : "")}</div>${s.cap ? `<div>${s.cap}</div>` : ""}`,
+  // 뛰어 세기: a단을 차례로. ok(값)이 아니면 흐리게, 답 자리는 초록
+  skip: s => `<div class="line">${Array.from({length: s.n}, (_, i) => chip(s.a * (i + 1), i + 1 === s.at ? "ans" : s.lim && !(s.up ? s.a * (i + 1) > s.lim : s.a * (i + 1) < s.lim) ? "off" : "", "×" + (i + 1))).join("")}</div><div>${s.cap}</div>`,
+  prods: s => { const mx = Math.max(...s.l.map(([a, b]) => a * b)); return `<div class="bars">${s.l.map(([a, b], i) => `<div class="svb"><span class="${i + 1 === s.at ? "ans" : "p0"}" style="flex:0 0 ${45 + 55 * a * b / mx}%">${"①②③"[i]} ${a} × ${b} = ${a * b}</span></div>`).join("")}</div>`; }
+};
+const solveVis = q => q.sol ? `<div class="sv" id="sv">${[].concat(q.sol).map(s => SV[s.t](q.cmpN ? {...s, cmp: q.cmpN} : s)).join("")}</div>` : "";
 function showAnswer(q, ins) {
   const res = state.days[cur].res;
   if (!(q.n in res)) res[q.n] = false;
@@ -756,7 +847,8 @@ function showAnswer(q, ins) {
   save();
   ins.forEach((el, k) => { el.value = q.f[k].a; el.classList.remove("again"); el.classList.add("ok"); el.readOnly = true; });
   $("btns").innerHTML = "";
-  popup("good", `${NAME}야, 같이 정답을 봐요`, `<span class="ans-box">정답: ${answerText(q)}</span>${q.hint}<br>다음에 비슷한 문제가 나오면 ${NAME}는 분명 풀 수 있을 거야!`, [nextAction()]);
+  popup("good", `${NAME}야, 같이 정답을 봐요`, q.sol ? `<span class="ans-box">정답: ${answerText(q)}</span>` : `<span class="ans-box">정답: ${answerText(q)}</span>${q.hint}<br>다음에 비슷한 문제가 나오면 ${NAME}는 분명 풀 수 있을 거야!`, [nextAction()]);
+  if (q.sol && $("pop-b")) { $("pop-b").insertAdjacentHTML("afterend", solveVis(q) + `<p class="svend">다음에는 분명 풀 수 있을 거야!</p>`); $("pop").querySelector(".pop").classList.add("hasv"); }
 }
 
 function nextAction() {

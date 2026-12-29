@@ -271,12 +271,55 @@ table.seat { font-size: 17px; } table.seat td { min-width: 34px; }
 .pop { word-break: keep-all; overflow-wrap: anywhere; }
 /* 한 번만 고르기 (2026-12-29) */
 .held { display: none !important; }
-.holdbox { background: var(--sun-soft); border-radius: 16px; padding: 18px 16px; text-align: center; font-family: var(--display); font-size: 22px; color: var(--accent); word-break: keep-all; }
-.holdbox .hb { height: 10px; background: #FFFFFF; border-radius: 99px; overflow: hidden; margin-top: 12px; }
-.holdbox .hb i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .12s linear; }
+.holdbox { padding: 14px 8px; text-align: center; font-size: 17px; color: var(--muted); word-break: keep-all; } /* 2026-12-29 연구자: 차오르는 막대에 시선이 팔려서 뺌. 움직이는 것 없이 글 한 줄만 */
 .hintbox { background: #FFF7DC; border: 3px solid #F3DC9A; border-radius: 16px; padding: 12px 16px; font-size: 20px; line-height: 1.55; word-break: keep-all; }
 .opt.sel { border-color: var(--accent); background: var(--sun-soft); box-shadow: 0 0 0 3px var(--accent); }
+/* 시작 경고판: 분홍 칭찬 창과 일부러 다르게 */
+.onebg { position: fixed; inset: 0; z-index: 60; background: rgba(20, 20, 20, .88); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.onewarn { width: 100%; max-width: 620px; border-radius: 14px; padding: 16px; background: repeating-linear-gradient(-45deg, #1E1E1E 0 18px, #FFC400 18px 36px); }
+.onewarn > div { background: #FFD84A; border-radius: 6px; padding: 22px 16px 18px; text-align: center; color: #1E1E1E; word-break: keep-all; font-family: var(--display); }
+.onewarn .hand { font-size: 60px; line-height: 1; }
+.onewarn strong { display: block; font-weight: 400; font-size: clamp(38px, 11.5vw, 72px); line-height: 1.2; margin: 8px 0 12px; }
+.onewarn strong em { font-style: normal; color: #C81E1E; }
+.onewarn p { margin: 0 0 18px; font-size: clamp(21px, 6vw, 38px); line-height: 1.5; }
+.onewarn button { width: 100%; min-height: 60px; border: 0; border-radius: 10px; background: #1E1E1E; color: #FFFFFF; font-family: var(--display); font-size: clamp(22px, 6.2vw, 38px); cursor: pointer; }
+.onewarn button:disabled { background: #B79A33; color: #1E1E1E; cursor: default; }
 #decide:disabled { opacity: .4; cursor: default; }
+/* 정답 풀이 그림 (2026-12-29) */
+.sv { font-family: var(--display); font-size: clamp(19px, 5.4vw, 38px); line-height: 1.3; color: var(--ink); background: #FFFFFF; border-radius: .8em; padding: .6em .5em; margin: 0 0 .6em; display: flex; flex-direction: column; align-items: center; gap: .6em; }
+.sv .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4em .5em; }
+.sv table.svc { width: auto; margin: 0; line-height: 1.25; border-collapse: separate; border-spacing: .12em 0; font-size: 1.2em; }
+.sv .svc td, .sv .svc th { border: 0; line-height: 1.25; width: 1.3em; min-width: 0; padding: .08em 0; text-align: center; vertical-align: middle; font-weight: 400; }
+.sv .svc td.op { width: 1em; }
+.sv .svc th { font-size: .55em; border-radius: .5em .5em 0 0; }
+.sv .p0 { background: #DCEAFB; } .sv .p1 { background: #DDF3E2; } .sv .p2 { background: #FFF0C2; }
+.sv .svc .up td { font-size: .62em; color: #D6336C; height: 1.4em; }
+.sv .svc .sum td { border-top: 3px solid var(--ink); color: var(--good); }
+.sv .svc s { color: #9A9A9A; text-decoration: line-through #D6336C 3px; }
+.sv .hl { display: inline-block; min-width: 1.2em; border-radius: .3em; box-shadow: 0 0 0 3px var(--good); background: #FFFFFF; color: var(--good); }
+.sv .stp { display: flex; flex-direction: column; gap: .25em; }
+.sv .stp div { border-radius: .5em; padding: .1em .45em; font-size: .9em; white-space: nowrap; }
+.sv .stp small { font-size: .75em; margin-right: .3em; }
+.sv b { font-weight: 400; color: var(--good); }
+.sv .bars { width: 100%; display: flex; flex-direction: column; gap: .25em; }
+.sv .svb { display: flex; text-align: center; white-space: nowrap; }
+.sv .svb span { box-sizing: border-box; padding: .15em 0; border-radius: .3em; min-width: 2.2em; }
+.sv .svb .gap { background: none; border: 2px dashed #9A9A9A; }
+.sv .ans { background: #FFFFFF !important; border: 3px solid var(--good) !important; color: var(--good); }
+.sv .line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3em; }
+.sv .chip { background: #EEF1F6; border-radius: .5em; padding: .15em .5em; text-align: center; }
+.sv .chip small { display: block; font-size: .6em; color: var(--muted); }
+.sv .chip.off { opacity: .4; } .sv .chip.ans { padding: .05em .5em; }
+.sv .dots { display: grid; gap: .16em; } .sv .dots i { width: .62em; height: .62em; border-radius: 50%; background: #5B8DEF; }
+.sv .dots.c2 i { background: #F08BB0; } .sv .dots i.x { background: #D9DCE3; } .sv .dots.ex i { background: #F2B632; }
+.sv .dw { display: flex; flex-direction: column; align-items: center; gap: .25em; }
+.sv .coin { display: inline-block; box-sizing: border-box; width: 2.5em; height: 2.5em; line-height: 2.5em; border-radius: 50%; text-align: center; font-size: .6em; } .sv .coin.ans { line-height: 2em; }
+.pop p.svend { margin-bottom: 14px; }
+.pop.hasv .pop-img { width: 84px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sv .s0, .sv .s1, .sv .s2 { animation: svin .4s both; } .sv .s0 { animation-delay: .5s; } .sv .s1 { animation-delay: 1.5s; } .sv .s2 { animation-delay: 2.5s; }
+  @keyframes svin { from { opacity: 0; } to { opacity: 1; } }
+}
 </style>
 </head>
 <body>
@@ -291,6 +334,8 @@ const NAME = "지호";
 // 문제는 '틀'만 있고, 화면에 나올 때마다 숫자·날짜·자료·이름을 새로 만든다 → 답을 외워도 소용없고,
 // 정답을 본 문제도 다시 풀기에서는 다른 숫자로 나온다. 2026-12-09: 시계·달력을 빼고 표와 그래프만 하루 15문제.
 // 2026-12-16: 6단원 '규칙 찾기' 중심으로(하루 6단원 12 + 5단원 복습 3)
+// 2026-12-29: MIX_FROM 전에는 받아올림·받아내림 없이, 그날부터 반씩 섞기(?date=로 미리 보기)
+const MIX_FROM = "2027-01-04", EASY = (() => { const m = location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/), n = new Date(), z = x => String(x).padStart(2, "0"); return (m ? m[1] : `${n.getFullYear()}-${z(n.getMonth() + 1)}-${z(n.getDate())}`) < MIX_FROM; })();
 const SEC = {
   5: ["5단원 복습 · 자료와 표", "자료와 표를 꼼꼼하게 읽었어!"],
   6: ["5단원 복습 · ○ 그래프", "○ 그래프를 한눈에 읽었어!"],
@@ -300,10 +345,10 @@ const SEC = {
   10: ["쌓은 모양에서 규칙 찾기", "쌓기나무 규칙을 척척 찾았어!"],
   11: ["덧셈표·곱셈표·수 배열", "수 속에 숨은 규칙을 찾았어!"],
   12: ["생활 속 규칙 찾기", "생활 속 규칙 탐정 등장!"],
-  13: ["덧셈 ① 받아올림 없이", "자리를 딱딱 맞추어 잘 더했어!"],
-  14: ["덧셈 ② 받아올림 한 번", "받아올림이 있어도 문제없어!"],
-  15: ["뺄셈 ① 받아내림 없이", "자리를 딱딱 맞추어 잘 뺐어!"],
-  16: ["뺄셈 ② 받아내림 한 번", "받아내림이 있어도 척척!"],
+  13: [EASY ? "덧셈 ① 받아올림 없이" : "덧셈 ① 받아올림 섞어서", "자리를 딱딱 맞추어 잘 더했어!"],
+  14: [EASY ? "덧셈 ② 받아올림 없이" : "덧셈 ② 받아올림 섞어서", "덧셈 실력이 쑥쑥 자라고 있어!"],
+  15: [EASY ? "뺄셈 ① 받아내림 없이" : "뺄셈 ① 받아내림 섞어서", "자리를 딱딱 맞추어 잘 뺐어!"],
+  16: [EASY ? "뺄셈 ② 받아내림 없이" : "뺄셈 ② 받아내림 섞어서", "뺄셈 실력이 쑥쑥 자라고 있어!"],
   17: ["생활 속 덧셈과 뺄셈", "이야기 속 덧셈과 뺄셈을 잘 찾아냈어!"],
   18: ["덧셈과 뺄셈 퍼즐", "수 퍼즐을 풀어낸 수학 탐정!"]
 };
@@ -617,9 +662,9 @@ const borrowN = (a, b) => { let c = 0, k = 0; for (let i = 0; i < 3; i++) { cons
 const until = (mk, ok) => { let v; do v = mk(); while (!ok(v)); return v; };
 const nz = v => v.every(n => n % 10);
 // 예습용(2026-12-28 쉽게): 덧셈 1 = 받아올림 없음, 2 = 받아올림 한 번. 합은 1000보다 작음
-const addP = (lv, ok = () => true) => until(() => [R(112, 779), R(112, 779)], v => nz(v) && carryN(...v) === lv - 1 && v[0] + v[1] < 1000 && ok(v));
+const addP = (lv, ok = () => true) => until(() => [R(112, 779), R(112, 779)], v => nz(v) && carryN(...v) === (EASY ? 0 : lv - 1) && v[0] + v[1] < 1000 && ok(v));
 // 뺄셈 1 = 받아내림 없음, 2 = 받아내림 한 번
-const subP = (lv, ok = () => true) => until(() => [R(230, 979), R(112, 789)], v => v[0] - v[1] >= 101 && nz(v) && borrowN(...v) === lv - 1 && ok(v));
+const subP = (lv, ok = () => true) => until(() => [R(230, 979), R(112, 789)], v => v[0] - v[1] >= 101 && nz(v) && borrowN(...v) === (EASY ? 0 : lv - 1) && ok(v));
 // 수 뒤에 붙는 말: 받침이 있게 읽는 숫자(영·일·삼·육·칠·팔)면 앞의 것
 const nj = (n, w, wo) => n + ("013678".includes(String(n).slice(-1)) ? w : wo);
 const BLK = '<span class="blank">□</span>';
@@ -632,7 +677,7 @@ const rowsBox = (title, rows) => `<div class="vis"><p class="vt">${title}</p><ta
 const colsBox = (title, heads, vals) => `<div class="vis"><p class="vt">${title}</p><table class="dtbl"><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr><tr>${vals.map(v => `<td>${v}</td>`).join("")}</tr></table></div>`;
 const SIGN = ["&gt;", "=", "&lt;"];
 const near = c => { const n = until(() => c + pk([-100, -10, 0, 0, 10, 100]), x => x > 0); return {n, k: c > n ? 0 : c === n ? 1 : 2}; };
-const signQ = (ex, c) => { const {n, k} = near(c); return {q: `○ 안에 알맞은 기호를 찾아 번호를 써 보세요.<br><span class="eq nw">${ex} ○ ${n}</span>`, choices: SIGN.map((s, i) => `${NUMS[i]} ${s}`), f: pickA(k + 1)}; };
+const signQ = (ex, c) => { const {n, k} = near(c); return {cmpN: n, q: `○ 안에 알맞은 기호를 찾아 번호를 써 보세요.<br><span class="eq nw">${ex} ○ ${n}</span>`, choices: SIGN.map((s, i) => `${NUMS[i]} ${s}`), f: pickA(k + 1)}; };
 const H_ADD = ["같은 자리끼리 더해 봐! 일은 일끼리, 십은 십끼리, 백은 백끼리야.", "일의 자리부터 차례로 더해 봐! 10이거나 10보다 크면 바로 윗자리로 1을 올려 주자."];
 const H_SUB = ["같은 자리끼리 빼 봐! 일은 일끼리, 십은 십끼리, 백은 백끼리야.", "일의 자리부터 차례로 빼 봐! 뺄 수 없으면 바로 윗자리에서 10을 받아 오자."];
 const place = n => { const [h, t, o] = DG(n); return [[h, 100], [t, 10], [o, 1]].filter(x => x[0]).map(([k, u]) => `${u}이 ${k}개`).join(", ") + "인 수"; };
@@ -642,80 +687,81 @@ const mdl = n => { const [h, t, o] = DG(n), b = (k, em) => k ? em.repeat(k) : "�
 const mdlBox = (title, ns) => `<div class="vis"><p class="vt">${title}</p><table class="dtbl mdl"><tr><th>🟦 100</th><th>🟩 10</th><th>🟡 1</th></tr>${ns.map(n => `<tr>${mdl(n).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const small = v => v.every(n => DG(n).every(x => x <= 6)); // 그림이 너무 길어지지 않게
 const ADDS = lv => { const H = H_ADD[lv - 1], P = ok => addP(lv, ok); return [
-  () => { const [a, b] = P(); return {q: "세로셈으로 더해 보세요.", f: one(a + b), vis: vertBox("+", [a, b]), hint: H}; },
-  () => { const [a, b] = P(); return {q: `계산해 보세요.<br><span class="eq nw">${a} + ${b} = □</span>`, f: one(a + b), hint: "종이에 세로로 자리를 맞추어 써 볼까? " + H}; },
-  () => { const [a, b] = P(); return {q: "두 수의 합을 구해 보세요.", f: one(a + b), vis: patBox("두 수", [a, b], "num"), hint: "합은 두 수를 더한 값이야. " + H}; },
-  () => { const [a, b] = P(); return {q: `${place(a)}가 있어요. 이 수보다 ${b}만큼 더 큰 수는 얼마일까요?`, f: one(a + b), hint: "먼저 수를 써 보고, 더 큰 수니까 더해 봐!"}; },
-  () => { const [a, b] = P(v => v.every(n => DG(n)[1])), A = DG(a), B = DG(b); return {q: `자리마다 나누어 더해 보세요.<br><span class="eq nw">${a} + ${b}</span>`, f: [{p: "①", a: (A[0] + B[0]) * 100}, {p: "②", a: (A[1] + B[1]) * 10}, {p: "③", a: A[2] + B[2]}, {p: "④", a: a + b}], vis: rowsBox("나누어 더하기", [["① 백의 자리", `${A[0]}00 + ${B[0]}00`], ["② 십의 자리", `${A[1]}0 + ${B[1]}0`], ["③ 일의 자리", `${A[2]} + ${B[2]}`], ["④ 모두", "① + ② + ③"]]), hint: "백은 백끼리, 십은 십끼리, 일은 일끼리 더한 다음 모두 모아 봐!"}; },
-  () => { const [a, b] = P(), c = a + b; return {q: "바르게 계산한 것을 찾아 번호를 써 보세요.", ...choose([c, c - 10, c - 100, c + 10].map(x => `${a} + ${b} = ${x}`), 0), hint: H}; },
-  () => { const [a, b] = P(), i = R(0, 1), j = R(1, 3), n = [a, b][i]; return {q: "세로셈의 □에 알맞은 숫자를 써 보세요.", f: one(DG(n)[j - 1]), vis: vertBox("+", [a, b, a + b], [`${i},${j}`]), hint: "□가 있는 줄을 위아래로 봐! 아랫자리에서 1이 올라왔는지도 살펴볼까?"}; },
-  () => { const [a, b] = P(); return {...signQ(`${a} + ${b}`, a + b), hint: "왼쪽을 먼저 계산한 다음, 백의 자리부터 크기를 견주어 봐! 벌어진 쪽이 큰 수야."}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "+", a, b}, q: "세로셈으로 더해 보세요.", f: one(a + b), vis: vertBox("+", [a, b]), hint: H}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "+", a, b}, q: `계산해 보세요.<br><span class="eq nw">${a} + ${b} = □</span>`, f: one(a + b), hint: "종이에 세로로 자리를 맞추어 써 볼까? " + H}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "+", a, b}, q: "두 수의 합을 구해 보세요.", f: one(a + b), vis: patBox("두 수", [a, b], "num"), hint: "합은 두 수를 더한 값이야. " + H}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "+", a, b}, q: `${place(a)}가 있어요. 이 수보다 ${b}만큼 더 큰 수는 얼마일까요?`, f: one(a + b), hint: "먼저 수를 써 보고, 더 큰 수니까 더해 봐!"}; },
+  () => { const [a, b] = P(v => v.every(n => DG(n)[1])), A = DG(a), B = DG(b); return {sol: {t: "split", op: "+", a, b}, q: `자리마다 나누어 더해 보세요.<br><span class="eq nw">${a} + ${b}</span>`, f: [{p: "①", a: (A[0] + B[0]) * 100}, {p: "②", a: (A[1] + B[1]) * 10}, {p: "③", a: A[2] + B[2]}, {p: "④", a: a + b}], vis: rowsBox("나누어 더하기", [["① 백의 자리", `${A[0]}00 + ${B[0]}00`], ["② 십의 자리", `${A[1]}0 + ${B[1]}0`], ["③ 일의 자리", `${A[2]} + ${B[2]}`], ["④ 모두", "① + ② + ③"]]), hint: "백은 백끼리, 십은 십끼리, 일은 일끼리 더한 다음 모두 모아 봐!"}; },
+  () => { const [a, b] = P(), c = a + b; return {sol: {t: "col", op: "+", a, b}, q: "바르게 계산한 것을 찾아 번호를 써 보세요.", ...choose([c, c - 10, c - 100, c + 10].map(x => `${a} + ${b} = ${x}`), 0), hint: H}; },
+  () => { const [a, b] = P(), i = R(0, 1), j = R(1, 3), n = [a, b][i]; return {sol: {t: "col", op: "+", a, b, hl: [i, j]}, q: "세로셈의 □에 알맞은 숫자를 써 보세요.", f: one(DG(n)[j - 1]), vis: vertBox("+", [a, b, a + b], [`${i},${j}`]), hint: "□가 있는 줄을 위아래로 봐! 아랫자리에서 1이 올라왔는지도 살펴볼까?"}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "+", a, b}, ...signQ(`${a} + ${b}`, a + b), hint: "왼쪽을 먼저 계산한 다음, 백의 자리부터 크기를 견주어 봐! 벌어진 쪽이 큰 수야."}; },
   () => { const [a, b] = P(), s = pk([
     [`과수원에서 사과를 어제 ${a}개, 오늘 ${b}개 땄어요. 이틀 동안 딴 사과는 모두 몇 개일까요?`, "개"],
     [`도서관에 동화책이 ${a}권, 과학책이 ${b}권 있어요. 두 가지 책은 모두 몇 권일까요?`, "권"],
     [`놀이공원에 어린이가 ${a}명, 어른이 ${b}명 왔어요. 모두 몇 명이 왔을까요?`, "명"]]);
-    return {q: s[0], f: one(a + b, s[1]), hint: "'모두'를 구할 때는 두 수를 더하면 돼. " + H}; },
+    return {sol: {t: "col", op: "+", a, b, bar: "join"}, q: s[0], f: one(a + b, s[1]), hint: "'모두'를 구할 때는 두 수를 더하면 돼. " + H}; },
   () => { const [a, b] = P(), [A, B] = kids(2), s = pk([["구슬을", "개", "모았어요", "모았을까요"], ["색종이를", "장", "모았어요", "모았을까요"], ["줄넘기를", "번", "했어요", "했을까요"]]);
-    return {q: `${A}는 ${s[0]} ${a}${s[1]} ${s[2]}. ${B}는 ${A}보다 ${b}${s[1]} 더 많이 ${s[2]}. ${B}는 ${s[0]} 몇 ${s[1]} ${s[3]}?`, f: one(a + b, s[1]), hint: `${B}가 더 많으니까 더하면 돼! ` + H}; },
-  () => { const [a, b] = lv === 1 ? until(() => [R(1, 7) * 100, R(1, 7) * 100], v => v[0] + v[1] < 1000) : until(() => [R(11, 69) * 10, R(11, 69) * 10], v => nz(v.map(x => x / 10)) && v[0] + v[1] < 1000 && carryN(...v) === 1); return {q: `계산해 보세요.<br><span class="eq nw">${a} + ${b} = □</span>`, f: one(a + b), hint: lv === 1 ? "100이 모두 몇 개인지 세어 봐!" : "일의 자리는 0이니까 십의 자리와 백의 자리만 더하면 돼!"}; },
-  () => { const [a, b] = P(); return {q: "토요일과 일요일에 온 사람은 모두 몇 명일까요?", f: one(a + b, "명"), vis: colsBox(pk(["🐼 동물원에 온 사람 수(명)", "🎡 놀이공원에 온 사람 수(명)", "🐬 수족관에 온 사람 수(명)"]), ["토요일", "일요일"], [a, b]), hint: "표에서 두 수를 찾아 더해 봐! " + H}; },
-  () => { const [a, b] = P(), [A] = kids(1); return {q: `${A}가 집에서 문구점을 지나 학교까지 걸어가면 모두 몇 m일까요?`, f: one(a + b, "m"), vis: colsBox("🏠 → ✏️ → 🏫", ["집 ~ 문구점", "문구점 ~ 학교"], [`${a} m`, `${b} m`]), hint: "두 길을 이어서 걸으니까 두 길이를 더해 봐!"}; },
-  () => { const h = R(2, 4), g = R(2, 4), o = () => pk([-9, -7, -4, -2, 2, 3, 6, 8]), a = h * 100 + o(), b = g * 100 + o(), s = h + g; return {q: `두 수를 가까운 몇백으로 생각해서 어림하면 ${nj(a, "과", "와")} ${b}의 합은 약 얼마일까요? 번호를 써 보세요.`, ...choose([s, s - 1, s + 1, s + 2].map(x => `약 ${x * 100}`), 0), hint: `${nj(a, "은", "는")} 몇백에 가까울까? ${nj(b, "은", "는")} 몇백에 가까울까? 몇백끼리 더해 봐!`}; },
-  () => { const [a, b] = P(small); return {q: "수 모형을 보고 두 수의 합을 써 보세요.", f: one(a + b), vis: mdlBox("수 모형", [a, b]), hint: "🟡는 🟡끼리, 🟩는 🟩끼리, 🟦는 🟦끼리 모아서 세어 봐!" + (lv === 1 ? "" : " 10개가 모이면 바로 윗자리 모형 1개로 바꿀 수 있어.")}; }
+    return {sol: {t: "col", op: "+", a, b, bar: "join"}, q: `${A}는 ${s[0]} ${a}${s[1]} ${s[2]}. ${B}는 ${A}보다 ${b}${s[1]} 더 많이 ${s[2]}. ${B}는 ${s[0]} 몇 ${s[1]} ${s[3]}?`, f: one(a + b, s[1]), hint: `${B}가 더 많으니까 더하면 돼! ` + H}; },
+  () => { const [a, b] = lv === 1 ? until(() => [R(1, 7) * 100, R(1, 7) * 100], v => v[0] + v[1] < 1000) : until(() => [R(11, 69) * 10, R(11, 69) * 10], v => nz(v.map(x => x / 10)) && v[0] + v[1] < 1000 && carryN(...v) === 1); return {sol: {t: "col", op: "+", a, b}, q: `계산해 보세요.<br><span class="eq nw">${a} + ${b} = □</span>`, f: one(a + b), hint: lv === 1 ? "100이 모두 몇 개인지 세어 봐!" : "일의 자리는 0이니까 십의 자리와 백의 자리만 더하면 돼!"}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "+", a, b, bar: "join"}, q: "토요일과 일요일에 온 사람은 모두 몇 명일까요?", f: one(a + b, "명"), vis: colsBox(pk(["🐼 동물원에 온 사람 수(명)", "🎡 놀이공원에 온 사람 수(명)", "🐬 수족관에 온 사람 수(명)"]), ["토요일", "일요일"], [a, b]), hint: "표에서 두 수를 찾아 더해 봐! " + H}; },
+  () => { const [a, b] = P(), [A] = kids(1); return {sol: {t: "col", op: "+", a, b, bar: "join"}, q: `${A}가 집에서 문구점을 지나 학교까지 걸어가면 모두 몇 m일까요?`, f: one(a + b, "m"), vis: colsBox("🏠 → ✏️ → 🏫", ["집 ~ 문구점", "문구점 ~ 학교"], [`${a} m`, `${b} m`]), hint: "두 길을 이어서 걸으니까 두 길이를 더해 봐!"}; },
+  () => { const h = R(2, 4), g = R(2, 4), o = () => pk([-9, -7, -4, -2, 2, 3, 6, 8]), a = h * 100 + o(), b = g * 100 + o(), s = h + g; return {sol: {t: "about", op: "+", a, b}, q: `두 수를 가까운 몇백으로 생각해서 어림하면 ${nj(a, "과", "와")} ${b}의 합은 약 얼마일까요? 번호를 써 보세요.`, ...choose([s, s - 1, s + 1, s + 2].map(x => `약 ${x * 100}`), 0), hint: `${nj(a, "은", "는")} 몇백에 가까울까? ${nj(b, "은", "는")} 몇백에 가까울까? 몇백끼리 더해 봐!`}; },
+  () => { const [a, b] = P(small); return {sol: {t: "col", op: "+", a, b}, q: "수 모형을 보고 두 수의 합을 써 보세요.", f: one(a + b), vis: mdlBox("수 모형", [a, b]), hint: "🟡는 🟡끼리, 🟩는 🟩끼리, 🟦는 🟦끼리 모아서 세어 봐!" + (lv === 1 ? "" : " 10개가 모이면 바로 윗자리 모형 1개로 바꿀 수 있어.")}; }
 ]; };
 
 const SUBS = lv => { const H = H_SUB[lv - 1], P = ok => subP(lv, ok); return [
-  () => { const [a, b] = P(); return {q: "세로셈으로 빼 보세요.", f: one(a - b), vis: vertBox("-", [a, b]), hint: H}; },
-  () => { const [a, b] = P(); return {q: `계산해 보세요.<br><span class="eq nw">${a} - ${b} = □</span>`, f: one(a - b), hint: "종이에 세로로 자리를 맞추어 써 볼까? " + H}; },
-  () => { const [a, b] = P(); return {q: "두 수의 차를 구해 보세요.", f: one(a - b), vis: patBox("두 수", shuf([a, b]), "num"), hint: "차는 큰 수에서 작은 수를 뺀 값이야. 어느 수가 더 클까?"}; },
-  () => { const [a, b] = P(); return {q: `${place(a)}가 있어요. 이 수보다 ${b}만큼 더 작은 수는 얼마일까요?`, f: one(a - b), hint: "먼저 수를 써 보고, 더 작은 수니까 빼 봐!"}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "-", a, b}, q: "세로셈으로 빼 보세요.", f: one(a - b), vis: vertBox("-", [a, b]), hint: H}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "-", a, b}, q: `계산해 보세요.<br><span class="eq nw">${a} - ${b} = □</span>`, f: one(a - b), hint: "종이에 세로로 자리를 맞추어 써 볼까? " + H}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "-", a, b}, q: "두 수의 차를 구해 보세요.", f: one(a - b), vis: patBox("두 수", shuf([a, b]), "num"), hint: "차는 큰 수에서 작은 수를 뺀 값이야. 어느 수가 더 클까?"}; },
+  () => { const [a, b] = P(); return {sol: {t: "col", op: "-", a, b}, q: `${place(a)}가 있어요. 이 수보다 ${b}만큼 더 작은 수는 얼마일까요?`, f: one(a - b), hint: "먼저 수를 써 보고, 더 작은 수니까 빼 봐!"}; },
   lv === 1
-    ? () => { const [a, b] = P(v => { const A = DG(v[0]), B = DG(v[1]); return A.every((x, i) => x > B[i]) && B.every(Boolean); }), A = DG(a), B = DG(b); return {q: `자리마다 나누어 빼 보세요.<br><span class="eq nw">${a} - ${b}</span>`, f: [{p: "①", a: (A[0] - B[0]) * 100}, {p: "②", a: (A[1] - B[1]) * 10}, {p: "③", a: A[2] - B[2]}, {p: "④", a: a - b}], vis: rowsBox("나누어 빼기", [["① 백의 자리", `${A[0]}00 - ${B[0]}00`], ["② 십의 자리", `${A[1]}0 - ${B[1]}0`], ["③ 일의 자리", `${A[2]} - ${B[2]}`], ["④ 모두", "① + ② + ③"]]), hint: "백은 백끼리, 십은 십끼리, 일은 일끼리 뺀 다음 남은 것을 모두 모아 봐!"}; }
-    : () => { const h = R(2, 5), d = R(1, 3), b = h * 100 - d, a = R(h * 100 + 110, 960); return {q: `${nj(b, "을", "를")} 가까운 몇백으로 생각해서 쉽게 빼 보세요.<br><span class="eq nw">${a} - ${b}</span>`, f: [{p: "①", a: a - h * 100}, {p: "②", a: a - b}], vis: rowsBox(`${nj(b, "은", "는")} ${h}00보다 ${d} 작아요`, [["① 먼저", `${a} - ${h}00`], ["② 그다음", `① + ${d}`]]), hint: `${nj(h * 100, "을", "를")} 빼면 ${d}만큼 더 많이 뺀 거야. 그래서 ${nj(d, "을", "를")} 다시 더해 주면 돼!`}; },
-  () => { const [a, b] = P(v => v[0] - v[1] > 110), c = a - b; return {q: "바르게 계산한 것을 찾아 번호를 써 보세요.", ...choose([c, c + 10, c + 100, c - 10].map(x => `${a} - ${b} = ${x}`), 0), hint: H + " 답에 뺀 수를 더해서 확인해도 좋아!"}; },
-  () => { const [a, b] = P(), i = R(0, 1), j = R(1, 3), n = [a, b][i]; return {q: "세로셈의 □에 알맞은 숫자를 써 보세요.", f: one(DG(n)[j - 1]), vis: vertBox("-", [a, b, a - b], [`${i},${j}`]), hint: "□가 있는 줄을 위아래로 봐! 아랫자리에 10을 빌려주었는지도 살펴볼까?"}; },
-  () => { const [a, b] = P(v => v[0] - v[1] > 110); return {...signQ(`${a} - ${b}`, a - b), hint: "왼쪽을 먼저 계산한 다음, 백의 자리부터 크기를 견주어 봐! 벌어진 쪽이 큰 수야."}; },
+    ? () => { const [a, b] = P(v => { const A = DG(v[0]), B = DG(v[1]); return A.every((x, i) => x > B[i]) && B.every(Boolean); }), A = DG(a), B = DG(b); return {sol: {t: "split", op: "-", a, b}, q: `자리마다 나누어 빼 보세요.<br><span class="eq nw">${a} - ${b}</span>`, f: [{p: "①", a: (A[0] - B[0]) * 100}, {p: "②", a: (A[1] - B[1]) * 10}, {p: "③", a: A[2] - B[2]}, {p: "④", a: a - b}], vis: rowsBox("나누어 빼기", [["① 백의 자리", `${A[0]}00 - ${B[0]}00`], ["② 십의 자리", `${A[1]}0 - ${B[1]}0`], ["③ 일의 자리", `${A[2]} - ${B[2]}`], ["④ 모두", "① + ② + ③"]]), hint: "백은 백끼리, 십은 십끼리, 일은 일끼리 뺀 다음 남은 것을 모두 모아 봐!"}; }
+    : () => { const h = R(2, 5), d = R(1, 3), b = h * 100 - d, a = R(h * 100 + 110, 960); return {sol: {t: "flow", a, d: [-h * 100, d]}, q: `${nj(b, "을", "를")} 가까운 몇백으로 생각해서 쉽게 빼 보세요.<br><span class="eq nw">${a} - ${b}</span>`, f: [{p: "①", a: a - h * 100}, {p: "②", a: a - b}], vis: rowsBox(`${nj(b, "은", "는")} ${h}00보다 ${d} 작아요`, [["① 먼저", `${a} - ${h}00`], ["② 그다음", `① + ${d}`]]), hint: `${nj(h * 100, "을", "를")} 빼면 ${d}만큼 더 많이 뺀 거야. 그래서 ${nj(d, "을", "를")} 다시 더해 주면 돼!`}; },
+  () => { const [a, b] = P(v => v[0] - v[1] > 110), c = a - b; return {sol: {t: "col", op: "-", a, b}, q: "바르게 계산한 것을 찾아 번호를 써 보세요.", ...choose([c, c + 10, c + 100, c - 10].map(x => `${a} - ${b} = ${x}`), 0), hint: H + " 답에 뺀 수를 더해서 확인해도 좋아!"}; },
+  () => { const [a, b] = P(), i = R(0, 1), j = R(1, 3), n = [a, b][i]; return {sol: {t: "col", op: "-", a, b, hl: [i, j]}, q: "세로셈의 □에 알맞은 숫자를 써 보세요.", f: one(DG(n)[j - 1]), vis: vertBox("-", [a, b, a - b], [`${i},${j}`]), hint: "□가 있는 줄을 위아래로 봐! 아랫자리에 10을 빌려주었는지도 살펴볼까?"}; },
+  () => { const [a, b] = P(v => v[0] - v[1] > 110); return {sol: {t: "col", op: "-", a, b}, ...signQ(`${a} - ${b}`, a - b), hint: "왼쪽을 먼저 계산한 다음, 백의 자리부터 크기를 견주어 봐! 벌어진 쪽이 큰 수야."}; },
   () => { const [a, b] = P(), s = pk([
     [`빵집에서 빵을 ${a}개 만들어서 ${b}개 팔았어요. 남은 빵은 몇 개일까요?`, "개"],
     [`색종이가 ${a}장 있었는데 ${b}장을 썼어요. 남은 색종이는 몇 장일까요?`, "장"],
     [`기차에 ${a}명이 타고 있었는데 이번 역에서 ${b}명이 내렸어요. 기차에 남은 사람은 몇 명일까요?`, "명"]]);
-    return {q: s[0], f: one(a - b, s[1]), hint: "처음 수에서 없어진 만큼 빼면 남은 수가 돼. " + H}; },
+    return {sol: {t: "col", op: "-", a, b, bar: "take"}, q: s[0], f: one(a - b, s[1]), hint: "처음 수에서 없어진 만큼 빼면 남은 수가 돼. " + H}; },
   () => { const [a, b] = P(), s = pk([["밤을", "개", "주웠어요", "주웠을까요"], ["딱지를", "장", "모았어요", "모았을까요"], ["줄넘기를", "번", "했어요", "했을까요"]]), [A, B] = kids(2);
-    return {q: `${A}는 ${s[0]} ${a}${s[1]}, ${B}는 ${b}${s[1]} ${s[2]}. ${A}는 ${B}보다 몇 ${s[1]} 더 많이 ${s[3]}?`, f: one(a - b, s[1]), hint: "얼마나 더 많은지 알아볼 때는 큰 수에서 작은 수를 빼면 돼!"}; },
-  () => { const [a, b] = lv === 1 ? until(() => [R(3, 9) * 100, R(1, 7) * 100], v => v[0] > v[1]) : until(() => [R(31, 95) * 10, R(11, 69) * 10], v => nz(v.map(x => x / 10)) && v[0] - v[1] >= 100 && borrowN(...v) === 1); return {q: `계산해 보세요.<br><span class="eq nw">${a} - ${b} = □</span>`, f: one(a - b), hint: lv === 1 ? "100이 몇 개 남는지 세어 봐!" : "일의 자리는 0이니까 십의 자리와 백의 자리만 빼면 돼!"}; },
-  () => { const [a, b] = P(), sw = coin(); return {q: "두 학교의 학생 수는 몇 명 차이가 날까요?", f: one(a - b, "명"), vis: colsBox("🏫 학생 수(명)", ["햇살 초등학교", "별빛 초등학교"], sw ? [b, a] : [a, b]), hint: "표에서 두 수를 찾아 큰 수에서 작은 수를 빼 봐!"}; },
-  () => { const [a, b] = P(), sw = coin(), far = sw ? "도서관" : "공원"; return {q: `집에서 ${far}까지는 ${sw ? "공원" : "도서관"}까지보다 몇 m 더 멀까요?`, f: one(a - b, "m"), vis: colsBox("🏠 집에서부터 거리", ["도서관까지", "공원까지"], (sw ? [a, b] : [b, a]).map(x => `${x} m`)), hint: "더 먼 거리에서 더 가까운 거리를 빼 봐!"}; },
-  () => { const h = R(5, 9), g = R(1, h - 3), o = () => pk([-9, -7, -4, -2, 2, 3, 6, 8]), a = h * 100 + o(), b = g * 100 + o(), s = h - g; return {q: `두 수를 가까운 몇백으로 생각해서 어림하면 ${nj(a, "과", "와")} ${b}의 차는 약 얼마일까요? 번호를 써 보세요.`, ...choose([s, s - 1, s + 1, s + 2].map(x => `약 ${x * 100}`), 0), hint: `${nj(a, "은", "는")} 몇백에 가까울까? ${nj(b, "은", "는")} 몇백에 가까울까? 몇백끼리 빼 봐!`}; },
-  () => { const [a, b] = P(v => small([v[0]])); return {q: `수 모형이 나타내는 수에서 ${nj(b, "을", "를")} 빼면 얼마일까요?`, f: one(a - b), vis: mdlBox("수 모형", [a]), hint: `먼저 수 모형이 나타내는 수를 써 봐! 그다음 ${nj(b, "을", "를")} 빼면 돼.`}; }
+    return {sol: {t: "col", op: "-", a, b, bar: "cmp"}, q: `${A}는 ${s[0]} ${a}${s[1]}, ${B}는 ${b}${s[1]} ${s[2]}. ${A}는 ${B}보다 몇 ${s[1]} 더 많이 ${s[3]}?`, f: one(a - b, s[1]), hint: "얼마나 더 많은지 알아볼 때는 큰 수에서 작은 수를 빼면 돼!"}; },
+  () => { const [a, b] = lv === 1 ? until(() => [R(3, 9) * 100, R(1, 7) * 100], v => v[0] > v[1]) : until(() => [R(31, 95) * 10, R(11, 69) * 10], v => nz(v.map(x => x / 10)) && v[0] - v[1] >= 100 && borrowN(...v) === 1); return {sol: {t: "col", op: "-", a, b}, q: `계산해 보세요.<br><span class="eq nw">${a} - ${b} = □</span>`, f: one(a - b), hint: lv === 1 ? "100이 몇 개 남는지 세어 봐!" : "일의 자리는 0이니까 십의 자리와 백의 자리만 빼면 돼!"}; },
+  () => { const [a, b] = P(), sw = coin(); return {sol: {t: "col", op: "-", a, b, bar: "cmp"}, q: "두 학교의 학생 수는 몇 명 차이가 날까요?", f: one(a - b, "명"), vis: colsBox("🏫 학생 수(명)", ["햇살 초등학교", "별빛 초등학교"], sw ? [b, a] : [a, b]), hint: "표에서 두 수를 찾아 큰 수에서 작은 수를 빼 봐!"}; },
+  () => { const [a, b] = P(), sw = coin(), far = sw ? "도서관" : "공원"; return {sol: {t: "col", op: "-", a, b, bar: "cmp"}, q: `집에서 ${far}까지는 ${sw ? "공원" : "도서관"}까지보다 몇 m 더 멀까요?`, f: one(a - b, "m"), vis: colsBox("🏠 집에서부터 거리", ["도서관까지", "공원까지"], (sw ? [a, b] : [b, a]).map(x => `${x} m`)), hint: "더 먼 거리에서 더 가까운 거리를 빼 봐!"}; },
+  () => { const h = R(5, 9), g = R(1, h - 3), o = () => pk([-9, -7, -4, -2, 2, 3, 6, 8]), a = h * 100 + o(), b = g * 100 + o(), s = h - g; return {sol: {t: "about", op: "-", a, b}, q: `두 수를 가까운 몇백으로 생각해서 어림하면 ${nj(a, "과", "와")} ${b}의 차는 약 얼마일까요? 번호를 써 보세요.`, ...choose([s, s - 1, s + 1, s + 2].map(x => `약 ${x * 100}`), 0), hint: `${nj(a, "은", "는")} 몇백에 가까울까? ${nj(b, "은", "는")} 몇백에 가까울까? 몇백끼리 빼 봐!`}; },
+  () => { const [a, b] = P(v => small([v[0]])); return {sol: {t: "col", op: "-", a, b}, q: `수 모형이 나타내는 수에서 ${nj(b, "을", "를")} 빼면 얼마일까요?`, f: one(a - b), vis: mdlBox("수 모형", [a]), hint: `먼저 수 모형이 나타내는 수를 써 봐! 그다음 ${nj(b, "을", "를")} 빼면 돼.`}; }
 ]; };
 
 // 두 번 계산하는 이야기: 더한 다음 빼기. 받아올림·받아내림은 한 번까지
-const twoP = () => until(() => { const [a, b] = addP(pk([1, 2])); return [a, b, R(112, 400)]; }, ([a, b, c]) => c % 10 && a + b - c >= 101 && borrowN(a + b, c) <= 1);
+const twoP = () => until(() => { const [a, b] = addP(pk([1, 2])); return [a, b, R(112, 400)]; }, ([a, b, c]) => c % 10 && a + b - c >= 101 && borrowN(a + b, c) <= (EASY ? 0 : 1));
 const LIFE = [
-  () => { const [a, b, c] = twoP(); return {q: `박물관에 사람이 ${a}명 있었어요. ${b}명이 더 들어와서 ① 몇 명이 되었을까요?<br>그다음 ${c}명이 나갔어요. ② 지금은 몇 명일까요?`, f: [{p: "①", a: a + b}, {p: "②", a: a + b - c}], hint: "들어온 사람은 더하고, 나간 사람은 빼면 돼! ①을 먼저 구한 다음 ②를 구해 봐."}; },
-  () => { const [a, b] = addP(1); return {q: `재활용 병을 1반이 ${a}개, 2반이 ${b}개 모았어요. 두 반이 모은 병은 모두 몇 개일까요?`, f: one(a + b, "개"), hint: "'모두'를 구할 때는 두 수를 더하면 돼. " + H_ADD[0]}; },
-  () => { const [a, b] = subP(1), [A, B] = kids(2); return {q: `${A}는 조개를 ${a}개 주웠고, ${B}는 ${A}보다 ${b}개 더 적게 주웠어요. ${B}가 주운 조개는 몇 개일까요?`, f: one(a - b, "개"), hint: "더 적게 주웠으니까 빼면 돼! " + H_SUB[0]}; },
-  () => { const [hi, lo] = subP(1, v => v[0] - v[1] > 150), md = lo + R(3, 9) * 10, v = shuf([hi, lo, md]); return {q: "빵이 가장 많이 팔린 날은 가장 적게 팔린 날보다 몇 개 더 팔렸을까요?", f: one(hi - lo, "개"), vis: colsBox("🥐 팔린 빵의 수(개)", ["금요일", "토요일", "일요일"], v), hint: "백의 자리부터 견주어서 가장 큰 수와 가장 작은 수를 먼저 찾아봐! 그다음 빼면 돼."}; },
-  () => { const [a, b] = subP(2), [A] = kids(1); return {q: `${A}는 ${a}조각 퍼즐을 맞추고 있어요. 지금까지 ${b}조각을 맞췄어요. 남은 퍼즐은 몇 조각일까요?`, f: one(a - b, "조각"), hint: "전체에서 맞춘 조각을 빼 봐! " + H_SUB[1]}; },
-  () => { const [a, b] = addP(2); return {q: "집에서 문구점을 지나 학교까지 가는 길은 모두 몇 m일까요?", f: one(a + b, "m"), vis: rowsBox("🏠 집에서 🏫 학교까지", [["집 ~ 문구점", `${a} m`], ["문구점 ~ 학교", `${b} m`]]), hint: "두 길을 이어서 가니까 더하면 돼! " + H_ADD[1]}; },
-  () => { const [a, b] = until(() => [R(1, 5) * 100, R(1, 5) * 100], v => v[0] + v[1] < 1000), [A] = kids(1); return {q: `${A}는 1000원을 가지고 있어요. ${a}원짜리 지우개와 ${b}원짜리 스티커를 하나씩 사면<br>① 모두 얼마일까요?<br>② 얼마가 남을까요?`, f: [{p: "①", a: a + b}, {p: "②", a: 1000 - a - b}], hint: "100원짜리 동전으로 생각해 봐! 1000원은 100원이 10개야."}; },
-  () => { const [a, b] = until(() => addP(1), v => v[0] - v[1] > 50 && borrowN(...v) <= 1), [A, B, C] = kids(3), bad = R(0, 2), off = () => pk([-10, 10, 100]);
+  () => { const [a, b, c] = twoP(); return {sol: {t: "two", l: [{op: "+", a, b}, {op: "-", a: a + b, b: c}]}, q: `박물관에 사람이 ${a}명 있었어요. ${b}명이 더 들어와서 ① 몇 명이 되었을까요?<br>그다음 ${c}명이 나갔어요. ② 지금은 몇 명일까요?`, f: [{p: "①", a: a + b}, {p: "②", a: a + b - c}], hint: "들어온 사람은 더하고, 나간 사람은 빼면 돼! ①을 먼저 구한 다음 ②를 구해 봐."}; },
+  () => { const [a, b] = addP(1); return {sol: {t: "col", op: "+", a: a, b: b, bar: "join"}, q: `재활용 병을 1반이 ${a}개, 2반이 ${b}개 모았어요. 두 반이 모은 병은 모두 몇 개일까요?`, f: one(a + b, "개"), hint: "'모두'를 구할 때는 두 수를 더하면 돼. " + H_ADD[0]}; },
+  () => { const [a, b] = subP(1), [A, B] = kids(2); return {sol: {t: "col", op: "-", a: a, b: b, bar: "less"}, q: `${A}는 조개를 ${a}개 주웠고, ${B}는 ${A}보다 ${b}개 더 적게 주웠어요. ${B}가 주운 조개는 몇 개일까요?`, f: one(a - b, "개"), hint: "더 적게 주웠으니까 빼면 돼! " + H_SUB[0]}; },
+  () => { const [hi, lo] = subP(1, v => v[0] - v[1] > 150), md = lo + R(3, 9) * 10, v = shuf([hi, lo, md]); return {sol: {t: "col", op: "-", a: hi, b: lo, bar: "cmp"}, q: "빵이 가장 많이 팔린 날은 가장 적게 팔린 날보다 몇 개 더 팔렸을까요?", f: one(hi - lo, "개"), vis: colsBox("🥐 팔린 빵의 수(개)", ["금요일", "토요일", "일요일"], v), hint: "백의 자리부터 견주어서 가장 큰 수와 가장 작은 수를 먼저 찾아봐! 그다음 빼면 돼."}; },
+  () => { const [a, b] = subP(2), [A] = kids(1); return {sol: {t: "col", op: "-", a: a, b: b, bar: "take"}, q: `${A}는 ${a}조각 퍼즐을 맞추고 있어요. 지금까지 ${b}조각을 맞췄어요. 남은 퍼즐은 몇 조각일까요?`, f: one(a - b, "조각"), hint: "전체에서 맞춘 조각을 빼 봐! " + H_SUB[EASY ? 0 : 1]}; },
+  () => { const [a, b] = addP(2); return {sol: {t: "col", op: "+", a: a, b: b, bar: "join"}, q: "집에서 문구점을 지나 학교까지 가는 길은 모두 몇 m일까요?", f: one(a + b, "m"), vis: rowsBox("🏠 집에서 🏫 학교까지", [["집 ~ 문구점", `${a} m`], ["문구점 ~ 학교", `${b} m`]]), hint: "두 길을 이어서 가니까 더하면 돼! " + H_ADD[EASY ? 0 : 1]}; },
+  () => { const [a, b] = until(() => [R(1, 5) * 100, R(1, 5) * 100], v => v[0] + v[1] < 1000), [A] = kids(1); return {sol: {t: "coins", a, b}, q: `${A}는 1000원을 가지고 있어요. ${a}원짜리 지우개와 ${b}원짜리 스티커를 하나씩 사면<br>① 모두 얼마일까요?<br>② 얼마가 남을까요?`, f: [{p: "①", a: a + b}, {p: "②", a: 1000 - a - b}], hint: "100원짜리 동전으로 생각해 봐! 1000원은 100원이 10개야."}; },
+  () => { const [a, b] = until(() => addP(1), v => v[0] - v[1] > 50 && borrowN(...v) <= (EASY ? 0 : 1)), [A, B, C] = kids(3), bad = R(0, 2), off = () => pk([-10, 10, 100]);
     const st = [`딸기 맛과 포도 맛 사탕은 모두 ${a + b + (bad === 0 ? off() : 0)}개야.`, `딸기 맛 사탕이 포도 맛 사탕보다 ${a - b + (bad === 1 ? pk([-10, 10]) : 0)}개 더 많아.`, `포도 맛 사탕을 100개 더 가져오면 ${b + (bad === 2 ? 10 : 100)}개가 돼.`], o = shuf([0, 1, 2]);
-    return {q: "표를 보고 잘못 말한 사람을 찾아 번호를 써 보세요.", choices: o.map((k, i) => `${NUMS[i]} ${[A, B, C][i]}: ${st[k]}`), f: pickA(o.indexOf(bad) + 1), vis: colsBox("🍬 사탕 수(개)", ["딸기 맛", "포도 맛"], [a, b]), hint: "친구 말을 하나씩 직접 계산해서 맞는지 확인해 볼까?"}; }
+    return {sol: [{t: "col", op: "+", a: a, b: b}, {t: "col", op: "-", a: a, b: b}, {t: "col", op: "+", a: b, b: 100}][bad], q: "표를 보고 잘못 말한 사람을 찾아 번호를 써 보세요.", choices: o.map((k, i) => `${NUMS[i]} ${[A, B, C][i]}: ${st[k]}`), f: pickA(o.indexOf(bad) + 1), vis: colsBox("🍬 사탕 수(개)", ["딸기 맛", "포도 맛"], [a, b]), hint: "친구 말을 하나씩 직접 계산해서 맞는지 확인해 볼까?"}; }
 ];
 const PUZ = [
-  () => { const [n, a] = subP(1); return {q: "●에 알맞은 수를 써 보세요.", f: [{p: "●", a: n - a}], vis: rowsBox("모양이 나타내는 수", [["식", `● + ${a} = ${n}`]]), hint: "거꾸로 생각해 봐! 더한 수를 다시 빼면 ●를 알 수 있어."}; },
-  () => { const d = shuf([1, 2, 3, 4, 5]).slice(0, 3), s = d.slice().sort((x, y) => x - y), lo = Number(s.join("")), hi = Number(s.slice().reverse().join("")); return {q: "수 카드 3장을 한 번씩 모두 써서 ① 가장 큰 세 자리 수와 ② 가장 작은 세 자리 수를 만들고, ③ 두 수의 합을 구해 보세요.", f: [{p: "①", a: hi}, {p: "②", a: lo}, {p: "③", a: hi + lo}], vis: patBox("수 카드", d, "num"), hint: "가장 큰 수는 백의 자리에 가장 큰 숫자를, 가장 작은 수는 백의 자리에 가장 작은 숫자를 놓아 봐!"}; },
-  () => { const [a, b] = addP(1); return {q: `어떤 수에서 ${nj(b, "을", "를")} 뺐더니 ${nj(a, "이", "가")} 되었어요. 어떤 수는 얼마일까요?`, f: one(a + b), hint: `거꾸로 생각해 봐! 뺀 ${nj(b, "을", "를")} 다시 더하면 처음 수가 돼.`}; },
-  () => { const [a, b, c] = twoP(); return {q: `차례로 계산해 보세요.<br><span class="eq nw">${a} + ${b} - ${c}</span>`, f: [{p: "①", a: a + b}, {p: "②", a: a + b - c}], vis: rowsBox("차례로 계산하기", [["① 먼저", `${a} + ${b}`], ["② 그다음", `① - ${c}`]]), hint: "앞의 두 수를 먼저 더하고, 나온 수에서 마지막 수를 빼 봐!"}; },
-  () => { const add = coin(), v = add ? addP(1) : subP(1), c = add ? v[0] + v[1] : v[0] - v[1], j = R(1, 3); return {q: "세로셈의 답에서 □에 알맞은 숫자를 써 보세요.", f: one(DG(c)[j - 1]), vis: vertBox(add ? "+" : "-", [...v, c], [`2,${j}`]), hint: `□ 바로 위에 있는 두 숫자를 ${add ? "더해" : "빼"} 봐!`}; },
-  () => { const [p, q1] = addP(1), [r, s] = subP(1), [t, u] = addP(1), K = kids(3), bad = R(0, 2), off = k => k === bad ? pk([-10, 10]) : 0; const e = [`${p} + ${q1} = ${p + q1 + off(0)}`, `${r} - ${s} = ${r - s + off(1)}`, `${t} + ${u} = ${t + u + off(2)}`]; return {q: "세 친구 중 잘못 계산한 사람이 한 명 있어요. 찾아서 번호를 써 보세요.", choices: e.map((x, i) => `${NUMS[i]} ${K[i]}: ${x}`), f: pickA(bad + 1), hint: "종이에 하나씩 세로로 계산해 봐! 받아올림한 1이나 받아내림한 10을 잊은 친구가 있을지도 몰라."}; },
-  () => { const d = pk([10, 100, 100, 110]), dn = coin(), a = dn ? R(d * 4 + 110, 979) : R(112, 990 - d * 4), sq = [0, 1, 2, 3, 4].map(k => a + (dn ? -d : d) * k); return {q: "수를 규칙에 따라 늘어놓았어요. □에 알맞은 수를 써 보세요.", f: one(sq[4]), vis: patBox("뛰어서 세기", [...sq.slice(0, 4), null], "num"), hint: `어느 자리 숫자가 바뀌는지 봐! 얼마씩 ${dn ? "작아" : "커"}지고 있을까?`}; }
+  () => { const [n, a] = subP(pk([1, 2])); return {sol: {t: "col", op: "-", a: n, b: a}, q: "●에 알맞은 수를 써 보세요.", f: [{p: "●", a: n - a}], vis: rowsBox("모양이 나타내는 수", [["식", `● + ${a} = ${n}`]]), hint: "거꾸로 생각해 봐! 더한 수를 다시 빼면 ●를 알 수 있어."}; },
+  () => { const d = shuf([1, 2, 3, 4, 5]).slice(0, 3), s = d.slice().sort((x, y) => x - y), lo = Number(s.join("")), hi = Number(s.slice().reverse().join("")); return {sol: {t: "col", op: "+", a: hi, b: lo}, q: "수 카드 3장을 한 번씩 모두 써서 ① 가장 큰 세 자리 수와 ② 가장 작은 세 자리 수를 만들고, ③ 두 수의 합을 구해 보세요.", f: [{p: "①", a: hi}, {p: "②", a: lo}, {p: "③", a: hi + lo}], vis: patBox("수 카드", d, "num"), hint: "가장 큰 수는 백의 자리에 가장 큰 숫자를, 가장 작은 수는 백의 자리에 가장 작은 숫자를 놓아 봐!"}; },
+  () => { const [a, b] = addP(pk([1, 2])); return {sol: {t: "col", op: "+", a: a, b: b}, q: `어떤 수에서 ${nj(b, "을", "를")} 뺐더니 ${nj(a, "이", "가")} 되었어요. 어떤 수는 얼마일까요?`, f: one(a + b), hint: `거꾸로 생각해 봐! 뺀 ${nj(b, "을", "를")} 다시 더하면 처음 수가 돼.`}; },
+  () => { const [a, b, c] = twoP(); return {sol: {t: "two", l: [{op: "+", a, b}, {op: "-", a: a + b, b: c}]}, q: `차례로 계산해 보세요.<br><span class="eq nw">${a} + ${b} - ${c}</span>`, f: [{p: "①", a: a + b}, {p: "②", a: a + b - c}], vis: rowsBox("차례로 계산하기", [["① 먼저", `${a} + ${b}`], ["② 그다음", `① - ${c}`]]), hint: "앞의 두 수를 먼저 더하고, 나온 수에서 마지막 수를 빼 봐!"}; },
+  () => { const add = coin(), v = add ? addP(1) : subP(1), c = add ? v[0] + v[1] : v[0] - v[1], j = R(1, 3); return {sol: {t: "col", op: add ? "+" : "-", a: v[0], b: v[1], hl: [2, j]}, q: "세로셈의 답에서 □에 알맞은 숫자를 써 보세요.", f: one(DG(c)[j - 1]), vis: vertBox(add ? "+" : "-", [...v, c], [`2,${j}`]), hint: `□ 바로 위에 있는 두 숫자를 ${add ? "더해" : "빼"} 봐!`}; },
+  () => { const [p, q1] = addP(pk([1, 2])), [r, s] = subP(pk([1, 2])), [t, u] = addP(pk([1, 2])), K = kids(3), bad = R(0, 2), off = k => k === bad ? pk([-10, 10]) : 0; const e = [`${p} + ${q1} = ${p + q1 + off(0)}`, `${r} - ${s} = ${r - s + off(1)}`, `${t} + ${u} = ${t + u + off(2)}`]; return {sol: [{t: "col", op: "+", a: p, b: q1}, {t: "col", op: "-", a: r, b: s}, {t: "col", op: "+", a: t, b: u}][bad], q: "세 친구 중 잘못 계산한 사람이 한 명 있어요. 찾아서 번호를 써 보세요.", choices: e.map((x, i) => `${NUMS[i]} ${K[i]}: ${x}`), f: pickA(bad + 1), hint: "종이에 하나씩 세로로 계산해 봐! " + (EASY ? "자리마다 하나씩 꼼꼼히 살펴볼까?" : "받아올림한 1이나 받아내림한 10을 잊은 친구가 있을지도 몰라.")}; },
+  () => { const d = pk([10, 100, 100, 110]), dn = coin(), a = until(() => dn ? R(d * 4 + 110, 979) : R(112, 990 - d * 4), x => !EASY || [0, 1, 2, 3].every(k => dn ? !borrowN(x - d * k, d) : !carryN(x + d * k, d))), sq = [0, 1, 2, 3, 4].map(k => a + (dn ? -d : d) * k); return {sol: {t: "flow", a, d: Array(4).fill(dn ? -d : d)}, q: "수를 규칙에 따라 늘어놓았어요. □에 알맞은 수를 써 보세요.", f: one(sq[4]), vis: patBox("뛰어서 세기", [...sq.slice(0, 4), null], "num"), hint: `어느 자리 숫자가 바뀌는지 봐! 얼마씩 ${dn ? "작아" : "커"}지고 있을까?`}; }
 ];
 // 화면에 보이는 빼기 표시는 −로
 const mns = s => typeof s === "string" ? s.replace(/ - (?=[\d①□])/g, " − ").replace("<td>-</td>", "<td>−</td>") : s;
 const pushU = (sec, list) => list.forEach(g => TPL.push([sec, () => { const q = g(); return {...q, q: mns(q.q), vis: mns(q.vis), choices: q.choices && q.choices.map(mns)}; }]));
-pushU(13, ADDS(1)); pushU(14, ADDS(2)); pushU(15, SUBS(1)); pushU(16, SUBS(2)); pushU(17, LIFE); pushU(18, PUZ);
+const MIX = (F, odd) => { const a = F(1), b = F(2); return EASY ? a : a.map((g, i) => i % 2 === odd ? b[i] : g); };
+pushU(13, MIX(ADDS, 0)); pushU(14, MIX(ADDS, 1)); pushU(15, MIX(SUBS, 0)); pushU(16, MIX(SUBS, 1)); pushU(17, LIFE); pushU(18, PUZ);
 const QS = TPL.map(([sec, gen], i) => ({n: i + 1, sec, gen}));
 // 화면에 낼 때마다 새 숫자로 만든다
 const makeQ = t => ({...t, ...t.gen()});
@@ -942,7 +988,12 @@ function oneNotice() {
   if (!ONE_NOTICE || oneSeen || new URLSearchParams(location.search).has("practice")) return;
   oneSeen = true;
   if ($("pop") || $("hpop")) return;
-  popup("try", "이제 한 번만 고를 수 있으니까<br>천천히 골라 보자! 🐢", "문제를 먼저 읽고, 답을 생각한 다음에 골라 봐.", [["좋아, 천천히 할게!", () => {}]]);
+  // 2026-12-29 연구자: "너무 친절해, 다른 피드백이랑 디자인이 똑같아서 경각심이 안 들어" → 단호한 말 + 노란 경고판, 4초 뒤에 버튼이 눌림
+  const w = document.createElement("div"); w.className = "onebg"; w.id = "pop";
+  w.innerHTML = `<div class="onewarn" role="alertdialog" aria-modal="true" aria-labelledby="one-t" aria-describedby="one-b"><div><div class="hand" aria-hidden="true">✋</div><strong id="one-t">기회는<br><em>딱 한 번!</em></strong><p id="one-b">답을 정하면 바꿀 수 없어.<br>문제를 끝까지 읽고 골라.</p><button type="button" disabled></button></div></div>`;
+  document.body.append(w); const go = w.querySelector("button"); let s = 4;
+  const tick = () => { if (!w.isConnected) return; if (s) { go.textContent = `${s--}초 뒤에 시작`; return setTimeout(tick, 1000); } go.disabled = false; go.textContent = "끝까지 읽고 고를게"; go.focus(); };
+  go.addEventListener("click", () => w.remove()); tick();
 }
 function onePick(go) {
   const box = main.querySelector(".opts"), row = document.createElement("div");
@@ -959,7 +1010,7 @@ function holdOpts(early, hint) {
   if (hint) { const h = document.createElement("div"); h.className = "hintbox"; h.innerHTML = `<b>💡 힌트</b><br>${hint}`; els[0].before(h); }
   const len = [...card.querySelectorAll(".q, .box, div.sentence, .qbox, .hintbox")].reduce((s, e) => s + e.textContent.replace(/\s+/g, "").length, 0);
   const total = Math.max(Math.min(6000, Math.max(3000, 1800 + len * 55)), readyAt - Date.now()); let left = total;
-  const w = document.createElement("div"); w.className = "holdbox"; w.innerHTML = `🐢 문제를 소리 내어 읽어 보자!<br>보기는 조금 뒤에 나와.<div class="hb"><i></i></div>`;
+  const w = document.createElement("div"); w.className = "holdbox"; w.innerHTML = "보기는 조금 뒤에 나와.";
   els[0].before(w); els.forEach(e => e.classList.add("held")); readyAt = Infinity;
   if (early) w.addEventListener("click", early);
   clearInterval(oneT); let last = Date.now();
@@ -967,7 +1018,7 @@ function holdOpts(early, hint) {
     if (!w.isConnected) return clearInterval(oneT);
     const now = Date.now(), dt = Math.min(now - last, 400); last = now;
     if ($("pop") || $("hpop")) return; // 안내 창을 읽는 동안은 재지 않음
-    left -= dt; w.querySelector("i").style.width = Math.min(100, 100 - left * 100 / total) + "%";
+    left -= dt;
     if (left > 0) return;
     clearInterval(oneT); w.remove(); els.forEach(e => e.classList.remove("held")); readyAt = Date.now() + 400;
   }, 100);
@@ -1163,6 +1214,49 @@ function answerText(q) {
   return s;
 }
 
+/* ---------- 정답 풀이 그림 (2026-12-29 연구자) ---------- q.sol = 그림 하나 또는 여러 개 */
+const svD = n => [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10];
+// 세로셈: 받아올림한 1, 받아내림한 10을 빨간 작은 숫자로. 일 → 십 → 백 차례로 나타난다
+function svCol(s, steps = true) {
+  const A = svD(s.a), B = svD(s.b), add = s.op === "+", c = add ? s.a + s.b : s.a - s.b, C = svD(c), up = ["", "", ""], upS = [0, 0, 0], top = A.map(String), st = [];
+  let k = 0;
+  for (let i = 2; i >= 0; i--) {
+    let ex;
+    if (add) { const v = A[i] + B[i] + k; ex = `${k ? "<b style='color:#D6336C'>1</b> + " : ""}${A[i]} + ${B[i]} = ${v}`; k = v > 9 ? 1 : 0; if (k && i) { up[i - 1] = "1"; upS[i - 1] = 2 - i; } }
+    else { const have = A[i] - k; if (k) { top[i] = `<s>${A[i]}</s>`; up[i] = String(have); } const br = have < B[i]; if (br) { up[i] = k ? `${have + 10}` : "10"; if (!k) upS[i] = 2 - i; } if (k) upS[i] = 1 - i < 0 ? 0 : 1 - i; ex = `${have + (br ? 10 : 0)} − ${B[i]} = ${have + (br ? 10 : 0) - B[i]}`; k = br ? 1 : 0; }
+    st.push(`<div class="p${i} s${2 - i}"><small>${["백", "십", "일"][i]}</small>${ex}</div>`);
+  }
+  const hl = (r, i, h) => s.hl && s.hl[0] === r && s.hl[1] === i + 1 ? `<span class="hl">${h}</span>` : h;
+  const tr = (cls, op, f) => `<tr class="${cls}"><td class="op">${op}</td>${[0, 1, 2].map(f).join("")}</tr>`;
+  const t = `<table class="svc" data-c="${s.a}${s.op}${s.b}=${c}"><tr><td class="op"></td>${["백", "십", "일"].map((x, i) => `<th class="p${i}">${x}</th>`).join("")}</tr>` +
+    (up.join("") ? tr("up", "", i => `<td class="p${i}"><span class="s${upS[i]}">${up[i]}</span></td>`) : "") +
+    tr("", "", i => `<td class="p${i}">${hl(0, i, top[i])}</td>`) + tr("", add ? "+" : "−", i => `<td class="p${i}">${hl(1, i, B[i])}</td>`) +
+    tr("sum", "", i => `<td class="p${i}"><span class="s${2 - i}">${hl(2, i, c < 100 && i === 0 ? "" : C[i])}</span></td>`) + `</table>`;
+  return `<div class="row">${s.no ? `<span>${s.no}</span>` : ""}${t}${steps ? `<div class="stp">${st.join("")}</div>` : ""}</div>`;
+}
+// 막대: join 이어 붙이기, take 덜어 내기, cmp 두 막대 견주기
+function svBar(s) {
+  const sp = (v, cls, lab = v) => `<span class="${cls}" style="flex:${v} 1 0">${lab}</span>`, w = (...x) => `<div class="svb">${x.join("")}</div>`;
+  if (s.bar === "join") return `<div class="bars">${w(sp(s.a, "p0"), sp(s.b, "p2"))}${w(sp(1, "ans", s.a + s.b))}</div>`;
+  if (s.bar === "take") return `<div class="bars">${w(sp(1, "p0", s.a))}${w(sp(s.b, "gap"), sp(s.a - s.b, "ans"))}</div>`;
+  const c = s.a - s.b; return `<div class="bars">${w(sp(1, "p0", s.a))}${s.bar === "less" ? w(sp(c, "ans"), sp(s.b, "gap", "−" + s.b)) : w(sp(s.b, "p2"), sp(c, "ans"))}</div>`;
+}
+// 점 그림: 한 줄에 a개씩 b줄. off = 지운 점, ex = 더 있는 점
+const svDots = (a, b, o = {}) => `<div class="dw"><div class="dots ${o.c || ""}" style="grid-template-columns:repeat(${a},.62em)">${Array.from({length: a * b}, (_, i) => `<i${i >= a * b - (o.off || 0) ? ' class="x"' : ""}></i>`).join("")}</div>${o.ex ? `<div class="dots ex" style="grid-template-columns:repeat(${Math.min(o.ex, 10)},.62em)">${"<i></i>".repeat(o.ex)}</div>` : ""}<span>${o.t || `${a} × ${b} = ${a * b}`}</span></div>`;
+const chip = (x, cls = "", sm = "") => `<span class="chip ${cls}">${sm ? `<small>${sm}</small>` : ""}${x}</span>`;
+const SV = {
+  col: s => (s.bar ? svBar(s) : "") + svCol(s) + (s.cmp ? (c => `<div class="line">${chip(c)}<b>${c > s.cmp ? "&gt;" : c < s.cmp ? "&lt;" : "="}</b>${chip(s.cmp)}</div>`)(s.op === "+" ? s.a + s.b : s.a - s.b) : ""),
+  two: s => `<div class="row">${s.l.map((x, i) => svCol({...x, no: "①②"[i]}, false)).join("")}</div>`,
+  split: s => { const A = svD(s.a), B = svD(s.b), m = s.op === "+" ? 1 : -1, o = m > 0 ? "+" : "−"; return `<div class="stp">${[100, 10, 1].map((u, i) => `<div class="p${i} s${i}">${"①②③"[i]} ${A[i] * u} ${o} ${B[i] * u} = ${(A[i] + m * B[i]) * u}</div>`).join("")}<div class="ans">④ ${[100, 10, 1].map((u, i) => (A[i] + m * B[i]) * u).join(" + ")} = ${s.a + m * s.b}</div></div>`; },
+  about: s => { const r = n => Math.round(n / 100) * 100, m = s.op === "+" ? 1 : -1; return `<div class="stp">${[s.a, s.b].map((n, i) => `<div class="p${i * 2}">${n} → 약 ${r(n)}</div>`).join("")}<div class="ans">${r(s.a)} ${m > 0 ? "+" : "−"} ${r(s.b)} = ${r(s.a) + m * r(s.b)}</div></div>`; },
+  flow: s => { let v = s.a; return `<div class="line">${chip(v)}${s.d.map((d, i) => { v += d; return `<span>${d < 0 ? "−" + -d : "+" + d} →</span>${chip(v, i === s.d.length - 1 ? "ans" : "")}`; }).join("")}</div>`; },
+  coins: s => { const c = (n, cls) => `<span class="coin ${cls}">100</span>`.repeat(n), a = s.a / 100, b = s.b / 100; return `<div class="line">${c(a, "p0")}${c(b, "p2")}${c(10 - a - b, "ans")}</div><div class="stp"><div class="p0">① ${s.a} + ${s.b} = ${s.a + s.b}</div><div class="ans">② 1000 − ${s.a + s.b} = ${1000 - s.a - s.b}</div></div>`; },
+  dots: s => `<div class="row">${s.l.map(([a, b, o]) => svDots(a, b, o)).join(s.eq ? "<span>=</span>" : "")}</div>${s.cap ? `<div>${s.cap}</div>` : ""}`,
+  // 뛰어 세기: a단을 차례로. ok(값)이 아니면 흐리게, 답 자리는 초록
+  skip: s => `<div class="line">${Array.from({length: s.n}, (_, i) => chip(s.a * (i + 1), i + 1 === s.at ? "ans" : s.lim && !(s.up ? s.a * (i + 1) > s.lim : s.a * (i + 1) < s.lim) ? "off" : "", "×" + (i + 1))).join("")}</div><div>${s.cap}</div>`,
+  prods: s => { const mx = Math.max(...s.l.map(([a, b]) => a * b)); return `<div class="bars">${s.l.map(([a, b], i) => `<div class="svb"><span class="${i + 1 === s.at ? "ans" : "p0"}" style="flex:0 0 ${45 + 55 * a * b / mx}%">${"①②③"[i]} ${a} × ${b} = ${a * b}</span></div>`).join("")}</div>`; }
+};
+const solveVis = q => q.sol ? `<div class="sv" id="sv">${[].concat(q.sol).map(s => SV[s.t](q.cmpN ? {...s, cmp: q.cmpN} : s)).join("")}</div>` : "";
 function showAnswer(q, ins) {
   const res = state.days[cur].res;
   if (!(q.n in res)) res[q.n] = false;
@@ -1170,7 +1264,8 @@ function showAnswer(q, ins) {
   save();
   ins.forEach((el, k) => { el.value = q.f[k].a; el.classList.remove("again"); el.classList.add("ok"); el.readOnly = true; });
   $("btns").innerHTML = "";
-  popup("good", `${NAME}야, 같이 정답을 봐요`, `<span class="ans-box">정답: ${answerText(q)}</span>${q.hint}<br>다음에 비슷한 문제가 나오면 ${NAME}는 분명 풀 수 있을 거야!`, [nextAction()]);
+  popup("good", `${NAME}야, 같이 정답을 봐요`, q.sol ? `<span class="ans-box">정답: ${answerText(q)}</span>` : `<span class="ans-box">정답: ${answerText(q)}</span>${q.hint}<br>다음에 비슷한 문제가 나오면 ${NAME}는 분명 풀 수 있을 거야!`, [nextAction()]);
+  if (q.sol && $("pop-b")) { $("pop-b").insertAdjacentHTML("afterend", solveVis(q) + `<p class="svend">다음에는 분명 풀 수 있을 거야!</p>`); $("pop").querySelector(".pop").classList.add("hasv"); }
 }
 
 function nextAction() {
@@ -1292,7 +1387,7 @@ renderHome();
   const labelOf = k => (typeof SEC !== "undefined" && SEC[k]) ? SEC[k][0] : ((typeof THEME !== "undefined" && THEME[k]) || "");
   // 2026-12-18: practice가 여러 개면(review.html의 '바꾼 문제로 풀기') 묶음마다 1문제씩
   const poolOf = want => {
-    const w = norm(want);
+    const w = norm(want).replace(/^(덧셈|뺄셈)([①②]).*/, "$1$2"); // 묶음 이름 뒷말이 바뀌어도 찾기
     const hit = [...new Set(QS.map(keyOf))].filter(k => { const l = norm(labelOf(k)); return l && w && (w.includes(l) || l.includes(w)); })
       .sort((a, b) => norm(labelOf(b)).length - norm(labelOf(a)).length)[0];
     return QS.filter(q => hit === undefined || keyOf(q) === hit).map(q => q.n);

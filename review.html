@@ -182,11 +182,11 @@ function playSound(aud, en, rate) {
   const device = () => {
     if (run !== playNo || !can || fell) return;
     fell = true;
-    const u = new SpeechSynthesisUtterance(en); u.lang = "en-US"; u.rate = 0.75 * (pref.rate || 1);
+    const u = new SpeechSynthesisUtterance(en); u.lang = "en-US"; u.rate = 0.83 * (pref.rate || 1);
     const v = speechSynthesis.getVoices().find(x => x.voiceURI === pref.uri); if (v) { u.voice = v; u.lang = v.lang; }
     speechSynthesis.speak(u);
   };
-  player = new Audio(aud); player.playbackRate = rate * (pref.rate || 1); player.onerror = device;
+  player = new Audio(aud); player.playbackRate = 1.1 * rate * (pref.rate || 1); player.onerror = device;
   const p = player.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== "NotAllowedError" && e.name !== "AbortError") device(); });
 }
 async function addListen(card, o) {
