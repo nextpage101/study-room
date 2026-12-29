@@ -210,6 +210,14 @@ th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: lef
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } .kid .hand, .celebrate .trophy, .mascot.bob, .pop { animation: none; } }
 /* 팝업에서 낱말이 끊기지 않게 (2026-12-29) */
 .pop { word-break: keep-all; overflow-wrap: anywhere; }
+/* 한 번만 고르기 (2026-12-29) */
+.held { display: none !important; }
+.holdbox { background: var(--sun-soft); border-radius: 16px; padding: 18px 16px; text-align: center; font-family: var(--display); font-size: 22px; color: var(--accent); word-break: keep-all; }
+.holdbox .hb { height: 10px; background: #FFFFFF; border-radius: 99px; overflow: hidden; margin-top: 12px; }
+.holdbox .hb i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .12s linear; }
+.hintbox { background: #FFF7DC; border: 3px solid #F3DC9A; border-radius: 16px; padding: 12px 16px; font-size: 20px; line-height: 1.55; word-break: keep-all; }
+.opt.sel { border-color: var(--accent); background: var(--sun-soft); box-shadow: 0 0 0 3px var(--accent); }
+#decide:disabled { opacity: .4; cursor: default; }
 </style>
 </head>
 <body>
@@ -439,7 +447,7 @@ function snapWrong(me, ans) {
   try {
     const card = main.querySelector("section.card"); if (!card) return;
     const c = card.cloneNode(true);
-    c.querySelectorAll(".btns, form, #msg, .top, audio, script, .legend, .play, .hear, button:not(.opt)").forEach(x => x.remove());
+    c.querySelectorAll(".btns, form, .hintbox, #msg, .top, audio, script, .legend, .play, .hear, button:not(.opt)").forEach(x => x.remove());
     c.querySelectorAll("input").forEach(x => { const s = document.createElement("span"); s.className = "blank"; s.textContent = "□"; x.replaceWith(s); });
     c.querySelectorAll("button.opt").forEach(x => { const s = document.createElement("span"); s.className = x.className; s.innerHTML = x.innerHTML; x.replaceWith(s); });
     const sec = (c.querySelector(".sec") || {innerText: ""}).innerText.replace(/🔁 다시 풀기 · /, "").replace(/\s+/g, " ").trim();
@@ -502,6 +510,53 @@ function tooFast(bag, id, msg) {
 }
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const reshuffle = q => { const o = shuf(q.opts.map((_, i) => i)); return {...q, opts: o.map(i => q.opts[i]), ans: o.indexOf(q.ans)}; };
+/* ---------- 한 번만 고르기 (2026-12-29 연구자) ----------
+   보기 문제: 문제를 먼저 보여 주고 몇 초 뒤에 보기가 나온다. 보기를 고르고 '이걸로 정했어!'를 눌러야 답이 들어간다.
+   틀리면 그 자리에서 다시 고르지 않고 끝에 힌트와 함께 다시 만난다. 거기서 또 틀리면 같이 정답을 보고 넘어간다. */
+const ONE_NOTICE = true; // 시작 안내(당분간). 그만 보여 주려면 false
+let oneSeen = false, oneT = null;
+const MEET = [`괜찮아 ${NAME}야!<br>조금 있다가 다시 만나자 👋`, `아깝다! 이 문제는<br>조금 있다가 다시 만나자 🙈`, `형님들도 틀리면서 배운대 📚<br>조금 있다가 다시 만나자`, `천천히 해도 괜찮아 🐢<br>조금 있다가 다시 만나자`];
+const meetPop = act => popup("try", MEET[Math.floor(Math.random() * MEET.length)], "맨 끝에 힌트랑 같이 한 번 더 나올 거야.", [act]);
+function oneNotice() {
+  if (!ONE_NOTICE || oneSeen || new URLSearchParams(location.search).has("practice")) return;
+  oneSeen = true;
+  if ($("pop") || $("hpop")) return;
+  popup("try", "이제 한 번만 고를 수 있으니까<br>천천히 골라 보자! 🐢", "문제를 먼저 읽고, 답을 생각한 다음에 골라 봐.", [["좋아, 천천히 할게!", () => {}]]);
+}
+const mixCh = q => { if (!q.choices || q.f.length !== 1 || q.choices.length > 5) return q; /* 요일 7개는 월~일 순서 그대로 */ const a = q.choices.map((_, i) => i); let o; do o = shuf(a); while (o.join() === a.join()); return {...q, choices: o.map((k, j) => "①②③④⑤"[j] + q.choices[k].slice(1)), f: [{...q.f[0], a: o.indexOf(q.f[0].a - 1) + 1}]}; };
+function onePick(go) {
+  const box = main.querySelector(".opts"), row = document.createElement("div");
+  row.className = "btns onebtn"; row.innerHTML = `<button class="btn" id="decide" type="button" disabled>이걸로 정했어!</button>`; box.after(row);
+  let sel = null; const dec = row.firstChild, opts = [...box.querySelectorAll(".opt")];
+  opts.forEach(b => b.addEventListener("click", () => {
+    if (b.disabled || !row.isConnected || Date.now() < readyAt) return;
+    sel = b; opts.forEach(o => { o.classList.toggle("sel", o === b); o.setAttribute("aria-pressed", o === b); }); dec.disabled = false;
+  }));
+  dec.addEventListener("click", () => { if (!sel) return; row.remove(); sel.classList.remove("sel"); go(sel); });
+}
+function holdOpts(early, hint) {
+  const card = main.querySelector("section.card"), els = [...card.querySelectorAll(".opts, .onebtn, .choices, #f, #btns")];
+  if (hint) { const h = document.createElement("div"); h.className = "hintbox"; h.innerHTML = `<b>💡 힌트</b><br>${hint}`; els[0].before(h); }
+  const len = [...card.querySelectorAll(".q, .box, div.sentence, .qbox, .hintbox")].reduce((s, e) => s + e.textContent.replace(/\s+/g, "").length, 0);
+  const total = Math.max(Math.min(6000, Math.max(3000, 1800 + len * 55)), readyAt - Date.now()); let left = total;
+  const w = document.createElement("div"); w.className = "holdbox"; w.innerHTML = `🐢 문제를 소리 내어 읽어 보자!<br>보기는 조금 뒤에 나와.<div class="hb"><i></i></div>`;
+  els[0].before(w); els.forEach(e => e.classList.add("held")); readyAt = Infinity;
+  if (early) w.addEventListener("click", early);
+  clearInterval(oneT); let last = Date.now();
+  oneT = setInterval(() => {
+    if (!w.isConnected) return clearInterval(oneT);
+    const now = Date.now(), dt = Math.min(now - last, 400); last = now;
+    if ($("pop") || $("hpop")) return; // 안내 창을 읽는 동안은 재지 않음
+    left -= dt; w.querySelector("i").style.width = Math.min(100, 100 - left * 100 / total) + "%";
+    if (left > 0) return;
+    clearInterval(oneT); w.remove(); els.forEach(e => e.classList.remove("held")); readyAt = Date.now() + 400;
+  }, 100);
+}
+function oneMiss(bag, base, id, showAns) {
+  if (!(id in bag.res)) bag.res[id] = false;
+  if (bag.i >= base.length) { (bag.clear = bag.clear || {})[id] = true; save(); return showAns(); }
+  save(); meetPop(nextAction());
+}
 const retryList = (bag, base) => [...base, ...(bag.extra || [])];
 const missOf = (bag, base) => base.filter(id => bag.res[id] !== true && !(bag.clear || {})[id]);
 const missLeft = (bag, base) => missOf(bag, base).length > 0;
@@ -517,10 +572,11 @@ const countText = (bag, base, label) => bag.i >= base.length
   ? `${label} · 다시 풀기 ${bag.i - base.length + 1} / ${bag.extra.length}`
   : `${label} · ${bag.i + 1} / ${base.length}`;
 function retryIntro(n) {
-  popup("try", `${NAME}야, 처음에 틀린 문제를<br>한 번 더 풀어 볼까?`, `${n}문제가 다시 나와. 이번엔 천천히 읽고 한 번에 맞혀 보자! 한 번에 맞혀야 끝나.`, [["좋아, 해 볼게!", () => armWait()]]);
+  popup("try", `${NAME}야, 처음에 틀린 문제를<br>한 번 더 풀어 볼까?`, `${n}문제가 다시 나와. 이번엔 더 천천히 읽고 풀어 보자!`, [["좋아, 해 볼게!", () => armWait()]]);
 }
 
 function renderHome() {
+  oneSeen = false;
   stopClock(); cur = null;
   const firstOpen = state.days.findIndex(d => !d.done);
   const allDone = firstOpen === -1;
@@ -565,7 +621,7 @@ function renderQ() {
   let added = 0;
   if (d.i >= retryList(d, base).length && !(added = addRetry(d, base))) return finishDay();
   const re = d.i >= base.length;
-  const q = nameify(QS[retryList(d, base)[d.i] - 1]); tries = 0; armWait();
+  const q0 = nameify(QS[retryList(d, base)[d.i] - 1]), q = re ? mixCh(q0) : q0; tries = 0; armWait();
   let html = `<div class="top"><button class="link" id="home">← 처음 화면</button><span class="count">${countText(d, base, "Day " + (cur + 1))}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, d.i * 100 / base.length)}%"></i></div>
     <section class="card"><div class="sec">${re ? "🔁 다시 풀기 · " : ""}${SEC[q.sec][0]}</div>
@@ -586,7 +642,9 @@ function renderQ() {
   if (window.matchMedia("(pointer: fine)").matches) ins[0].focus();
   ins.forEach(el => el.addEventListener("focus", () => setTimeout(() => el.scrollIntoView({block: "center", behavior: "smooth"}), 250)));
   $("f").addEventListener("submit", e => { e.preventDefault(); check(q, ins); });
+  if (q.choices) holdOpts(() => tooFast(state.days[cur], q.n, "🐢 다 읽으면 보기가 나올 거야!"), re ? q.hint : "");
   if (added) retryIntro(added);
+  oneNotice();
 }
 
 function check(q, ins) {
@@ -611,6 +669,11 @@ function check(q, ins) {
     $("btns").innerHTML = "";
     popup("good", cheer, SEC[q.sec][1] + extra, [nextAction()]);
     return;
+  }
+  if (q.choices) { // 보기 문제는 한 번만
+    snapWrong(vals.join(" / "), q.f.map(f => (f.p || "") + f.a + (f.s || "")).join(" "));
+    ins.forEach(el => { el.readOnly = true; }); $("btns").innerHTML = "";
+    return oneMiss(state.days[cur], DAYS[cur], q.n, () => showAnswer(q, ins));
   }
   let part = "", hint = q.hint;
   if (ok.some(Boolean)) {
@@ -714,7 +777,7 @@ function finishDay() {
   main.innerHTML = `<section class="card center">
     <div class="sec">Day ${cur + 1} 완료!</div>
     <div class="big">${score} / ${DAYS[cur].length}</div>
-    <p class="q">${NAME}야, 오늘 ${DAYS[cur].length}문제를 끝까지 다 풀었어! 처음에 바로 맞힌 문제가 ${score}개야. ${WELL}${d.extra && d.extra.length ? " 틀린 문제도 다시 풀어서 모두 맞혔어!" : ""}</p>
+    <p class="q">${NAME}야, 오늘 ${DAYS[cur].length}문제를 끝까지 다 풀었어! 처음에 바로 맞힌 문제가 ${score}개야. ${WELL}${d.extra && d.extra.length ? " 틀린 문제도 끝까지 다시 풀었어!" : ""}</p>
     ${record([cur])}
     <div class="btns"><button class="btn" id="home">처음 화면으로</button></div></section>`;
   $("home").addEventListener("click", renderHome);
