@@ -223,6 +223,11 @@ td.en { font-family: var(--en); font-weight: 700; }
 .onewarn button { width: 100%; min-height: 60px; border: 0; border-radius: 10px; background: #1E1E1E; color: #FFFFFF; font-family: var(--display); font-size: clamp(22px, 6.2vw, 38px); cursor: pointer; }
 .onewarn button:disabled { background: #B79A33; color: #1E1E1E; cursor: default; }
 #decide:disabled { opacity: .4; cursor: default; }
+/* 소리 내어 읽기 (2026-12-29): 움직이는 것 없이 글만 */
+.readbox { padding: 14px 8px; text-align: center; font-family: var(--display); font-size: 24px; color: var(--accent); word-break: keep-all; }
+.readbox p { margin: 8px 0 0; font-size: 17px; color: var(--muted); min-height: 1.5em; }
+.readbox p.loud { font-size: 22px; color: #C81E1E; }
+.readbox button { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -703,6 +708,45 @@ function holdOpts(early, hint) {
     clearInterval(oneT); w.remove(); els.forEach(e => e.classList.remove("held")); readyAt = Date.now() + 400;
   }, 100);
 }
+/* ---------- 소리 내어 읽기 (2026-12-29 연구자) ----------
+   읽기 문제는 소리 내어 읽은 뒤에 보기가 나온다. 소리의 크기와 길이만 재고 저장하거나 보내지 않는다. 마이크는 읽는 동안만 켠다.
+   마이크를 못 쓰면 바로, 쓸 수 있어도 20초가 지나면 어른이 누르는 버튼이 나온다(막히지 않게). */
+const READ_ALOUD = true, READ_LOUD = 0.02; // READ_LOUD: 이만큼 커야 읽은 것으로 침(작게 하면 더 작은 소리도 통과)
+function readAloud(en, hint) {
+  const card = main.querySelector("section.card"), els = [...card.querySelectorAll(".opts, .onebtn")];
+  if (hint) { const h = document.createElement("div"); h.className = "hintbox"; h.innerHTML = `<b>💡 힌트</b><br>${hint}`; els[0].before(h); }
+  const words = en.split(/\s+/).length, need = Math.min(4000, Math.max(1200, words * 200));
+  const w = document.createElement("div"); w.className = "readbox"; w.innerHTML = `🎤 큰 소리로 읽어 줘!<p aria-live="polite"></p>`;
+  els[0].before(w); els.forEach(e => e.classList.add("held")); readyAt = Infinity;
+  const note = w.querySelector("p"), say = (s, loud) => { if (note.textContent !== s) { note.textContent = s; note.className = loud ? "loud" : ""; } };
+  let stream = null, ctx = null, an = null, buf = null, ended = false, asked = false, wait = 0, voiced = 0, quiet = 0, soft = 0, after = 0, lows = [], last = Date.now();
+  const off = () => { clearInterval(T); if (stream) stream.getTracks().forEach(x => x.stop()); if (ctx) { try { ctx.close(); } catch (e) {} } stream = ctx = an = null; };
+  const done = () => { if (ended) return; ended = true; off(); if (!w.isConnected) return; w.remove(); els.forEach(e => e.classList.remove("held")); readyAt = Date.now() + 400; };
+  const adult = () => { if (ended || w.querySelector("button")) return; const b = document.createElement("button"); b.type = "button"; b.className = "listen"; b.innerHTML = "다 읽었어요<br>(어른이 눌러 주세요)"; b.addEventListener("click", done); w.append(b); };
+  const start = async () => {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: true, autoGainControl: false}});
+      if (ended || !w.isConnected) { s.getTracks().forEach(x => x.stop()); return; }
+      stream = s; ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume().catch(() => {});
+      an = ctx.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(an.fftSize); ctx.createMediaStreamSource(s).connect(an); say("");
+    } catch (e) { say(""); adult(); }
+  };
+  const T = setInterval(() => {
+    if (!w.isConnected) { ended = true; return off(); }
+    const now = Date.now(), dt = Math.min(now - last, 200); last = now;
+    if ($("pop")) return; // 안내 창이 떠 있는 동안은 기다림
+    if (!asked) { asked = true; if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) start(); else adult(); }
+    wait += dt; if (wait > 20000) adult();
+    if (!an) { if (wait > 700 && !w.querySelector("button")) say("마이크 '허용'을 눌러 주세요. 소리 크기만 재고 저장하지 않아요."); return; }
+    if (ctx.state !== "running") { if (wait > 1500) adult(); return; }
+    an.getFloatTimeDomainData(buf); let sum = 0; for (const x of buf) sum += x * x; const v = Math.sqrt(sum / buf.length);
+    lows.push(v); if (lows.length > 60) lows.shift(); // 최근 3초의 가장 작은 소리 = 방 소리
+    const room = lows.length > 10 ? Math.min(...lows) : 0, line = Math.max(READ_LOUD, Math.min(room * 2.5, 0.08));
+    if (v >= line) { voiced += dt; quiet = 0; soft = 0; say(""); } else { quiet += dt; if (v > Math.max(READ_LOUD / 4, room * 2)) soft += dt; }
+    if (voiced < need) { if (soft > 1200) say("조금 더 크게 읽어 줘!", true); else if (voiced > 300 && quiet > 2500) say("끝까지 읽어 줘!", true); return; }
+    after += dt; if (quiet > 800 || after > 5000) done(); // 다 읽고 멈추면 보기가 나옴
+  }, 50);
+}
 function oneMiss(bag, base, id, showAns) {
   if (!(id in bag.res)) bag.res[id] = false;
   if (bag.i >= base.length) { (bag.clear = bag.clear || {})[id] = true; save(); return showAns(); }
@@ -780,7 +824,7 @@ function renderQ() {
     </section>`;
   $("home").addEventListener("click", () => { stopSound(); renderHome(); });
   if (listen) $("listen").addEventListener("click", () => speakQ(q));
-  onePick(b => choose(q, b)); holdOpts(() => tooFast(state.days[cur], q.n, "🐢 다 읽으면 보기가 나올 거야!"), re ? engHint(q) : "");
+  onePick(b => choose(q, b)); if (READ_ALOUD && !listen) readAloud(q.en, re ? engHint(q) : ""); else holdOpts(() => tooFast(state.days[cur], q.n, "🐢 다 읽으면 보기가 나올 거야!"), re ? engHint(q) : "");
   // 듣고 고르기 문제는 화면이 열리면 한 번 바로 들려준다 (기기가 막으면 '들려줘' 버튼으로 듣는다)
   if (listen) speakQ(q);
   if (added) retryIntro(added);
