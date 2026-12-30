@@ -186,6 +186,8 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
 .st-box p b { font-family: var(--display); font-weight: 400; color: #D62E6E; font-size: 1.3em; }
 .st-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .st-pick button { border: 3px solid var(--line); border-radius: 18px; background: #FFFFFF; padding: 8px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--display); font-size: 16px; color: var(--ink); cursor: pointer; }
+.st-box .st-new { font-family: var(--display); font-size: 20px; color: #2B3B78; text-align: left; margin: 2px 4px -4px; }
+.st-pick button span:last-child { white-space: nowrap; letter-spacing: -.5px; }
 .st-pick button.sel { border-color: #D62E6E; background: #FFF0F5; }
 .st-pick .stamp { width: 52px; height: 52px; font-size: 26px; }
 .st-mon { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 24px; color: #2B3B78; }
@@ -199,6 +201,24 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
 .st-cal .cell.on { border: 0; }
 .st-cal .cell.on .stamp { width: 100%; height: 100%; min-width: 0; font-size: min(5.6vw, 26px); border-width: 2px; box-shadow: inset 0 0 0 2px #FFFFFF, inset 0 0 0 3px var(--c); }
 .st-cal .cell.on i { position: absolute; right: -2px; bottom: -4px; font-style: normal; font-size: 11px; background: #FFFFFF; color: var(--muted); border-radius: 99px; padding: 0 4px; }
+.st-cal.st-board { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px 7px; } /* 스탬프 판 20칸 (2026-12-30) */
+.st-cal.st-board .cell { font-family: var(--display); font-size: 18px; }
+.st-cal.st-board .cell.on .stamp { font-size: min(7vw, 34px); }
+.st-cal.st-board .cell.on i { right: 50%; transform: translateX(50%); bottom: -7px; font-size: 12px; white-space: nowrap; }
+/* 판마다 다른 색 (2026-12-30): --tm 진한 색, --ts 연한 바탕, --tl 테두리 */
+.st-box.themed { background: var(--ts); border-color: var(--tl); }
+.st-box.themed h3, .st-box.themed .st-mon, .st-box.themed p b { color: var(--tm); }
+.st-box.themed .st-mon button { background: #FFFFFF; color: var(--tm); }
+.st-box.themed .cell:not(.on) { background: #FFFFFF; border-color: var(--tl); color: var(--tm); }
+.st-box.themed .st-gift { background: #FFFFFF; border-color: var(--tl); color: var(--tm); }
+.st-box.themed .st-btn:not(.soft) { background: var(--tm); }
+.st-box.themed .st-btn.soft { background: #FFFFFF; color: var(--tm); box-shadow: inset 0 0 0 2px var(--tl); }
+section.stamps.themed { border-color: var(--tl); background: linear-gradient(180deg, #FFFFFF 35%, var(--ts)); }
+section.stamps.themed .st-count b { color: var(--tm); }
+section.stamps.themed .st-bar { background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--tl); }
+section.stamps.themed .st-bar i { background: linear-gradient(90deg, var(--tl), var(--tm)); }
+section.stamps.themed .st-btn:not(.soft) { background: var(--tm); }
+section.stamps.themed .st-btn.soft { background: #FFFFFF; color: var(--tm); box-shadow: inset 0 0 0 2px var(--tl); }
 .st-cal .cell.now { /* 오늘(.today는 오늘의 공부 칸 이름과 겹쳐서 .now) */ border-color: #F4A3BE; color: #C2185B; }
 @media (max-width: 560px), (orientation: portrait) {
   .cheer b { font-size: clamp(38px, 12vw, 96px); }
@@ -668,7 +688,11 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
     const SH = [ // [이름표, 그림, 이름, 색]
       ["star", "⭐", "별", "#E0A100"], ["heart", "❤️", "하트", "#E0315A"], ["ribbon", "🎀", "리본", "#E0609A"], ["unicorn", "🦄", "유니콘", "#9A6AD8"],
       ["flower", "🌸", "꽃", "#E86FA0"], ["bunny", "🐰", "토끼", "#8A7F9E"], ["crown", "👑", "왕관", "#D9A21F"], ["berry", "🍓", "딸기", "#D62E3E"],
-      ["tree", "🎄", "트리", "#2E8B57"], ["snowman", "⛄", "눈사람", "#3D7FB8"], ["cat", "🐱", "고양이", "#E08A2E"], ["rainbow", "🌈", "무지개", "#6A8FE0"]
+      ["tree", "🎄", "트리", "#2E8B57"], ["snowman", "⛄", "눈사람", "#3D7FB8"], ["cat", "🐱", "고양이", "#E08A2E"], ["rainbow", "🌈", "무지개", "#6A8FE0"],
+      // 2026-12-30 새 모양
+      ["lamb", "🐑", "아기 양", "#8C7B6B"], ["violin", "🎻", "바이올린", "#B5622B"], ["envelope", "🧧", "세뱃돈", "#D6382F"], ["kite", "🪁", "연", "#2F8FC4"],
+      ["penguin", "🐧", "펭귄", "#3E5C86"], ["whale", "🐳", "고래", "#2C86C8"], ["butterfly", "🦋", "나비", "#3A78D6"], ["clover", "🍀", "네잎클로버", "#2B9A55"],
+      ["donut", "🍩", "도넛", "#D9669A"], ["icecream", "🍦", "아이스크림", "#D08A3C"], ["rocket", "🚀", "로켓", "#C8443C"], ["bear", "🐻", "곰", "#9A6238"]
     ];
     const shOf = id => SH.find(x => x[0] === id) || SH[0];
     const pad = n => String(n).padStart(2, "0");
@@ -684,6 +708,13 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
     if (!book.past2) { if (!book.got["2026-12-21"]) book.got["2026-12-21"] = book.pick; book.past2 = true; save(); }
     // 2026-12-16 연구자: "스탬프 달력에 일요일은 빼줘", "한달에 20개 이상 모으면 용돈 5000원!" → 일요일은 스탬프 없음, 한 달 목표 20개
     const GOAL = 20, GIFT = "용돈 5000원";
+    // 2026-12-30 연구자: "스탬프 20개가 다 차면 새로운 스탬프 판이 시작하도록 해줘" → START부터 날짜 순서로 20개씩 한 판. 달이 바뀌어도 이어서 채운다
+    const START = "2026-12-01";
+    const board = () => { const a = Object.keys(book.got).filter(k => k >= START).sort(); return {a, full: Math.floor(a.length / GOAL), n: a.length % GOAL}; };
+    // 2026-12-30 연구자: "판 색상을 다양하게 해줘 새로운 느낌이 나게" → 판마다 [그림, 진한 색, 연한 바탕, 테두리]. 여섯 판이 지나면 처음 색부터 다시
+    const THEME = [["⭐", "#9A6400", "#FFF6D6", "#FFD25E"], ["❄️", "#1F66AD", "#E3F2FF", "#8CC4F2"], ["🍀", "#1E7A4C", "#E4F7EA", "#8FD3A9"], ["🍇", "#6B45B8", "#F1EAFF", "#BFA6F0"], ["🌸", "#BF2A66", "#FFEAF2", "#F7A3C2"], ["🍊", "#B34A0B", "#FFEEDD", "#FFB375"]];
+    const theme = i => THEME[i % THEME.length];
+    const paint = (el, i) => { const x = theme(i); el.classList.add("themed"); ["--tm", "--ts", "--tl"].forEach((v, j) => el.style.setProperty(v, x[j + 1])); };
     const isSun = k => new Date(k + "T12:00:00").getDay() === 0;
     Object.keys(book.got).forEach(k => { if (isSun(k)) delete book.got[k]; });
     const monKeys = (y, m) => Object.keys(book.got).filter(k => k.startsWith(`${y}-${pad(m + 1)}-`));
@@ -701,16 +732,15 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
 
     const modal = document.getElementById("stModal"), box = document.getElementById("stBox");
     function render() {
-      const n = monKeys(now.getFullYear(), now.getMonth()).length;
-      document.getElementById("stN").innerHTML = `${now.getMonth() + 1}월 현재 <b>${n}</b>개 / ${GOAL}개`;
-      const bar = document.getElementById("stBar");
-      bar.querySelector("i").style.width = Math.min(100, n * 100 / GOAL) + "%"; bar.classList.toggle("full", n >= GOAL);
-      document.getElementById("stGift").textContent = n >= GOAL ? `🎉 이번 달 ${GOAL}개 달성! ${GIFT} 받아요!` : `🎁 한 달에 ${GOAL}개 이상 모으면 ${GIFT}!`;
+      const {full, n} = board();
+      document.getElementById("stN").innerHTML = `${theme(full)[0]} ${full + 1}번째 판 <b>${n}</b>개 / ${GOAL}개`; paint(document.querySelector("section.stamps"), full);
+      document.getElementById("stBar").querySelector("i").style.width = n * 100 / GOAL + "%";
+      document.getElementById("stGift").textContent = full && !n ? `🎉 ${full}번째 판 완성! ${GIFT} 받아요!` : `🎁 ${GOAL}개를 다 모으면 ${GIFT}!`;
       // 2026-12-16 연구자: 안내 문구("오늘의 공부 7과목을 다 끝내면 스탬프를 찍어요! ...") 삭제
     }
     let lock = false; // 오늘 스탬프 고르는 중에는 바깥을 눌러도 닫히지 않게
     const close = () => { modal.hidden = true; box.innerHTML = ""; lock = false; };
-    const open = () => { modal.hidden = false; box.scrollTop = 0; };
+    const open = () => { box.classList.remove("themed"); modal.hidden = false; box.scrollTop = 0; };
     modal.addEventListener("click", e => { if (e.target.closest("[data-close]") || (e.target === modal && !lock)) close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden && !lock) close(); });
 
@@ -719,7 +749,7 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
       const re = !forToday && book.got[today];
       box.innerHTML = (forToday ? `<h3>${NAME}야, 오늘 공부 다 했어! 🎉</h3><p>어떤 스탬프를 찍을까? 하나 골라 봐!</p>`
         : `<h3>스탬프 모양 고르기</h3><p>${re ? "오늘 스탬프도 이 모양으로 바뀌어요" : "다음에 찍을 스탬프 모양을 골라 봐!"}</p>`)
-        + `<div class="st-pick">${SH.map(x => `<button type="button" data-id="${x[0]}" class="${x[0] === book.pick ? "sel" : ""}">${stamp(x[0])}<span>${x[2]}</span></button>`).join("")}</div>`
+        + [["✨ 새로 나온 스탬프", SH.slice(12)], ["전에 있던 스탬프", SH.slice(0, 12)]].map(([h, L]) => `<p class="st-new">${h}</p><div class="st-pick">${L.map(x => `<button type="button" data-id="${x[0]}" class="${x[0] === book.pick ? "sel" : ""}">${stamp(x[0])}<span>${x[2]}</span></button>`).join("")}</div>`).join("")
         + (forToday ? "" : '<button type="button" class="st-btn soft" data-close>닫기</button>');
       box.querySelectorAll(".st-pick button").forEach(b => b.addEventListener("click", () => {
         const id = b.dataset.id; book.pick = id;
@@ -731,11 +761,26 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
       open();
     }
     function slam(id) {
-      const n = monKeys(now.getFullYear(), now.getMonth()).length;
-      box.innerHTML = `<h3>스탬프 쾅! 💮</h3>${stamp(id, "big slam")}<p>이번 달 스탬프 <b>${n}</b>개 / ${GOAL}개${n >= GOAL ? ` — 🎉 ${GIFT}!` : ""}</p>`
-        + '<div class="st-btns"><button type="button" class="st-btn" data-book>스탬프북 보기</button><button type="button" class="st-btn soft" data-close>좋아!</button></div>';
-      box.querySelector("[data-book]").addEventListener("click", () => openBook());
+      const {full, n} = board(), end = full && !n;
+      box.innerHTML = `<h3>스탬프 쾅! 💮</h3>${stamp(id, "big slam")}` + (end ? `<p>🎉 <b>${full}</b>번째 판 완성! ${GIFT}!</p><p>다음 스탬프부터 새 판이 시작돼!</p>` : `<p>${full + 1}번째 판 <b>${n}</b>개 / ${GOAL}개</p>`)
+        + '<div class="st-btns"><button type="button" class="st-btn" data-book>스탬프 판 보기</button><button type="button" class="st-btn soft" data-close>좋아!</button></div>';
+      box.querySelector("[data-book]").addEventListener("click", () => openBoard(end ? full - 1 : full));
       open();
+    }
+    // 스탬프 판: 20칸 한 판씩
+    function openBoard(i) {
+      const {a, full} = board(), got = a.slice(i * GOAL, (i + 1) * GOAL), end = got.length === GOAL;
+      const cells = Array.from({length: GOAL}, (_, j) => got[j] ? `<span class="cell on">${stamp(book.got[got[j]])}<i>${+got[j].slice(5, 7)}/${+got[j].slice(8)}</i></span>` : `<span class="cell">${j + 1}</span>`).join("");
+      box.innerHTML = `<h3>📒 ${NAME}의 스탬프북</h3>`
+        + `<div class="st-mon"><button type="button" data-prev aria-label="앞 판" ${i <= 0 ? "disabled" : ""}>◀</button><span>${theme(i)[0]} ${i + 1}번째 판${end ? " 완성!" : ""}</span><button type="button" data-next aria-label="다음 판" ${i >= full ? "disabled" : ""}>▶</button></div>`
+        + `<div class="st-cal st-board">${cells}</div>`
+        + `<p><b>${got.length}</b>개 / ${GOAL}개</p>`
+        + `<p class="st-gift">${end ? `🎉 ${GOAL}개를 다 모았어! ${GIFT}!` : `🎁 ${GOAL}개를 다 모으면 ${GIFT}!`}</p>`
+        + '<div class="st-btns"><button type="button" class="st-btn" data-cal>달력으로 보기</button><button type="button" class="st-btn soft" data-close>닫기</button></div>';
+      box.querySelector("[data-prev]").addEventListener("click", () => openBoard(i - 1));
+      box.querySelector("[data-next]").addEventListener("click", () => openBoard(i + 1));
+      box.querySelector("[data-cal]").addEventListener("click", () => { ym = [now.getFullYear(), now.getMonth()]; openBook(); });
+      open(); paint(box, i);
     }
     // 스탬프북: 달력 한 달씩
     let ym = [now.getFullYear(), now.getMonth()];
@@ -755,14 +800,14 @@ section.stamps { background: var(--card); border: 4px solid #FFD25E; box-shadow:
       box.innerHTML = `<h3>📒 ${NAME}의 스탬프북</h3>`
         + `<div class="st-mon"><button type="button" data-prev aria-label="지난달" ${y * 12 + m <= minYM ? "disabled" : ""}>◀</button><span>${y}년 ${m + 1}월</span><button type="button" data-next aria-label="다음 달" ${y * 12 + m >= now.getFullYear() * 12 + now.getMonth() ? "disabled" : ""}>▶</button></div>`
         + `<div class="st-cal">${["월", "화", "수", "목", "금", "토"].map((w, i) => `<span class="wd${i === 5 ? " sat" : ""}">${w}</span>`).join("")}${cells}</div>`
-        + `<p>${m + 1}월 <b>${inMon}</b>개 / ${GOAL}개</p>`
-        + `<p class="st-gift">${inMon >= GOAL ? `🎉 ${m + 1}월 ${GOAL}개 달성! ${GIFT}!` : `🎁 한 달에 ${GOAL}개 이상 모으면 ${GIFT}!`}</p>`
-        + '<button type="button" class="st-btn soft" data-close>닫기</button>';
+        + `<p>${m + 1}월에 모은 스탬프 <b>${inMon}</b>개</p>`
+        + '<div class="st-btns"><button type="button" class="st-btn" data-board>스탬프 판 보기</button><button type="button" class="st-btn soft" data-close>닫기</button></div>';
+      box.querySelector("[data-board]").addEventListener("click", () => openBoard(board().full));
       box.querySelector("[data-prev]").addEventListener("click", () => { ym = m ? [y, m - 1] : [y - 1, 11]; openBook(); });
       box.querySelector("[data-next]").addEventListener("click", () => { ym = m === 11 ? [y + 1, 0] : [y, m + 1]; openBook(); });
       open();
     }
-    document.getElementById("stOpen").addEventListener("click", () => { ym = [now.getFullYear(), now.getMonth()]; openBook(); });
+    document.getElementById("stOpen").addEventListener("click", () => openBoard(board().full));
     document.getElementById("stShape").addEventListener("click", () => openPick(false));
     render();
     // 오늘 다 끝냈고 아직 안 찍었으면: 폭죽이 끝난 뒤 모양 고르기
