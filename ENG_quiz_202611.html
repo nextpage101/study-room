@@ -709,42 +709,60 @@ function holdOpts(early, hint) {
   }, 100);
 }
 /* ---------- 소리 내어 읽기 (2026-12-29 연구자) ----------
-   읽기 문제는 소리 내어 읽은 뒤에 보기가 나온다. 소리의 크기와 길이만 재고 저장하거나 보내지 않는다. 마이크는 읽는 동안만 켠다.
-   마이크를 못 쓰면 바로, 쓸 수 있어도 20초가 지나면 어른이 누르는 버튼이 나온다(막히지 않게). */
+   읽기 문제는 소리 내어 읽은 뒤에 보기가 나온다. 소리의 크기와 길이만 재고 저장하거나 보내지 않는다.
+   마이크는 한 번만 열어 이어 쓰고(허락도 한 번), 읽지 않는 동안은 소리를 받지 않으며, 문제 화면을 나가면 끈다(2026-12-31).
+   마이크를 못 쓰면 바로, 쓸 수 있어도 30초가 지나면 어른이 누르는 버튼이 나온다(막히지 않게). */
 const READ_ALOUD = true, READ_LOUD = 0.02; // READ_LOUD: 이만큼 커야 읽은 것으로 침(작게 하면 더 작은 소리도 통과)
+// 천천히 읽는 지호에게 맞춤(2026-12-31): 읽기 시작하고 단어마다 READ_PACE(1000 = 1초)가 지나고, READ_REST만큼 조용해야 보기가 나온다. 더 천천히 = 두 숫자를 크게
+const READ_PACE = 800, READ_REST = 2000;
+let MIC = null, micNo = false; // MIC: 열린 마이크(Promise), micNo: 허용하지 않음을 골랐으면 다시 묻지 않음
+function micOpen() {
+  if (MIC) return MIC;
+  const p = MIC = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: true, autoGainControl: false}}).then(s => {
+    const tr = s.getAudioTracks()[0]; tr.enabled = false; tr.onended = () => { if (MIC === p) micOff(); };
+    const ctx = new (window.AudioContext || window.webkitAudioContext)(), an = ctx.createAnalyser(); an.fftSize = 2048; ctx.createMediaStreamSource(s).connect(an);
+    return {s, tr, ctx, an};
+  });
+  p.catch(e => { if (MIC === p) MIC = null; if (e && e.name === "NotAllowedError") micNo = true; });
+  return p;
+}
+function micOff() { const p = MIC; MIC = null; if (p) p.then(m => { m.s.getTracks().forEach(x => x.stop()); m.ctx.close().catch(() => {}); }, () => {}); }
+new MutationObserver(() => { if (!main.querySelector(".opts")) micOff(); }).observe(main, {childList: true}); // 첫 화면·끝 화면이면 끔
+window.addEventListener("pagehide", micOff);
 function readAloud(en, hint) {
   const card = main.querySelector("section.card"), els = [...card.querySelectorAll(".opts, .onebtn")];
   if (hint) { const h = document.createElement("div"); h.className = "hintbox"; h.innerHTML = `<b>💡 힌트</b><br>${hint}`; els[0].before(h); }
-  const words = en.split(/\s+/).length, need = Math.min(4000, Math.max(1200, words * 200));
+  const words = en.split(/\s+/).length, need = Math.min(5000, Math.max(1500, words * 250)), pace = Math.min(12000, words * READ_PACE);
   const w = document.createElement("div"); w.className = "readbox"; w.innerHTML = `🎤 큰 소리로 읽어 줘!<p aria-live="polite"></p>`;
   els[0].before(w); els.forEach(e => e.classList.add("held")); readyAt = Infinity;
   const note = w.querySelector("p"), say = (s, loud) => { if (note.textContent !== s) { note.textContent = s; note.className = loud ? "loud" : ""; } };
-  let stream = null, ctx = null, an = null, buf = null, ended = false, asked = false, wait = 0, voiced = 0, quiet = 0, soft = 0, after = 0, lows = [], last = Date.now();
-  const off = () => { clearInterval(T); if (stream) stream.getTracks().forEach(x => x.stop()); if (ctx) { try { ctx.close(); } catch (e) {} } stream = ctx = an = null; };
+  let mic = null, ctx = null, an = null, buf = null, ended = false, asked = false, wait = 0, voiced = 0, quiet = 0, soft = 0, after = 0, since = 0, lows = [], last = Date.now();
+  const off = () => { clearInterval(T); if (mic) mic.tr.enabled = false; mic = ctx = an = null; };
   const done = () => { if (ended) return; ended = true; off(); if (!w.isConnected) return; w.remove(); els.forEach(e => e.classList.remove("held")); readyAt = Date.now() + 400; };
   const adult = () => { if (ended || w.querySelector("button")) return; const b = document.createElement("button"); b.type = "button"; b.className = "listen"; b.innerHTML = "다 읽었어요<br>(어른이 눌러 주세요)"; b.addEventListener("click", done); w.append(b); };
   const start = async () => {
     try {
-      const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: true, autoGainControl: false}});
-      if (ended || !w.isConnected) { s.getTracks().forEach(x => x.stop()); return; }
-      stream = s; ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume().catch(() => {});
-      an = ctx.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(an.fftSize); ctx.createMediaStreamSource(s).connect(an); say("");
+      const m = await micOpen();
+      if (ended || !w.isConnected) return;
+      mic = m; ctx = m.ctx; if (ctx.state !== "running") ctx.resume().catch(() => {});
+      m.tr.enabled = true; an = m.an; buf = new Float32Array(an.fftSize); say("");
     } catch (e) { say(""); adult(); }
   };
   const T = setInterval(() => {
     if (!w.isConnected) { ended = true; return off(); }
     const now = Date.now(), dt = Math.min(now - last, 200); last = now;
     if ($("pop")) return; // 안내 창이 떠 있는 동안은 기다림
-    if (!asked) { asked = true; if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) start(); else adult(); }
-    wait += dt; if (wait > 20000) adult();
+    if (!asked) { asked = true; if (!micNo && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) start(); else adult(); }
+    wait += dt; if (wait > 30000) adult();
     if (!an) { if (wait > 700 && !w.querySelector("button")) say("마이크 '허용'을 눌러 주세요. 소리 크기만 재고 저장하지 않아요."); return; }
     if (ctx.state !== "running") { if (wait > 1500) adult(); return; }
     an.getFloatTimeDomainData(buf); let sum = 0; for (const x of buf) sum += x * x; const v = Math.sqrt(sum / buf.length);
-    lows.push(v); if (lows.length > 60) lows.shift(); // 최근 3초의 가장 작은 소리 = 방 소리
+    if (v > 0) lows.push(v); if (lows.length > 60) lows.shift(); // 최근 3초의 가장 작은 소리 = 방 소리
     const room = lows.length > 10 ? Math.min(...lows) : 0, line = Math.max(READ_LOUD, Math.min(room * 2.5, 0.08));
     if (v >= line) { voiced += dt; quiet = 0; soft = 0; say(""); } else { quiet += dt; if (v > Math.max(READ_LOUD / 4, room * 2)) soft += dt; }
+    if (voiced > 200) since += dt; // 읽기 시작한 뒤 지난 시간
     if (voiced < need) { if (soft > 1200) say("조금 더 크게 읽어 줘!", true); else if (voiced > 300 && quiet > 2500) say("끝까지 읽어 줘!", true); return; }
-    after += dt; if (quiet > 800 || after > 5000) done(); // 다 읽고 멈추면 보기가 나옴
+    if (since < pace) return; if (!quiet) after += dt; if (quiet > READ_REST || after > 8000) done(); // 다 읽고 멈추면 보기가 나옴
   }, 50);
 }
 function oneMiss(bag, base, id, showAns) {
