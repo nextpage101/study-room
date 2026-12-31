@@ -166,7 +166,7 @@ const strip = s => bare(String(s || "").replace(/^\s*\d+\s+/, ""));
 let engBank = null;
 const loadEng = () => engBank || (engBank = fetch("ENG_quiz_202611.html").then(r => r.text()).then(t => {
   const out = [];
-  [["RAW", "audio/eng/q"], ["NEW", "audio/eng2/b"], ["NEW3", "audio/eng3/c"]].forEach(([name, path]) => {
+  [["RAW", "audio/eng/q"], ["NEW", "audio/eng2/b"], ["NEW3", "audio/eng3/c"], ["NEW4", "audio/eng4/d"]].forEach(([name, path]) => {
     const m = t.match(new RegExp("const " + name + " = (\\[[\\s\\S]*?\\n\\]);"));
     if (m) JSON.parse(m[1].replace(/,\s*\]$/, "]")).forEach((r, i) => out.push({en: r[1], ko: bare(r[2]), aud: path + (i + 1) + ".mp3"}));
   });
